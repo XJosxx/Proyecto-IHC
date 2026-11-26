@@ -295,7 +295,11 @@
     "origin": "Origen",
     "weight": "Peso",
     "empty": "Manam portafoliokuna kanchu.",
-    "chart": "Portafolio composición"
+    "chart": "Portafolio composición",
+    "levelConservador": "Conservador",
+    "levelModerado": "Moderado",
+    "levelAgresivo": "Agresivo",
+    "reason": "Imarayku"
   },
   "bt": {
     "title": "Portafolio backtesting",

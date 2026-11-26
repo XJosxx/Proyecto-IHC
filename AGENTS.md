@@ -49,7 +49,7 @@ Antes de implementar o modificar cualquier módulo, consulta según corresponda:
 
 ### 7.1 Estado actual del repositorio
 - Repositorio propio del equipo: `Proyecto-IHC` (remote `https://github.com/XJosxx/Proyecto-IHC.git`).
-- La rama `main` tiene los commits 1–5 (base, i18n y clasificación).
+- La rama `main` tiene los commits 1–6 (base, i18n y clasificación).
 - Ya existen el sitio base, `data/`, `docs/`, `locales/` y `figma-src/`.
 - Sistema base copiado; Commits 1–3 creados.
 
@@ -117,7 +117,7 @@ Proyecto-IHC/
   - `optimizador.html` + js: scatter con 3 frentes, color por CVaR en NSGA-III, selección con teclado, panel de pesos/métricas, aviso de simulación.
   - Verificación: pesos suman 1 ± 0,02; ningún peso > 25 %.
 
-- [ ] **Commit 6 — `feat(portafolios): 3 niveles y envío a Trading`**
+- [x] **Commit 6 — `feat(portafolios): 3 niveles y envío a Trading`**
   - `portafolios.html` + js: 3 tarjetas, dona, razones por activo, botón “Llevar a Trading”, estado compartido.
   - Verificación: coherencia con `08_...json`.
 
@@ -145,7 +145,7 @@ Proyecto-IHC/
 - [x] **Clasificación** (`05_...json`): 18 modelos (11 ML + 7 DL), binario estricto, consenso, métricas y honestidad (exactitud 52–58 %).
 - [x] **Regresión** (`06_...json` + `02_...json`): 18 regresores, 30 precios, ensamble, banda p10–p90, incertidumbre siempre visible.
 - [x] **Optimizador** (`07_...json`): Markowitz (universo y elegibles), NSGA-II (2 obj.), NSGA-III (3 obj.), composición al seleccionar, aviso de simulación, sin recalcular en navegador.
-- [ ] **Portafolios** (`08_...json`): Conservador/Moderado/Agresivo comparables, pesos, razones.
+- [x] **Portafolios** (`08_...json`): Conservador/Moderado/Agresivo comparables, pesos, razones.
 - [ ] **Backtesting** (`09_...json`): curvas, drawdown, métricas, rebalanceos, interpretación dinámica.
 - [ ] **Integración transversal**: un solo sitio, navegación única, estado compartido (watchlist, portafolio de trading, portafolio elegido, activo seleccionado), tema claro/oscuro, móvil, aviso de simulación.
 - [ ] **Pautas IHC**: G1, G2, G10, G11, G17 documentadas en la interfaz.
@@ -175,3 +175,4 @@ Proyecto-IHC/
 | 2026-11-26 | (pendiente) | Commit 3: clasificación con mapa de calor 26×18, consenso y métricas; solo SUBE/BAJA. | 468 celdas; sin tercera clase; JS sin errores. |
 | 2026-11-26 | (pendiente) | Commit 4: regresión con historia, 30 proyecciones, mediana, banda p10–p90 y métricas. | Desvío del ensamble dentro de tolerancia; gráfico y tabla alternativa. |
 | 2026-11-26 | (pendiente) | Commit 5: optimizador con 3 frentes, selección accesible, pesos y validación de restricciones. | 170 puntos; pesos suman 1 ±0,02 y máx. 25 %. |
+| 2026-11-26 | (pendiente) | Commit 6: portafolios con 3 tarjetas, dona, pesos, razones y envío a Trading. | Sumas y topes coherentes con 08; elección guardada en localStorage. |

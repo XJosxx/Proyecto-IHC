@@ -382,3 +382,4 @@ pre {
   border-radius: 3px;
   background: var(--ac);
 }
+.card.active { outline: 2px solid var(--ac); outline-offset: -2px; }

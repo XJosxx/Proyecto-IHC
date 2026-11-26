@@ -295,7 +295,11 @@
     "origin": "Origin",
     "weight": "Weight",
     "empty": "No portfolios available.",
-    "chart": "Portfolio composition"
+    "chart": "Portfolio composition",
+    "levelConservador": "Conservative",
+    "levelModerado": "Moderate",
+    "levelAgresivo": "Aggressive",
+    "reason": "Reason"
   },
   "bt": {
     "title": "Portfolio backtesting",

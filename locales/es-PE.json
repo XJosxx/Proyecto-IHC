@@ -295,7 +295,11 @@
     "origin": "Origen",
     "weight": "Peso",
     "empty": "No hay portafolios disponibles.",
-    "chart": "Composición del portafolio"
+    "chart": "Composición del portafolio",
+    "levelConservador": "Conservador",
+    "levelModerado": "Moderado",
+    "levelAgresivo": "Agresivo",
+    "reason": "Razón"
   },
   "bt": {
     "title": "Backtesting de portafolios",

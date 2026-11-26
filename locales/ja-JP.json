@@ -295,7 +295,11 @@
     "origin": "由来",
     "weight": "ウェイト",
     "empty": "利用可能なポートフォリオがありません。",
-    "chart": "ポートフォリオ構成"
+    "chart": "ポートフォリオ構成",
+    "levelConservador": "保守的",
+    "levelModerado": "中庸",
+    "levelAgresivo": "積極的",
+    "reason": "理由"
   },
   "bt": {
     "title": "ポートフォリオのバックテスト",
