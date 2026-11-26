@@ -1,27 +1,160 @@
-/* Ernesto Investing AI - base S13 (adaptada del sistema del Equipo A, Semana 4). Material educativo; datos SINTETICOS. */
-const PAGES=[
- ["index.html","Dashboard","dashboard"],["watchlist.html","Watchlist y alertas","watchlist"],["trading.html","Trading simulado","trading"],["leaderboard.html","Leaderboard","leaderboard"],
- ["clasificacion.html","Clasificación","clasificacion",1],["regresion.html","Regresión 30 días","regresion",1],["optimizador.html","Optimizador","optimizador",1],["portafolios.html","Portafolios","portafolios",1],["backtesting.html","Backtesting","backtesting",1]];
-const $=(s,r=document)=>r.querySelector(s);
-const fmt={n:(x,d=2)=>Number(x).toLocaleString("es-PE",{minimumFractionDigits:d,maximumFractionDigits:d}),
-  pct:(x,d=2)=>(x>=0?"+":"")+Number(x).toLocaleString("es-PE",{minimumFractionDigits:d,maximumFractionDigits:d})+" %",
-  usd:x=>"US$ "+Number(x).toLocaleString("es-PE",{minimumFractionDigits:2,maximumFractionDigits:2}),
-  cls:x=>x>0?"up":(x<0?"dn":"mut")};
-const cache={};
-async function loadJSON(name){ if(cache[name]) return cache[name];
-  const r=await fetch("data/"+name); if(!r.ok) throw new Error("No se pudo leer data/"+name+" ("+r.status+")"); return cache[name]=await r.json(); }
-function store(k,v){ try{ if(v===undefined){const s=localStorage.getItem(k);return s?JSON.parse(s):null} localStorage.setItem(k,JSON.stringify(v)) }catch(e){ return null } }
-function applyTheme(t){ if(t) document.documentElement.setAttribute("data-theme",t); }
-function buildShell(){
-  applyTheme(store("eia_theme"));
-  const page=document.body.dataset.page;
-  const nav=PAGES.map(p=>`<li><a href="${p[0]}" ${p[2]===page?'aria-current="page"':''} class="${p[3]?'nuevo':''}">${p[1]}</a></li>`).join("");
-  document.body.insertAdjacentHTML("afterbegin",`<a class="skip" href="#contenido">Saltar al contenido</a>
-  <header class="top"><div class="bar"><a class="brand" href="index.html">Ernesto <span>Investing AI</span></a>
-  <nav aria-label="Módulos del sistema"><ul>${nav}</ul></nav><span class="sp"></span>
-  <button id="tema" type="button" aria-pressed="false" title="Cambiar tema claro/oscuro">Tema</button></div></header>`);
-  $("#tema").addEventListener("click",()=>{const cur=document.documentElement.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");const n=cur==="dark"?"light":"dark";applyTheme(n);store("eia_theme",n);$("#tema").setAttribute("aria-pressed",n==="dark");if(window.onTheme)window.onTheme(n)});
-  const m=$("main"); if(m){m.id="contenido";m.insertAdjacentHTML("beforeend",`<p class="aviso" style="margin-top:2rem">Material educativo con datos <strong>sintéticos</strong> (patrones realistas, precios anclados al cierre del 11-nov-2026). No son precios reales ni asesoría de inversión. Los pronósticos, clasificaciones, NSGA-II/III y backtesting de este prototipo están <strong>simulados</strong>.</p>`)}
+/* Ernesto Investing AI — utilidades comunes, navegación única, tema e internacionalización. Datos SINTÉTICOS. */
+"use strict";
+
+var PAGES = [
+  { href: "index.html", key: "nav.dashboard", page: "dashboard" },
+  { href: "watchlist.html", key: "nav.watchlist", page: "watchlist" },
+  { href: "trading.html", key: "nav.trading", page: "trading" },
+  { href: "leaderboard.html", key: "nav.leaderboard", page: "leaderboard" },
+  { href: "clasificacion.html", key: "nav.clasificacion", page: "clasificacion", isNew: true },
+  { href: "regresion.html", key: "nav.regresion", page: "regresion", isNew: true },
+  { href: "optimizador.html", key: "nav.optimizador", page: "optimizador", isNew: true },
+  { href: "portafolios.html", key: "nav.portafolios", page: "portafolios", isNew: true },
+  { href: "backtesting.html", key: "nav.backtesting", page: "backtesting", isNew: true }
+];
+
+var SUPPORT_PAGES = [
+  { href: "perfil.html", key: "nav.perfil", page: "perfil" },
+  { href: "configuracion.html", key: "nav.configuracion", page: "configuracion" },
+  { href: "ayuda.html", key: "nav.ayuda", page: "ayuda" },
+  { href: "acerca.html", key: "nav.acerca", page: "acerca" }
+];
+
+var $ = function (sel, root) { return (root || document).querySelector(sel); };
+var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+var fmt = window.fmt;
+
+var cache = {};
+async function loadJSON(name) {
+  if (cache[name]) return cache[name];
+  var res = await fetch("data/" + name);
+  if (!res.ok) throw new Error(t("errors.fetch", { file: name + " (" + res.status + ")" }));
+  cache[name] = await res.json();
+  return cache[name];
 }
-function showError(e){ const m=$("main"); m.insertAdjacentHTML("afterbegin",`<p class="err" role="alert">${e.message}. Abra el sitio desde un servidor (GitHub Pages o <code>python -m http.server</code>), no con doble clic.</p>`)}
-document.addEventListener("DOMContentLoaded",()=>{buildShell(); if(window.init) Promise.resolve(window.init()).catch(showError)});
+
+function store(key, value) {
+  try {
+    if (value === undefined) {
+      var raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : null;
+    }
+    localStorage.setItem(key, JSON.stringify(value));
+    return value;
+  } catch (e) { return null; }
+}
+
+function applyTheme(theme) {
+  if (theme) document.documentElement.setAttribute("data-theme", theme);
+  else document.documentElement.removeAttribute("data-theme");
+}
+
+function currentTheme() {
+  var explicit = document.documentElement.getAttribute("data-theme");
+  if (explicit) return explicit;
+  return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+function updateThemeButton() {
+  var btn = $("#tema");
+  if (!btn) return;
+  var cur = currentTheme();
+  btn.setAttribute("aria-pressed", cur === "dark" ? "true" : "false");
+  btn.setAttribute("aria-label", t("theme.toggle"));
+  btn.setAttribute("title", t("theme.toggle"));
+}
+
+function navItems(list, page) {
+  return list.map(function (p) {
+    var current = p.page === page ? ' aria-current="page"' : "";
+    var badge = p.isNew ? '<span class="sr"> (' + t("nav.new") + ")</span>" : "";
+    return '<li><a href="' + p.href + '"' + current + '><span data-i18n="' + p.key + '"></span>' + badge + "</a></li>";
+  }).join("");
+}
+
+function buildShell() {
+  applyTheme(store("eia_theme"));
+  var page = document.body.getAttribute("data-page") || "";
+  var options = (window.I18n ? I18n.locales() : []).map(function (l) {
+    return '<option value="' + l.code + '"' + (I18n.locale() === l.code ? " selected" : "") + ">" + l.endonym + "</option>";
+  }).join("");
+  var nav = navItems(PAGES, page) + '<li class="sep" aria-hidden="true"></li>' + navItems(SUPPORT_PAGES, page);
+
+  document.body.insertAdjacentHTML("afterbegin",
+    '<a class="skip" href="#contenido" data-i18n="common.skip">Saltar al contenido</a>' +
+    '<header class="top"><div class="bar">' +
+    '<a class="brand" href="index.html"><span data-i18n="app.brand">Ernesto Investing AI</span></a>' +
+    '<nav aria-label="' + t("nav.label") + '" data-i18n-aria="nav.label"><ul>' + nav + "</ul></nav>" +
+    '<span class="sp"></span>' +
+    '<label class="sr" for="lang" data-i18n="lang.label">Idioma</label>' +
+    '<select id="lang" class="lang-select" aria-label="' + t("lang.label") + '" data-i18n-aria="lang.label">' + options + "</select>" +
+    '<button id="tema" type="button" aria-pressed="false"><span aria-hidden="true">◐</span></button>' +
+    "</div></header>" +
+    '<p id="draft-banner" class="aviso draft" hidden><span data-i18n="notice.draft"></span> <strong id="draft-lang"></strong></p>'
+  );
+
+  var main = document.querySelector("main");
+  if (main) {
+    main.id = "contenido";
+    main.insertAdjacentHTML("beforeend", '<p class="aviso" data-i18n="notice.synthetic">Datos sintéticos · resultados simulados, no es asesoría de inversión.</p>');
+  }
+  document.body.insertAdjacentHTML("beforeend",
+    '<footer class="foot"><p data-i18n="app.tagline"></p><p><a href="medicion.html" data-i18n="nav.medicion"></a></p></footer>'
+  );
+
+  var themeBtn = $("#tema");
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      var next = currentTheme() === "dark" ? "light" : "dark";
+      applyTheme(next);
+      store("eia_theme", next);
+      updateThemeButton();
+      if (window.onTheme) window.onTheme(next);
+    });
+  }
+
+  var lang = $("#lang");
+  if (lang) {
+    lang.addEventListener("change", async function () {
+      try {
+        await I18n.setLocale(lang.value);
+        updateDraft();
+        updateThemeButton();
+        if (window.onLocale) await window.onLocale();
+      } catch (err) {
+        showError(err);
+      }
+    });
+  }
+}
+
+function updateDraft() {
+  var banner = $("#draft-banner");
+  if (!banner || !window.I18n) return;
+  var m = I18n.meta();
+  banner.hidden = !m.draft;
+  var strong = $("#draft-lang");
+  if (strong) strong.textContent = m.draft ? m.endonym : "";
+}
+
+function showError(err) {
+  var main = document.querySelector("main");
+  if (!main) return;
+  if (window.UI) UI.error(main, err, function () { location.reload(); });
+  else main.insertAdjacentHTML("afterbegin", '<p class="err" role="alert">' + (err.message || err) + "</p>");
+}
+
+async function bootstrap() {
+  try { await I18n.init(); } catch (e) { console.error("i18n:", e); }
+  buildShell();
+  try { I18n.apply(document); } catch (e) { console.error(e); }
+  updateDraft();
+  updateThemeButton();
+  if (window.init) {
+    try { await window.init(); }
+    catch (e) { showError(e); }
+  }
+}
+
+document.addEventListener("DOMContentLoaded", bootstrap);

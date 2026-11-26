@@ -1,0 +1,6 @@
+{
+  "_meta": {
+    "code": "pseudo",
+    "description": "El locale pseudo se genera en tiempo de ejecución a partir de es-PE para medir truncados y desbordes."
+  }
+}
