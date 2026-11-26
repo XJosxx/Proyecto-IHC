@@ -15,3 +15,6 @@ secrets.*
 test-results/
 playwright-report/
 coverage/
+
+#No se incluye
+AGENTS.md

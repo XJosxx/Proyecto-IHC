@@ -1,12 +1,12 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Trading simulado Â· Ernesto Investing AI</title><link rel="stylesheet" href="css/styles.css"></head>
+<title>Trading simulado · Ernesto Investing AI</title><link rel="stylesheet" href="css/styles.css"></head>
 <body data-page="trading"><main>
 <h1>Trading simulado</h1>
-<p class="mut">Ã“rdenes a mercado al Ãºltimo precio sintÃ©tico. El efectivo y las posiciones se guardan en este navegador.</p>
+<p class="mut">Órdenes a mercado al último precio sintético. El efectivo y las posiciones se guardan en este navegador.</p>
 <div class="grid"><div class="card"><h2 style="margin-top:0">Orden</h2><form id="f" novalidate><label for="t">Activo</label><select id="t"></select><label for="s">Lado</label><select id="s"><option value="C">Comprar</option><option value="V">Vender</option></select><label for="q">Cantidad</label><input id="q" type="number" min="1" step="1" value="10" aria-describedby="msg"><p id="msg" role="status" class="mut"></p><button class="primary" type="submit">Enviar orden</button> <button type="button" id="rs">Reiniciar demo</button></form></div>
 <div class="card kpi"><div class="mut">Efectivo</div><div class="v" id="cash"></div><div class="mut" style="margin-top:.6rem">Valor del portafolio</div><div class="v" id="nav"></div></div></div>
-<h2>Posiciones</h2><div class="tw"><table><thead><tr><th scope="col">Ticker</th><th scope="col">Cant.</th><th scope="col">Costo prom.</th><th scope="col">Ãšltimo</th><th scope="col">P&amp;L</th></tr></thead><tbody id="tb"></tbody></table></div>
+<h2>Posiciones</h2><div class="tw"><table><thead><tr><th scope="col">Ticker</th><th scope="col">Cant.</th><th scope="col">Costo prom.</th><th scope="col">Último</th><th scope="col">P&amp;L</th></tr></thead><tbody id="tb"></tbody></table></div>
 <script src="js/i18n.js"></script><script src="js/format.js"></script><script src="js/ui.js"></script><script src="js/common.js"></script>
 <script>
 let D,S;
