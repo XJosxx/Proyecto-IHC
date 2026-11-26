@@ -1,10 +1,41 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Regresión de precios a 30 sesiones · Ernesto Investing AI</title><link rel="stylesheet" href="css/styles.css"></head>
-<body data-page="regresion"><main>
-<h1>Regresión de precios a 30 sesiones</h1>
-<div class="stub"><p><strong>Módulo por construir por su equipo.</strong> Proyectar 30 precios diarios futuros por activo con 18 regresores (11 de ML y 7 de DL), la mediana del ensamble y la banda p10–p90.</p>
-<h2>Qué debe contener</h2><ul><li>Gráfico: historia reciente + 30 sesiones proyectadas por modelo y el ensamble con su banda.</li><li>Selector de activo y de modelo (todos, solo ML, solo DL).</li><li>Tabla de métricas por modelo (MAPE, MAE, RMSE, mejora frente a la persistencia).</li><li>Etiqueta de retorno proyectado a 30 sesiones coloreada por signo.</li></ul>
-<p class="mut">Datos de entrada: <code>data/06_regresores_precio_30d.json</code>, <code>data/02_precios_sinteticos_504d.json</code>. Todos están simulados (patrones realistas).</p></div>
-<h2>Vista previa de los datos de entrada</h2><div id="prev"></div>
-<script src="js/i18n.js"></script><script src="js/format.js"></script><script src="js/ui.js"></script><script src="js/common.js"></script><script>window.STUB={files:['06_regresores_precio_30d.json', '02_precios_sinteticos_504d.json']}</script><script src="js/stub.js"></script></main></body></html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="reg.title">Regresión de precios a 30 sesiones</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="regresion">
+<main>
+<h1 data-i18n="reg.title"></h1>
+<p class="mut" data-i18n="reg.sub"></p>
+
+<div class="filters">
+  <div><label for="asset" data-i18n="reg.asset"></label><select id="asset"></select></div>
+  <div><label for="fam" data-i18n="reg.family"></label><select id="fam"></select></div>
+</div>
+
+<div id="kpis" class="grid" aria-live="polite"></div>
+
+<h2 data-i18n="reg.forecast"></h2>
+<div id="chart" class="chart tall" role="img" aria-label=""></div>
+
+<details class="card" style="margin-top:.8rem">
+  <summary data-i18n="common.viewTable"></summary>
+  <div id="altTable" class="tw" style="margin-top:.6rem"></div>
+</details>
+
+<h2 data-i18n="reg.metrics"></h2>
+<div id="metrics" class="tw"></div>
+
+<p class="aviso"><a href="optimizador.html" data-i18n="reg.linkOptimizer"></a></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/format.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/common.js"></script>
+<script src="js/modules/regresion.js"></script>
+</body>
+</html>

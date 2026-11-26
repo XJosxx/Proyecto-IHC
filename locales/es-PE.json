@@ -78,10 +78,22 @@
     "hour": "Hora",
     "date": "Fecha",
     "days": "días",
-    "sessions": { "one": "{n} sesión", "other": "{n} sesiones" },
-    "models": { "one": "{n} modelo", "other": "{n} modelos" },
-    "assets": { "one": "{n} activo", "other": "{n} activos" },
-    "results": { "one": "{n} resultado", "other": "{n} resultados" }
+    "sessions": {
+      "one": "{n} sesión",
+      "other": "{n} sesiones"
+    },
+    "models": {
+      "one": "{n} modelo",
+      "other": "{n} modelos"
+    },
+    "assets": {
+      "one": "{n} activo",
+      "other": "{n} activos"
+    },
+    "results": {
+      "one": "{n} resultado",
+      "other": "{n} resultados"
+    }
   },
   "errors": {
     "fetch": "No se pudo leer {file}. Abra el sitio desde un servidor (GitHub Pages o python -m http.server), no con doble clic."
@@ -226,7 +238,15 @@
     "models": "Modelos",
     "chart": "Proyección de precios a 30 sesiones",
     "empty": "No hay modelos para el filtro seleccionado.",
-    "linkOptimizer": "Ir al optimizador"
+    "linkOptimizer": "Ir al optimizador",
+    "date": "Fecha",
+    "p10": "p10",
+    "p90": "p90",
+    "cone": "Cono de volatilidad",
+    "consistency": "Coherencia del ensamble",
+    "checkOk": "Verificada (desvío {diff}).",
+    "checkBad": "Revisar: desvío {diff}.",
+    "noChart": "No se pudo cargar el gráfico. Use la tabla alternativa."
   },
   "opt": {
     "title": "Optimizador: Markowitz, NSGA-II y NSGA-III",

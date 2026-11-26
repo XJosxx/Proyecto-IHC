@@ -78,10 +78,22 @@
     "hour": "Time",
     "date": "Date",
     "days": "days",
-    "sessions": { "one": "{n} session", "other": "{n} sessions" },
-    "models": { "one": "{n} model", "other": "{n} models" },
-    "assets": { "one": "{n} asset", "other": "{n} assets" },
-    "results": { "one": "{n} result", "other": "{n} results" }
+    "sessions": {
+      "one": "{n} session",
+      "other": "{n} sessions"
+    },
+    "models": {
+      "one": "{n} model",
+      "other": "{n} models"
+    },
+    "assets": {
+      "one": "{n} asset",
+      "other": "{n} assets"
+    },
+    "results": {
+      "one": "{n} result",
+      "other": "{n} results"
+    }
   },
   "errors": {
     "fetch": "Could not read {file}. Open the site from a server (GitHub Pages or python -m http.server), not by double-clicking."
@@ -226,7 +238,15 @@
     "models": "Models",
     "chart": "30-session price forecast",
     "empty": "No models for the selected filter.",
-    "linkOptimizer": "Go to the optimizer"
+    "linkOptimizer": "Go to the optimizer",
+    "date": "Date",
+    "p10": "p10",
+    "p90": "p90",
+    "cone": "Volatility cone",
+    "consistency": "Ensemble consistency",
+    "checkOk": "Verified (deviation {diff}).",
+    "checkBad": "Check: deviation {diff}.",
+    "noChart": "The chart could not load. Use the alternative table."
   },
   "opt": {
     "title": "Optimizer: Markowitz, NSGA-II and NSGA-III",

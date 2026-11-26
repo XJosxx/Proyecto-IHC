@@ -49,7 +49,7 @@ Antes de implementar o modificar cualquier módulo, consulta según corresponda:
 
 ### 7.1 Estado actual del repositorio
 - Repositorio propio del equipo: `Proyecto-IHC` (remote `https://github.com/XJosxx/Proyecto-IHC.git`).
-- La rama `main` tiene los commits 1–3 (base, i18n y clasificación).
+- La rama `main` tiene los commits 1–4 (base, i18n y clasificación).
 - Ya existen el sitio base, `data/`, `docs/`, `locales/` y `figma-src/`.
 - Sistema base copiado; Commits 1–3 creados.
 
@@ -109,7 +109,7 @@ Proyecto-IHC/
   - `clasificacion.html` + `js/modules/clasificacion.js`: mapa de calor 26×18, consenso, métricas (exactitud, precisión, recall, F1, AUC, matriz de confusión), filtros grupo/familia; solo SUBE/BAJA con color+▲▼+signo.
   - Verificación: 468 celdas; sin tercera clase.
 
-- [ ] **Commit 4 — `feat(regresion): 30 sesiones con banda p10–p90`**
+- [x] **Commit 4 — `feat(regresion): 30 sesiones con banda p10–p90`**
   - `regresion.html` + js: historia + 30 proyecciones, mediana y banda/cono, selector activo y ML/DL, métricas, retorno con signo, tabla alternativa.
   - Verificación: mediana final = `precio_ultimo × (1 + retorno/100)` ± 0,01.
 
@@ -143,7 +143,7 @@ Proyecto-IHC/
 
 ### 7.5 Requisitos por módulo (resumen operativo)
 - [x] **Clasificación** (`05_...json`): 18 modelos (11 ML + 7 DL), binario estricto, consenso, métricas y honestidad (exactitud 52–58 %).
-- [ ] **Regresión** (`06_...json` + `02_...json`): 18 regresores, 30 precios, ensamble, banda p10–p90, incertidumbre siempre visible.
+- [x] **Regresión** (`06_...json` + `02_...json`): 18 regresores, 30 precios, ensamble, banda p10–p90, incertidumbre siempre visible.
 - [ ] **Optimizador** (`07_...json`): Markowitz (universo y elegibles), NSGA-II (2 obj.), NSGA-III (3 obj.), composición al seleccionar, aviso de simulación, sin recalcular en navegador.
 - [ ] **Portafolios** (`08_...json`): Conservador/Moderado/Agresivo comparables, pesos, razones.
 - [ ] **Backtesting** (`09_...json`): curvas, drawdown, métricas, rebalanceos, interpretación dinámica.
@@ -173,3 +173,4 @@ Proyecto-IHC/
 | 2026-11-26 | 4c46e89 | Commit 1: base, docs, figma-src, README y PROMPTS_USADOS. | Las 9 páginas y los 13 JSON presentes. |
 | 2026-11-26 | (pendiente) | Commit 2: motor i18n, 5 locales, format.js, ui.js, common.js y CSS lógico. | Locales válidos; JS sin errores de sintaxis. |
 | 2026-11-26 | (pendiente) | Commit 3: clasificación con mapa de calor 26×18, consenso y métricas; solo SUBE/BAJA. | 468 celdas; sin tercera clase; JS sin errores. |
+| 2026-11-26 | (pendiente) | Commit 4: regresión con historia, 30 proyecciones, mediana, banda p10–p90 y métricas. | Desvío del ensamble dentro de tolerancia; gráfico y tabla alternativa. |

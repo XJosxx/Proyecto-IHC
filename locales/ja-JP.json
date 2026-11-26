@@ -78,10 +78,22 @@
     "hour": "時刻",
     "date": "日付",
     "days": "日",
-    "sessions": { "one": "{n}セッション", "other": "{n}セッション" },
-    "models": { "one": "{n}モデル", "other": "{n}モデル" },
-    "assets": { "one": "{n}資産", "other": "{n}資産" },
-    "results": { "one": "{n}件", "other": "{n}件" }
+    "sessions": {
+      "one": "{n}セッション",
+      "other": "{n}セッション"
+    },
+    "models": {
+      "one": "{n}モデル",
+      "other": "{n}モデル"
+    },
+    "assets": {
+      "one": "{n}資産",
+      "other": "{n}資産"
+    },
+    "results": {
+      "one": "{n}件",
+      "other": "{n}件"
+    }
   },
   "errors": {
     "fetch": "{file} を読み込めませんでした。ダブルクリックではなく、サーバー（GitHub Pages または python -m http.server）から開いてください。"
@@ -226,7 +238,15 @@
     "models": "モデル",
     "chart": "30セッション価格予測",
     "empty": "選択したフィルターのモデルがありません。",
-    "linkOptimizer": "オプティマイザーへ"
+    "linkOptimizer": "オプティマイザーへ",
+    "date": "日付",
+    "p10": "p10",
+    "p90": "p90",
+    "cone": "ボラティリティコーン",
+    "consistency": "アンサンブルの整合性",
+    "checkOk": "確認済み（偏差 {diff}）。",
+    "checkBad": "要確認：偏差 {diff}。",
+    "noChart": "グラフを読み込めませんでした。代替表をご利用ください。"
   },
   "opt": {
     "title": "オプティマイザー：Markowitz、NSGA-II、NSGA-III",

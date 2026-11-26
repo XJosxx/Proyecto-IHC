@@ -78,10 +78,22 @@
     "hour": "Pacha",
     "date": "P'unchaw",
     "days": "p'unchawkuna",
-    "sessions": { "one": "{n} sesión", "other": "{n} sesionkuna" },
-    "models": { "one": "{n} modelo", "other": "{n} modelokuna" },
-    "assets": { "one": "{n} activo", "other": "{n} activokuna" },
-    "results": { "one": "{n} taripay", "other": "{n} taripaykuna" }
+    "sessions": {
+      "one": "{n} sesión",
+      "other": "{n} sesionkuna"
+    },
+    "models": {
+      "one": "{n} modelo",
+      "other": "{n} modelokuna"
+    },
+    "assets": {
+      "one": "{n} activo",
+      "other": "{n} activokuna"
+    },
+    "results": {
+      "one": "{n} taripay",
+      "other": "{n} taripaykuna"
+    }
   },
   "errors": {
     "fetch": "Manam {file} chaqllayta atikuchu. Servidorwan kichay (GitHub Pages utaq python -m http.server), manam iskay kutichu."
@@ -226,7 +238,15 @@
     "models": "Modelokuna",
     "chart": "30 sesión precio qhawachiy",
     "empty": "Manam modelokuna kanchu akllasqa suysuypaq.",
-    "linkOptimizer": "Allinchayman riy"
+    "linkOptimizer": "Allinchayman riy",
+    "date": "P'unchaw",
+    "p10": "p10",
+    "p90": "p90",
+    "cone": "Volatilidad cono",
+    "consistency": "Ensamble kikinchay",
+    "checkOk": "Takyasqa ({diff} diferencia).",
+    "checkBad": "Qhaway: {diff} diferencia.",
+    "noChart": "Gráficota mana chayamusqachu. Huk tabla llamk'achiy."
   },
   "opt": {
     "title": "Allinchay: Markowitz, NSGA-II, NSGA-III",
