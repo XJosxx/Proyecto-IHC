@@ -1,0 +1,17 @@
+# Dependencias y artefactos
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+
+# Credenciales y secretos
+.env
+.env.*
+*.pem
+*.key
+secrets.*
+
+# Salidas locales de pruebas
+test-results/
+playwright-report/
+coverage/
