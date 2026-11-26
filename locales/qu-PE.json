@@ -272,7 +272,13 @@
     "method": "Método",
     "id": "ID",
     "empty": "Manam puntokuna kanchu akllasqa suysuypaq.",
-    "chart": "Markowitz frontera, NSGA frentekuna"
+    "chart": "Markowitz frontera, NSGA frentekuna",
+    "sum": "Pesokuna huñusqa",
+    "max": "Aswan hatun peso",
+    "checkOk": "25 % tope hunt'a 1 huñusqata hunt'achin.",
+    "checkBad": "Pesokuna kamachikuyta qhaway.",
+    "view": "Composición qhaway",
+    "point": "Punto"
   },
   "port": {
     "title": "3 riesgo nivel portafoliokuna",

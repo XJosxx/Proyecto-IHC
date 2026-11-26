@@ -272,7 +272,13 @@
     "method": "Method",
     "id": "ID",
     "empty": "No points for the selected filters.",
-    "chart": "Markowitz frontier and NSGA fronts"
+    "chart": "Markowitz frontier and NSGA fronts",
+    "sum": "Weight sum",
+    "max": "Maximum weight",
+    "checkOk": "Meets the 25% cap and sums to 1.",
+    "checkBad": "Check the weight constraints.",
+    "view": "View composition",
+    "point": "Point"
   },
   "port": {
     "title": "Portfolios at 3 risk levels",

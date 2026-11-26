@@ -356,3 +356,29 @@ pre {
   th, td { padding: .32rem .38rem; }
   .aviso { margin-inline: .5rem; }
 }
+
+.chips { display: flex; gap: .4rem; flex-wrap: wrap; margin-block: .4rem; }
+.chip {
+  display: inline-block;
+  padding: .1rem .55rem;
+  border-radius: 999px;
+  border: 1px solid var(--bd);
+  background: var(--panel);
+  font-size: .82rem;
+  font-weight: 600;
+}
+.grad {
+  display: inline-block;
+  inline-size: 8rem;
+  block-size: .7rem;
+  border-radius: 4px;
+  border: 1px solid var(--bd);
+  vertical-align: middle;
+}
+.bar {
+  display: block;
+  block-size: .5rem;
+  min-inline-size: 2px;
+  border-radius: 3px;
+  background: var(--ac);
+}

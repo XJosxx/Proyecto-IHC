@@ -272,7 +272,13 @@
     "method": "Método",
     "id": "ID",
     "empty": "No hay puntos para los filtros seleccionados.",
-    "chart": "Frontera de Markowitz y frentes NSGA"
+    "chart": "Frontera de Markowitz y frentes NSGA",
+    "sum": "Suma de pesos",
+    "max": "Peso máximo",
+    "checkOk": "Cumple el tope de 25 % y la suma 1.",
+    "checkBad": "Revisar las restricciones de pesos.",
+    "view": "Ver composición",
+    "point": "Punto"
   },
   "port": {
     "title": "Portafolios de 3 niveles de riesgo",

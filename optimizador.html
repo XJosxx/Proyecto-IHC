@@ -1,10 +1,48 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Optimizador: frontera de Markowitz, NSGA-II y NSGA-III · Ernesto Investing AI</title><link rel="stylesheet" href="css/styles.css"></head>
-<body data-page="optimizador"><main>
-<h1>Optimizador: frontera de Markowitz, NSGA-II y NSGA-III</h1>
-<div class="stub"><p><strong>Módulo por construir por su equipo.</strong> Dibujar la curva eficiente de Markowitz y los frentes de portafolios óptimos de NSGA-II (2 objetivos) y NSGA-III (3 objetivos), combinando los activos con consenso SUBE y proyección de regresión positiva.</p>
-<h2>Qué debe contener</h2><ul><li>Gráfico riesgo–retorno con la frontera de Markowitz y los frentes NSGA-II y NSGA-III superpuestos.</li><li>Para NSGA-III, color por CVaR 95 % (tercer objetivo).</li><li>Al hacer clic en un punto: composición del portafolio (pesos) y sus métricas.</li><li>Aviso visible de que NSGA-II/III están simulados.</li></ul>
-<p class="mut">Datos de entrada: <code>data/07_optimizador_markowitz_nsga.json</code>, <code>data/04_matriz_correlacion_covarianza.json</code>. Todos están simulados (patrones realistas).</p></div>
-<h2>Vista previa de los datos de entrada</h2><div id="prev"></div>
-<script src="js/i18n.js"></script><script src="js/format.js"></script><script src="js/ui.js"></script><script src="js/common.js"></script><script>window.STUB={files:['07_optimizador_markowitz_nsga.json', '04_matriz_correlacion_covarianza.json']}</script><script src="js/stub.js"></script></main></body></html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="opt.title">Optimizador de portafolios</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="optimizador">
+<main>
+<h1 data-i18n="opt.title"></h1>
+<p class="mut" data-i18n="opt.sub"></p>
+<p class="aviso" data-i18n="opt.notice"></p>
+
+<div class="filters">
+  <div><label for="method" data-i18n="opt.method"></label><select id="method"></select></div>
+  <div><label for="point" data-i18n="opt.point"></label><select id="point" style="max-inline-size:28rem"></select></div>
+</div>
+
+<h2 data-i18n="opt.frontier"></h2>
+<div id="chart" class="chart tall" role="img" aria-label=""></div>
+<div id="cvarLegend" class="legend" style="margin-top:.4rem" hidden>
+  <span data-i18n="opt.cvar"></span>
+  <span id="cvarMin"></span>
+  <span class="grad" aria-hidden="true"></span>
+  <span id="cvarMax"></span>
+</div>
+
+<div id="panel" class="grid" aria-live="polite" style="margin-top:.8rem"></div>
+
+<details class="card" style="margin-top:.8rem">
+  <summary data-i18n="opt.tablePoints"></summary>
+  <div id="altTable" class="tw" style="margin-top:.6rem"></div>
+</details>
+
+<h2 data-i18n="opt.elegibles"></h2>
+<div id="elegibles"></div>
+
+<p class="aviso" data-i18n="opt.explain"></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/format.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/common.js"></script>
+<script src="js/modules/optimizador.js"></script>
+</body>
+</html>
