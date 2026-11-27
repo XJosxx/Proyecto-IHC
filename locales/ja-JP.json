@@ -327,7 +327,14 @@
     "toggleDrawdown": "ドローダウンを表示",
     "empty": "バックテストデータがありません。",
     "chartCurve": "ポートフォリオとベンチマークの資産曲線",
-    "chartDrawdown": "ポートフォリオとベンチマークのドローダウン"
+    "chartDrawdown": "ポートフォリオとベンチマークのドローダウン",
+    "checkOk": "最終曲線は指標と一致しています（±0.05）。",
+    "checkBad": "最終曲線が指標と一致しません。",
+    "rebalanceCount": {
+      "one": "{n} 回のリバランス",
+      "other": "{n} 回のリバランス"
+    },
+    "equalWeight": "均等ウェイト（1/N）"
   },
   "profile": {
     "title": "プロフィール",

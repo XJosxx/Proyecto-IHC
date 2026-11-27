@@ -327,7 +327,14 @@
     "toggleDrawdown": "Mostrar drawdown",
     "empty": "No hay datos de backtesting.",
     "chartCurve": "Curvas de capital de carteras y referencias",
-    "chartDrawdown": "Drawdown de carteras y referencias"
+    "chartDrawdown": "Drawdown de carteras y referencias",
+    "checkOk": "Curva final coherente con la métrica (±0,05).",
+    "checkBad": "La curva final no coincide con la métrica.",
+    "rebalanceCount": {
+      "one": "{n} rebalanceo",
+      "other": "{n} rebalanceos"
+    },
+    "equalWeight": "Igual ponderado (1/N)"
   },
   "profile": {
     "title": "Perfil",

@@ -327,7 +327,14 @@
     "toggleDrawdown": "Show drawdown",
     "empty": "No backtesting data.",
     "chartCurve": "Equity curves of portfolios and benchmarks",
-    "chartDrawdown": "Drawdown of portfolios and benchmarks"
+    "chartDrawdown": "Drawdown of portfolios and benchmarks",
+    "checkOk": "Final curve matches the metric (±0.05).",
+    "checkBad": "The final curve does not match the metric.",
+    "rebalanceCount": {
+      "one": "{n} rebalance",
+      "other": "{n} rebalances"
+    },
+    "equalWeight": "Equal weight (1/N)"
   },
   "profile": {
     "title": "Profile",

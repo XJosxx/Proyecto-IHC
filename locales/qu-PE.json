@@ -327,7 +327,14 @@
     "toggleDrawdown": "Drawdownta qhaway",
     "empty": "Manam backtesting willakuy kanchu.",
     "chartCurve": "Portafolio, referencia capital curvakuna",
-    "chartDrawdown": "Portafolio, referencia drawdown"
+    "chartDrawdown": "Portafolio, referencia drawdown",
+    "checkOk": "Tukuy curva métrica kikinchakun (±0,05).",
+    "checkBad": "Tukuy curva manam métrica kikinchakunchu.",
+    "rebalanceCount": {
+      "one": "{n} kutipay",
+      "other": "{n} kutipaykuna"
+    },
+    "equalWeight": "Kikin peso (1/N)"
   },
   "profile": {
     "title": "Perfil",

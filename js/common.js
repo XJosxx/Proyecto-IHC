@@ -139,6 +139,7 @@ function updateDraft() {
 }
 
 function showError(err) {
+  console.error(err);
   var main = document.querySelector("main");
   if (!main) return;
   if (window.UI) UI.error(main, err, function () { location.reload(); });
