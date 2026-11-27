@@ -27,7 +27,8 @@
 
   function pseudoize(text) {
     if (typeof text !== "string" || !text.trim()) return text;
-    var mapped = text.replace(/[A-Za-z]/g, function (ch) {
+    var mapped = text.replace(/\{\w+\}|[A-Za-z]/g, function (ch) {
+      if (ch.charAt(0) === "{") return ch;
       var low = ch.toLowerCase();
       var acc = ACCENTS[low];
       if (!acc) return ch;

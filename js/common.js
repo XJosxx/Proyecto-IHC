@@ -83,7 +83,7 @@ function buildShell() {
 
   document.body.insertAdjacentHTML("afterbegin",
     '<a class="skip" href="#contenido" data-i18n="common.skip">Saltar al contenido</a>' +
-    '<header class="top"><div class="bar">' +
+    '<header class="top"><div class="shell-bar">' +
     '<a class="brand" href="index.html"><span data-i18n="app.brand">Ernesto Investing AI</span></a>' +
     '<nav aria-label="' + t("nav.label") + '" data-i18n-aria="nav.label"><ul>' + nav + "</ul></nav>" +
     '<span class="sp"></span>' +
@@ -97,10 +97,11 @@ function buildShell() {
   var main = document.querySelector("main");
   if (main) {
     main.id = "contenido";
-    main.insertAdjacentHTML("beforeend", '<p class="aviso" data-i18n="notice.synthetic">Datos sintéticos · resultados simulados, no es asesoría de inversión.</p>');
+    var notice = ["dashboard", "watchlist", "trading", "leaderboard"].indexOf(page) !== -1 ? "live.mixedNotice" : "notice.synthetic";
+    main.insertAdjacentHTML("afterbegin", '<p class="aviso" data-i18n="' + notice + '"></p>');
   }
   document.body.insertAdjacentHTML("beforeend",
-    '<footer class="foot"><p data-i18n="app.tagline"></p><p><a href="medicion.html" data-i18n="nav.medicion"></a></p></footer>'
+    '<footer class="foot"><p data-i18n="app.tagline"></p></footer>'
   );
 
   var themeBtn = $("#tema");
@@ -157,15 +158,25 @@ window.updateThemeButton = updateThemeButton;
 window.updateDraft = updateDraft;
 
 async function bootstrap() {
-  try { await I18n.init(); } catch (e) { console.error("i18n:", e); }
+  try { await I18n.init(); } catch (e) { window.appFailed = true; console.error("i18n:", e); }
   buildShell();
   try { I18n.apply(document); } catch (e) { console.error(e); }
   updateDraft();
   updateThemeButton();
   if (window.init) {
+    var loading = document.createElement("div");
+    loading.setAttribute("role", "status");
+    loading.setAttribute("aria-live", "polite");
+    loading.className = "state";
+    loading.textContent = t("common.loading");
+    var main = document.querySelector("main");
+    if (main) main.insertBefore(loading, main.firstChild);
     try { await window.init(); }
-    catch (e) { showError(e); }
+    catch (e) { window.appFailed = true; showError(e); }
+    finally { loading.remove(); }
   }
+  window.appReady = true;
+  document.dispatchEvent(new Event("app:ready"));
 }
 
 document.addEventListener("DOMContentLoaded", bootstrap);

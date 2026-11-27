@@ -14,7 +14,7 @@
     var host = $("#resumen");
     if (!host) return;
     var p = store("eia_portfolio");
-    var w = store("eia_watchlist");
+    var w = store("eia_watch") || store("eia_watchlist");
     var o = store("eia_orders");
     var nw = Array.isArray(w) ? w.length : 0;
     var no = Array.isArray(o) ? o.length : 0;

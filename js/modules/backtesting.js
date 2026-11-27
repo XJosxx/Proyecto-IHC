@@ -11,7 +11,10 @@
     Moderado: "port.levelModerado",
     Agresivo: "port.levelAgresivo"
   };
-  var REF_COLORS = { SPY: "#7f8fa6", QQQ: "#a78bd8", EPU: "#d98a3d", "Igual ponderado (1/N)": "#2aa8a8" };
+  var REF_COLORS = {
+    light: { SPY: "#425b76", QQQ: "#674092", EPU: "#884400", "Igual ponderado (1/N)": "#00675f" },
+    dark: { SPY: "#afc4dd", QQQ: "#d2b8ff", EPU: "#ffc17f", "Igual ponderado (1/N)": "#7ce0d3" }
+  };
 
   function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
 
@@ -29,14 +32,15 @@
   }
 
   function seriesDefs() {
+    var colors = REF_COLORS[currentTheme()];
     return [
       { key: "Conservador", src: "carteras", ref: false, color: css("--ac") },
       { key: "Moderado", src: "carteras", ref: false, color: css("--ac2") },
       { key: "Agresivo", src: "carteras", ref: false, color: css("--warn") },
-      { key: "SPY", src: "referencias", ref: true, color: REF_COLORS.SPY },
-      { key: "QQQ", src: "referencias", ref: true, color: REF_COLORS.QQQ },
-      { key: "EPU", src: "referencias", ref: true, color: REF_COLORS.EPU },
-      { key: "Igual ponderado (1/N)", src: "referencias", ref: true, color: REF_COLORS["Igual ponderado (1/N)"] }
+      { key: "SPY", src: "referencias", ref: true, color: colors.SPY },
+      { key: "QQQ", src: "referencias", ref: true, color: colors.QQQ },
+      { key: "EPU", src: "referencias", ref: true, color: colors.EPU },
+      { key: "Igual ponderado (1/N)", src: "referencias", ref: true, color: colors["Igual ponderado (1/N)"] }
     ];
   }
 

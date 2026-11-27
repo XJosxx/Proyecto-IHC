@@ -52,19 +52,17 @@
     setTimeout(function () { if (item.parentNode) item.parentNode.removeChild(item); }, 3200);
   }
 
-  var lastFocus = null;
-
   // Diálogo modal accesible; devuelve una promesa que resuelve true/false.
   function confirmDialog(options) {
     var opts = options || {};
     return new Promise(function (resolve) {
-      lastFocus = document.activeElement;
+      var lastFocus = document.activeElement;
       var backdrop = document.createElement("div");
       backdrop.className = "modal-backdrop";
       backdrop.innerHTML =
-        '<div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">' +
+        '<div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-description">' +
         '<h2 id="modal-title">' + escapeHtml(opts.title || t("common.confirm")) + "</h2>" +
-        '<p class="modal-body">' + escapeHtml(opts.body || "") + "</p>" +
+        '<p id="modal-description" class="modal-body">' + escapeHtml(opts.body || "") + "</p>" +
         '<div class="modal-actions">' +
         '<button type="button" class="cancel">' + escapeHtml(t("common.cancel")) + "</button>" +
         '<button type="button" class="primary ok">' + escapeHtml(opts.confirmLabel || t("common.confirm")) + "</button>" +
@@ -91,7 +89,7 @@
       cancel.addEventListener("click", function () { close(false); });
       backdrop.addEventListener("click", function (e) { if (e.target === backdrop) close(false); });
       document.addEventListener("keydown", onKey);
-      ok.focus();
+      cancel.focus();
     });
   }
 
