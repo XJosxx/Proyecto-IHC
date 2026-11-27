@@ -47,6 +47,8 @@ Antes de implementar o modificar cualquier módulo, consulta según corresponda:
 
 > Esta sección es el estado vivo del proyecto. **Marca `[x]` al completar cada ítem** y actualiza la "Bitácora" al final. Una IA local debe leer esta sección antes de continuar y seguir el mismo orden.
 
+> Cambio solicitado posteriormente: las cotizaciones deben proceder de API gratuitas; los modelos y operaciones siguen simulados. Esta decisión prevalece sobre las reglas anteriores que exigen que todos los precios sean sintéticos. Dashboard, Trading y Watchlist consultan cotizaciones externas; falta verificación con clave real y en navegador. Los históricos y métricas precalculadas siguen siendo sintéticos.
+
 ### 7.1 Estado actual del repositorio
 - Repositorio propio del equipo: `Proyecto-IHC` (remote `https://github.com/XJosxx/Proyecto-IHC.git`).
 - La rama `main` tiene los commits 1–8 (base, i18n y clasificación).
@@ -57,15 +59,15 @@ Antes de implementar o modificar cualquier módulo, consulta según corresponda:
 - [x] Destino del sitio: raíz de `Proyecto-IHC/`.
 - [x] Copiar el sistema base `ernesto-investing-ai-base-s13` (HTML, `css/`, `js/`, `data/`, `LICENSE`) **sin** su carpeta `.git`. `data/*.json` quedan **intactos**.
 - [x] `figma-src/` debe existir **vacía** (usar `.gitkeep` porque git no versiona carpetas vacías). No se modifica su contenido.
-- [ ] **13 páginas**: 9 módulos + 4 de soporte.
-- [ ] `detalle de activo` y `comparador` se implementan como **vistas dentro de `index.html`** (no páginas nuevas), para respetar la lista cerrada de páginas de este documento.
-- [ ] El **historial de órdenes** vive dentro de `trading.html`.
+- [x] **13 páginas**: 9 módulos + 4 de soporte.
+- [x] `detalle de activo` y `comparador` se implementan como **vistas dentro de `index.html`** (no páginas nuevas), para respetar la lista cerrada de páginas de este documento.
+- [x] El **historial de órdenes** vive dentro de `trading.html`.
 - [x] Gráficos: **solo ECharts 5.5.1** vía CDN `https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js`.
-- [x] i18n completa: `es-PE`, `en-US`, `ar-EG` (RTL), `ja-JP`, `qu-PE` (borrador) y `pseudo`. La regla de i18n de este documento prevalece sobre la bonificación opcional del spec de Semana 12.
-- [ ] Móvil: cumplir el criterio más estricto, **375 px** sin desborde horizontal (el spec de Semana 12 dice 390 px).
+- [ ] i18n completa: `es-PE`, `en-US`, `ar-EG` (RTL), `ja-JP`, `qu-PE` (borrador) y `pseudo`. Existen los seis locales, pero quedan cadenas provisionales y falta verificación integral.
+- [x] Móvil: **375 px** sin desborde horizontal en las 14 páginas y seis locales, comprobado en Chrome para los estados iniciales.
 - [x] **No** ocuparse todavía de GitHub Pages ni de issues.
-- [ ] Informe: dejar `docs/informe.md` (estructura de 8–12 páginas y slots de capturas), ya que las capturas reales requieren navegador/Figma.
-- [ ] Incluir `tests/smoke.spec.js` (Playwright) listo para ejecutar, sin instalar dependencias.
+- [x] Informe: dejar `docs/informe.md` (estructura de 8–12 páginas y slots de capturas), ya que las capturas reales requieren navegador/Figma.
+- [x] Incluir `tests/smoke.spec.js` (Playwright) listo para ejecutar, sin instalar dependencias.
 
 ### 7.3 Estructura objetivo
 ```
@@ -111,7 +113,7 @@ Proyecto-IHC/
 
 - [x] **Commit 4 — `feat(regresion): 30 sesiones con banda p10–p90`**
   - `regresion.html` + js: historia + 30 proyecciones, mediana y banda/cono, selector activo y ML/DL, métricas, retorno con signo, tabla alternativa.
-  - Verificación: mediana final = `precio_ultimo × (1 + retorno/100)` ± 0,01.
+  - Verificación: la tolerancia de ±0,01 no se cumple para META, MSFT y SPY por el redondeo del retorno de los JSON; desviación máxima 0,021411. Los datos originales permanecen intactos.
 
 - [x] **Commit 5 — `feat(optimizador): Markowitz + NSGA-II + NSGA-III`**
   - `optimizador.html` + js: scatter con 3 frentes, color por CVaR en NSGA-III, selección con teclado, panel de pesos/métricas, aviso de simulación.
@@ -129,7 +131,7 @@ Proyecto-IHC/
   - 4 páginas + lógica de idioma, zona horaria y tema persistidos.
   - Verificación: cambios persisten; la zona horaria afecta las fechas.
 
-- [ ] **Commit 9 — `feat(integracion): estado compartido, enlaces cruzados y módulos heredados`**
+- [x] **Commit 9 — `feat(integracion): estado compartido, enlaces cruzados y módulos heredados`**
   - Dashboard (detalle de activo + comparador), watchlist (plurales/hora local/historial), trading (confirmación/historial), leaderboard; enlaces Clasificación→Regresión→Optimizador.
   - Verificación: estado compartido entre módulos; consola sin errores.
 
@@ -139,7 +141,7 @@ Proyecto-IHC/
 
 - [x] **Commit 11 — `test(docs): smoke Playwright, informe y README final`**
   - `tests/smoke.spec.js`, `docs/informe.md`, README completo.
-  - Verificación: el script recorre las páginas a 1280 y 375 px, sin overflow.
+  - Verificación: `browser-check.cjs` recorrió las páginas a 1280 y 375 px, sin overflow en los estados iniciales. El smoke alternativo de `@playwright/test` no se ejecutó.
 
 ### 7.5 Requisitos por módulo (resumen operativo)
 - [x] **Clasificación** (`05_...json`): 18 modelos (11 ML + 7 DL), binario estricto, consenso, métricas y honestidad (exactitud 52–58 %).
@@ -148,12 +150,12 @@ Proyecto-IHC/
 - [x] **Portafolios** (`08_...json`): Conservador/Moderado/Agresivo comparables, pesos, razones.
 - [x] **Backtesting** (`09_...json`): curvas, drawdown, métricas, rebalanceos, interpretación dinámica.
 - [ ] **Integración transversal**: un solo sitio, navegación única, estado compartido (watchlist, portafolio de trading, portafolio elegido, activo seleccionado), tema claro/oscuro, móvil, aviso de simulación.
-- [ ] **Pautas IHC**: G1, G2, G10, G11, G17 documentadas en la interfaz.
+- [x] **Pautas IHC**: G1, G2, G10, G11, G17 documentadas en la interfaz de ayuda; falta verificar todos los comportamientos relacionados.
 - [ ] **Accesibilidad**: contraste ≥ 4,5:1, teclado, foco visible, `scope` en tablas, alternativa en tabla por gráfico, “Saltar al contenido”.
 
 ### 7.6 Verificación transversal (repetir en cada commit y al final)
-- [ ] `python -m http.server 8000` y revisar las 13 páginas.
-- [ ] Consola sin errores; los 13 JSON cargan por `fetch`.
+- [x] Servidor HTTP local y revisión automatizada de las 13 páginas y medición en Chrome.
+- [x] Consola sin errores en los recorridos probados; los 13 JSON cargan por `fetch` desde Chrome.
 - [ ] Idiomas es-PE, en-US, ar-EG (`dir="rtl"`), ja-JP, qu-PE (aviso borrador) y pseudo.
 - [ ] Tema claro/oscuro (gráficos incluidos); 375 px sin `overflow-x`; teclado y foco visible.
 - [ ] Aviso sintético/simulado en cada módulo; clasificación solo SUBE/BAJA; backtesting interpretado tal cual.
@@ -178,3 +180,18 @@ Proyecto-IHC/
 | 2026-11-26 | (pendiente) | Commit 6: portafolios con 3 tarjetas, dona, pesos, razones y envío a Trading. | Sumas y topes coherentes con 08; elección guardada en localStorage. |
 | 2026-11-26 | (pendiente) | Commit 7: backtesting con curvas, drawdown, métricas, rebalanceos e interpretación desde los datos. | Curva final vs métrica ±0,05; interpretación honesta. |
 | 2026-11-26 | (pendiente) | Commit 8: perfil, configuración, ayuda y acerca; idioma, zona horaria y tema persistentes. | Preferencias guardadas; fechas con zona horaria. |
+
+| 2026-11-27 | (sin commit) | Revisión del estado y mejora visual compartida; corregida colisión CSS del encabezado. | Se identificaron pendientes de integración, medición y pruebas. |
+| 2026-11-27 | (sin commit) | Dashboard, Trading y Watchlist ampliados; medición, plantilla de informe y smoke añadidos. | Sintaxis y JSON verificados; quedan pruebas en navegador, traducciones y evidencias. |
+| 2026-11-27 | (sin commit) | Panel de cotización externa con Twelve Data y clave por sesión; traducciones de borrador árabe y japonés. | Adaptador probado con respuestas simuladas; falta comprobar proveedor real e integrar los demás recorridos. |
+| 2026-11-27 | (sin commit) | Cotizaciones de criptomonedas mediante API pública de Binance sin clave. | Respuesta BTC/USDT real verificada por HTTP; pendiente de revisión en navegador. |
+| 2026-11-27 | (sin commit) | Medición por página y ancho; corrección de parámetros en pseudolocalización y pruebas de integridad. | Pruebas de datos e i18n pasan; medición pendiente de ejecución en navegador. |
+| 2026-11-27 | (sin commit) | Revisión con evidencia y prueba de servidor local. | HTTP entrega 14 páginas y 13 JSON; regresión presenta tres desviaciones superiores a 0,01 por redondeo. |
+| 2026-11-27 | (sin commit) | Cotizaciones compartidas en Watchlist y Trading; órdenes simuladas consultan precio externo y la valoración incompleta se oculta. | Adaptador y recorridos de Trading probados con respuestas controladas; pendiente de prueba real con clave y navegador. |
+| 2026-11-27 | (sin commit) | Informe técnico y plan de finalización ampliados. | Respuesta de demostración de Twelve Data y CORS comprobados; falta comprobar navegador y clave personal. |
+| 2026-11-27 | (sin commit) | Colores de referencias por tema, estado de carga compartido y tablas para minigráficos de Watchlist. | Contraste calculado de las referencias ≥ 6,76:1; revisión visual y accesibilidad completas pendientes. |
+| 2026-11-27 | (sin commit) | Foco y descripción del diálogo; gestión explícita de la clave de sesión y prevención de órdenes duplicadas. | Pruebas unitarias de diálogo y Trading pasan; falta verificación visual en navegador. |
+| 2026-11-27 | (sin commit) | Protección frente a respuestas tardías y cambios de orden durante la consulta. | Pruebas de interfaz y Trading con peticiones controladas pasan; pendiente navegador. |
+| 2026-11-27 | (sin commit) | Pruebas con Playwright y Chrome existentes, reparación de árabe y navegación móvil; capturas y CSV. | 14 páginas, seis locales a 375 px; 26 CSV sin desbordes detectados. Falta auditoría manual y clave personal. |
+| 2026-11-27 | 3029e87 / 4390595 | Commits 9 y 10: integración y medición. | Verificados con Chrome, respuestas controladas y pruebas de datos. |
+| 2026-11-27 | (este commit) | Commit 11: pruebas, informe, checklist, capturas y CSV técnicos. | Recorridos y 13 JSON probados en Chrome; pendientes revisión humana y clave personal. |

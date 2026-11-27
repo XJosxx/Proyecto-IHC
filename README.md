@@ -1,6 +1,6 @@
 # Ernesto Investing AI — Sistema Web Integrado (IHC 2026-II)
 
-Sitio bursátil **educativo** construido con HTML5, CSS3 y JavaScript puro (sin frameworks ni compilación). Lee **datos sintéticos** desde `data/*.json`. Los precios son sintéticos y anclados al cierre del 11-nov-2026; **no es asesoría de inversión**.
+Sitio bursátil **educativo** construido con HTML5, CSS3 y JavaScript puro (sin frameworks ni compilación). Dashboard, Watchlist y Trading pueden solicitar cotizaciones externas; las operaciones, posiciones iniciales, históricos de demostración y modelos son simulados. No es asesoría de inversión.
 
 ## Integrantes
 
@@ -42,13 +42,17 @@ python -m http.server 8000
 
 Abra <http://127.0.0.1:8000>.
 
+Para consultar cotizaciones de acciones y ETF, obtenga una clave del plan gratuito de [Twelve Data](https://twelvedata.com/pricing), introdúzcala en el Dashboard y guárdela. La clave y las últimas respuestas se conservan en `sessionStorage` de la pestaña y se envían directamente al proveedor; no se incluyen en el repositorio. La cobertura, el retraso y los límites dependen del plan y la bolsa; la fecha devuelta no garantiza tiempo real. Watchlist permite actualizar activos uno a uno. Trading consulta una cotización antes de cada orden simulada y no calcula el valor total si faltan cotizaciones. El costo inicial y los umbrales siguen siendo de demostración, y el historial de precios del Dashboard es sintético.
+
+El panel de criptomonedas consulta la API pública de Binance sin clave ni registro. Presenta precios en USDT, no en USD, y la hora de la ventana de 24 horas informada por el proveedor. Su disponibilidad depende de la red y la región; los errores se muestran sin reemplazar el precio con datos sintéticos.
+
 ## Datos (`data/`)
 
 13 archivos JSON sintéticos: universo de 26 activos, historia de 504 sesiones, OHLCV de 120, matriz de correlación, clasificadores, regresores, optimizador, portafolios, backtesting, dashboard, watchlist, leaderboard y parámetros. **No modificar** estos archivos: se leen, no se inventan.
 
 ## Internacionalización
 
-- Locales: `es-PE`, `en-US`, `ar-EG` (RTL), `ja-JP`, `qu-PE` (borrador) y `pseudo`.
+- Locales: `es-PE`, `en-US`, `ar-EG` (RTL), `ja-JP`, `qu-PE` y `pseudo`. Árabe, japonés y quechua son borradores; algunas cadenas nuevas están provisionalmente en inglés y requieren revisión.
 - Formateo con `Intl.NumberFormat`, `Intl.DateTimeFormat`, `Intl.PluralRules` e `Intl.Collator`.
 - La cantidad y la divisa (USD) **no se convierten** al cambiar de idioma.
 - Selector por endónimo, sin banderas.
@@ -59,7 +63,13 @@ Abra <http://127.0.0.1:8000>.
 css/  js/  locales/  data/  docs/  figma-src/  tests/
 ```
 
-`figma-src/` contiene el `src` exportado de Figma **sin editar**.
+`figma-src/` está reservada para recursos de Figma; el enlace y las capturas siguen pendientes.
+
+Las pruebas de `tests/smoke.spec.js` requieren que `@playwright/test` esté disponible y que el servidor local esté activo. No se incluyen dependencias instaladas en el repositorio. La página de medición permite elegir una de las 13 páginas y un ancho; sus resultados no sustituyen una revisión de estados interactivos ni de accesibilidad.
+
+Las comprobaciones sin dependencias se ejecutan con `node tests/static-check.cjs`, `node tests/http-check.cjs`, `node tests/data-integrity.cjs`, `node tests/i18n.test.cjs`, `node tests/quotes.test.cjs`, `node tests/quotes-ui.test.cjs`, `node tests/trading.test.cjs` y `node tests/ui.test.cjs`; las pruebas de cotizaciones y Trading usan respuestas simuladas y no prueban la conexión con el proveedor. Para las pruebas de navegador, con Playwright disponible, iniciar el servidor y ejecutar `npx playwright test tests/smoke.spec.js`.
+
+También se puede ejecutar `node tests/browser-check.cjs` con Playwright disponible y un navegador Chromium instalado. Este script inicia y detiene su propio servidor; las variables opcionales `PLAYWRIGHT_CORE_PATH` y `BROWSER_PATH` permiten indicar instalaciones existentes. Las capturas y los CSV técnicos generados están en `docs/capturas/`.
 
 ## Licencia
 

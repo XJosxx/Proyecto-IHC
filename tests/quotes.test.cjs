@@ -1,0 +1,38 @@
+/* Pruebas aisladas del adaptador de cotizaciones con respuestas controladas. */
+const assert = require('node:assert/strict'), fs = require('node:fs'), vm = require('node:vm');
+const values = new Map();
+let response, request;
+const context = { window: {}, URL, Date, Number, String, Error, sessionStorage: { getItem: key => values.get(key) || null, setItem: (key, value) => values.set(key, value) }, fetch: async (url, options) => { request = { url, options }; return response; } };
+vm.createContext(context); vm.runInContext(fs.readFileSync('js/quotes.js', 'utf8'), context);
+(async () => {
+  await assert.rejects(context.window.LiveQuotes.fetchQuote('AAPL'), /missingKey/);
+  values.set('eia_market_api_key', 'test-key');
+  response = { ok: true, json: async () => ({ symbol: 'AAPL', close: '125.42', currency: 'USD', datetime: '2026-11-27 16:00:00', exchange: 'NASDAQ' }) };
+  const quote = await context.window.LiveQuotes.fetchQuote('AAPL');
+  assert.equal(quote.price, 125.42); assert.equal(quote.source, 'Twelve Data');
+  assert.equal(context.window.LiveQuotes.cached('AAPL').price, 125.42);
+  assert.equal(request.options.headers.Authorization, 'apikey test-key'); assert.equal(request.url.includes('test-key'), false);
+  response = { ok: true, json: async () => ({ status: 'error', message: 'sensitive provider detail' }) };
+  await assert.rejects(context.window.LiveQuotes.fetchQuote('AAPL'), error => error.message === 'providerError');
+  response = { ok: true, json: async () => ({ close: 'NaN' }) };
+  await assert.rejects(context.window.LiveQuotes.fetchQuote('AAPL'), /providerError/);
+  response = { ok: true, json: async () => ({ symbol: 'AAPL', close: '1', currency: 'EUR', datetime: '2026-11-27' }) };
+  await assert.rejects(context.window.LiveQuotes.fetchQuote('AAPL'), /providerError/);
+  response = { ok: true, json: async () => ({ symbol: 'BTCUSDT', lastPrice: '98765.43', priceChangePercent: '-1.25', closeTime: 1800000000000 }) };
+  const crypto = await context.window.LiveQuotes.fetchCrypto('BTCUSDT');
+  assert.equal(crypto.price, 98765.43); assert.equal(crypto.change, -1.25);
+  assert.equal(request.options.headers, undefined); assert.match(request.url, /data-api\.binance\.vision/);
+  response = { ok: true, json: async () => ({ symbol: 'ETHUSDT', lastPrice: '1', closeTime: 1800000000000 }) };
+  await assert.rejects(context.window.LiveQuotes.fetchCrypto('BTCUSDT'), /providerError/);
+  response = { ok: true, json: async () => ({ symbol: 'BTCUSDT', lastPrice: '1', closeTime: 1800000000000 }) };
+  assert.equal((await context.window.LiveQuotes.fetchCrypto('BTCUSDT')).change, null);
+  response = { ok: true, json: async () => ({ symbol: 'BTCUSDT', lastPrice: '1', closeTime: 1e99 }) };
+  await assert.rejects(context.window.LiveQuotes.fetchCrypto('BTCUSDT'), /providerError/);
+  let release;
+  context.fetch = () => new Promise(resolve => { release = resolve; });
+  const pending = context.window.LiveQuotes.fetchQuote('MSFT');
+  values.delete('eia_market_api_key'); values.delete('eia_market_quotes');
+  release({ ok: true, json: async () => ({ symbol: 'MSFT', close: '20', currency: 'USD', datetime: '2026-11-27' }) });
+  await pending; assert.equal(context.window.LiveQuotes.cached('MSFT'), null);
+  console.log('Adaptador de cotizaciones: clave, respuesta válida y errores verificados con datos de prueba.');
+})().catch(error => { console.error(error); process.exitCode = 1; });
