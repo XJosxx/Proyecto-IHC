@@ -349,7 +349,8 @@
     "name": "Alias name",
     "teamName": "Team name",
     "roleName": "Team role",
-    "saved": "Profile saved."
+    "saved": "Profile saved.",
+    "summary": "Saved state summary"
   },
   "config": {
     "title": "Settings",
@@ -362,7 +363,8 @@
     "saved": "Settings saved.",
     "pseudo": "Pseudolocalization",
     "pseudoHint": "Enable expanded texts to measure truncation and overflow.",
-    "draftHint": "Languages marked as draft have not been reviewed by competent speakers."
+    "draftHint": "Languages marked as draft have not been reviewed by competent speakers.",
+    "sample": "Date and time preview with the selected zone"
   },
   "help": {
     "title": "Help",

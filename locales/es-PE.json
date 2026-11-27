@@ -349,7 +349,8 @@
     "name": "Nombre de alias",
     "teamName": "Nombre del equipo",
     "roleName": "Rol en el equipo",
-    "saved": "Perfil guardado."
+    "saved": "Perfil guardado.",
+    "summary": "Resumen del estado guardado"
   },
   "config": {
     "title": "Configuración",
@@ -362,7 +363,8 @@
     "saved": "Configuración guardada.",
     "pseudo": "Pseudolocalización",
     "pseudoHint": "Activa textos expandidos para medir truncados y desbordes.",
-    "draftHint": "Los idiomas marcados como borrador no han sido revisados por hablantes competentes."
+    "draftHint": "Los idiomas marcados como borrador no han sido revisados por hablantes competentes.",
+    "sample": "Vista previa de fecha y hora con la zona elegida"
   },
   "help": {
     "title": "Ayuda",

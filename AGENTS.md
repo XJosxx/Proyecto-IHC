@@ -49,7 +49,7 @@ Antes de implementar o modificar cualquier módulo, consulta según corresponda:
 
 ### 7.1 Estado actual del repositorio
 - Repositorio propio del equipo: `Proyecto-IHC` (remote `https://github.com/XJosxx/Proyecto-IHC.git`).
-- La rama `main` tiene los commits 1–7 (base, i18n y clasificación).
+- La rama `main` tiene los commits 1–8 (base, i18n y clasificación).
 - Ya existen el sitio base, `data/`, `docs/`, `locales/` y `figma-src/`.
 - Sistema base copiado; Commits 1–3 creados.
 
@@ -125,7 +125,7 @@ Proyecto-IHC/
   - `backtesting.html` + js: curvas base 100 (3 carteras + SPY/QQQ/EPU/1-N), drawdown, métricas, rebalanceos, interpretación generada desde los datos.
   - Verificación: curva final vs `retorno_total_pct` ± 0,05; interpretación honesta (no manipular).
 
-- [ ] **Commit 8 — `feat(soporte): perfil, configuración, ayuda y acerca`**
+- [x] **Commit 8 — `feat(soporte): perfil, configuración, ayuda y acerca`**
   - 4 páginas + lógica de idioma, zona horaria y tema persistidos.
   - Verificación: cambios persisten; la zona horaria afecta las fechas.
 
@@ -177,3 +177,4 @@ Proyecto-IHC/
 | 2026-11-26 | (pendiente) | Commit 5: optimizador con 3 frentes, selección accesible, pesos y validación de restricciones. | 170 puntos; pesos suman 1 ±0,02 y máx. 25 %. |
 | 2026-11-26 | (pendiente) | Commit 6: portafolios con 3 tarjetas, dona, pesos, razones y envío a Trading. | Sumas y topes coherentes con 08; elección guardada en localStorage. |
 | 2026-11-26 | (pendiente) | Commit 7: backtesting con curvas, drawdown, métricas, rebalanceos e interpretación desde los datos. | Curva final vs métrica ±0,05; interpretación honesta. |
+| 2026-11-26 | (pendiente) | Commit 8: perfil, configuración, ayuda y acerca; idioma, zona horaria y tema persistentes. | Preferencias guardadas; fechas con zona horaria. |

@@ -119,14 +119,20 @@ function buildShell() {
     lang.addEventListener("change", async function () {
       try {
         await I18n.setLocale(lang.value);
-        updateDraft();
-        updateThemeButton();
         if (window.onLocale) await window.onLocale();
       } catch (err) {
         showError(err);
       }
     });
   }
+
+  // Mantiene sincronizados el aviso de borrador, el botón de tema y el selector global.
+  document.addEventListener("i18n:changed", function () {
+    updateDraft();
+    updateThemeButton();
+    var headerLang = $("#lang");
+    if (headerLang) headerLang.value = I18n.locale();
+  });
 }
 
 function updateDraft() {
@@ -145,6 +151,10 @@ function showError(err) {
   if (window.UI) UI.error(main, err, function () { location.reload(); });
   else main.insertAdjacentHTML("afterbegin", '<p class="err" role="alert">' + (err.message || err) + "</p>");
 }
+
+window.applyTheme = applyTheme;
+window.updateThemeButton = updateThemeButton;
+window.updateDraft = updateDraft;
 
 async function bootstrap() {
   try { await I18n.init(); } catch (e) { console.error("i18n:", e); }

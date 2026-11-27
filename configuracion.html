@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="config.title">Configuración</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="configuracion">
+<main>
+<h1 data-i18n="config.title"></h1>
+
+<div class="card" style="margin-bottom:1rem">
+  <label for="cfg-lang" data-i18n="config.lang"></label>
+  <select id="cfg-lang"></select>
+  <p class="mut" data-i18n="config.draftHint"></p>
+</div>
+
+<div class="card" style="margin-bottom:1rem">
+  <label for="cfg-tz" data-i18n="config.tz"></label>
+  <select id="cfg-tz"></select>
+  <p class="mut"><span data-i18n="config.sample"></span>: <strong id="muestra"></strong></p>
+</div>
+
+<div class="card" style="margin-bottom:1rem">
+  <fieldset style="border:0;padding:0;margin:0">
+    <legend style="font-weight:600;margin-bottom:.4rem" data-i18n="config.theme"></legend>
+    <label style="font-weight:400"><input type="radio" name="theme" value="system"> <span data-i18n="config.themeSystem"></span></label>
+    <label style="font-weight:400"><input type="radio" name="theme" value="light"> <span data-i18n="config.themeLight"></span></label>
+    <label style="font-weight:400"><input type="radio" name="theme" value="dark"> <span data-i18n="config.themeDark"></span></label>
+  </fieldset>
+</div>
+
+<div class="card">
+  <label style="font-weight:400"><input type="checkbox" id="pseudo"> <span data-i18n="config.pseudo"></span></label>
+  <p class="mut" data-i18n="config.pseudoHint"></p>
+</div>
+</main>
+<script src="js/i18n.js"></script>
+<script src="js/format.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/common.js"></script>
+<script src="js/modules/configuracion.js"></script>
+</body>
+</html>

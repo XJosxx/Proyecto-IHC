@@ -349,7 +349,8 @@
     "name": "Suti alias",
     "teamName": "Equipo suti",
     "roleName": "Equipo rol",
-    "saved": "Perfil waqaychasqa."
+    "saved": "Perfil waqaychasqa.",
+    "summary": "Waqaychasqa kaymanta pisichay"
   },
   "config": {
     "title": "Churaykuna",
@@ -362,7 +363,8 @@
     "saved": "Churaykunata waqaychasqa.",
     "pseudo": "Pseudolocalización",
     "pseudoHint": "Willakuykunata hatunchay, qulluy, hukmanyay ima tupuyllapaq.",
-    "draftHint": "Borrador rimaykuna manam capacitado rimakuqkunawan qhawachisqachu."
+    "draftHint": "Borrador rimaykuna manam capacitado rimakuqkunawan qhawachisqachu.",
+    "sample": "Akllasqa pacha suyupi p'unchaw pacha qhaway"
   },
   "help": {
     "title": "Yanapay",
