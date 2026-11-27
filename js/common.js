@@ -101,7 +101,7 @@ function buildShell() {
     main.insertAdjacentHTML("afterbegin", '<p class="aviso" data-i18n="' + notice + '"></p>');
   }
   document.body.insertAdjacentHTML("beforeend",
-    '<footer class="foot"><p data-i18n="app.tagline"></p></footer>'
+    '<footer class="foot"><p data-i18n="app.tagline"></p><p><a href="medicion.html" data-i18n="nav.medicion"></a></p></footer>'
   );
 
   var themeBtn = $("#tema");
