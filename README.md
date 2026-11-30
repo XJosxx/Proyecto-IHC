@@ -13,7 +13,8 @@ Sitio bursátil **educativo** construido con HTML5, CSS3 y JavaScript puro (sin 
 ## Enlaces
 
 - Archivo de Figma (solo lectura): _pendiente_
-- Sitio en GitHub Pages: _pendiente_
+- Repositorio: <https://github.com/XJosxx/Proyecto-IHC>
+- Sitio publicado (Vercel): _pendiente de completar tras el despliegue_
 
 ## Módulos (9)
 
@@ -70,6 +71,21 @@ Las pruebas de `tests/smoke.spec.js` requieren que `@playwright/test` esté disp
 Las comprobaciones sin dependencias se ejecutan con `node tests/static-check.cjs`, `node tests/http-check.cjs`, `node tests/data-integrity.cjs`, `node tests/i18n.test.cjs`, `node tests/quotes.test.cjs`, `node tests/quotes-ui.test.cjs`, `node tests/trading.test.cjs` y `node tests/ui.test.cjs`; las pruebas de cotizaciones y Trading usan respuestas simuladas y no prueban la conexión con el proveedor. Para las pruebas de navegador, con Playwright disponible, iniciar el servidor y ejecutar `npx playwright test tests/smoke.spec.js`.
 
 También se puede ejecutar `node tests/browser-check.cjs` con Playwright disponible y un navegador Chromium instalado. Este script inicia y detiene su propio servidor; las variables opcionales `PLAYWRIGHT_CORE_PATH` y `BROWSER_PATH` permiten indicar instalaciones existentes. Las capturas y los CSV técnicos generados están en `docs/capturas/`.
+
+## Publicación en Vercel
+
+El sitio es 100 % estático: no hay `package.json`, ni compilación, ni variables de entorno. Al importar el repositorio en Vercel basta con dejar **Framework Preset: Other**, **Build Command** vacío y **Output Directory** vacío (Vercel sirve la raíz del repositorio).
+
+```bash
+# Opción CLI (crea una carpeta local .vercel/ que está en .gitignore)
+npm i -g vercel
+vercel login
+vercel --prod
+```
+
+`.vercelignore` excluye del sitio los documentos Word, `Tarea_DOcs/`, `docs/`, `tests/` y `AGENTS.md`; siguen disponibles en GitHub, pero no se publican en la URL.
+
+La clave de Twelve Data **no** se configura en Vercel: cada visitante la escribe en el Dashboard y se guarda solo en `sessionStorage`. Las cotizaciones de Binance no requieren clave. Los modelos, portafolios y el backtesting siguen siendo simulados.
 
 ## Licencia
 

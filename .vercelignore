@@ -1,0 +1,17 @@
+# Archivos que NO se publican en el sitio de Vercel.
+# Viven igual en GitHub, pero no se sirven en la URL pública.
+
+# Material interno de trabajo y entregables en Word
+Tarea_DOcs/
+*.docx
+
+# Configuración de editores y agentes
+.idea/
+.vscode/
+.opencode/
+.vercel/
+AGENTS.md
+
+# Documentación, capturas y pruebas (no son parte del sitio web)
+docs/
+tests/

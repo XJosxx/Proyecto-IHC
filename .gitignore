@@ -16,5 +16,13 @@ test-results/
 playwright-report/
 coverage/
 
+# Herramientas locales (no se versionan ni se publican)
+.vercel/
+.opencode/
+.idea/
+.vscode/
+
+
+
 #No se incluye
-AGENTS.md
+Tarea_DOcs/
