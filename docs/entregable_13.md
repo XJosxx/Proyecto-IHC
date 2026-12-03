@@ -26,7 +26,7 @@ powershell -File docs/convertir_informe.ps1   # actualiza el índice y exporta e
 
 La conversión a PDF usa Microsoft Word: abre el DOCX, actualiza la tabla de contenido y exporta con `ExportAsFixedFormat`. Si Word no está disponible, el HTML puede imprimirse a PDF desde Chrome con el mismo resultado visual.
 
-El informe contiene los 10 capítulos que pide la lista de revisión (resumen, arquitectura, frontend, backend, datos, pruebas, capturas y lecciones), 12 figuras, 9 tablas y tres anexos. Las capturas del cuerpo corresponden al estado final; la comparación antes/después se sustenta en los registros A/B de la auditoría (truncados 5 → 0, fechas fijas 1 → 0) y en los 26 CSV de medición.
+El informe contiene los 10 capítulos que pide la lista de revisión (resumen, arquitectura, frontend, backend, datos, pruebas, capturas y lecciones), 12 figuras, 8 tablas y tres anexos. Las capturas del cuerpo corresponden al estado final; la comparación antes/después se sustenta en los registros A/B de la auditoría (truncados 5 → 0, fechas fijas 1 → 0) y en los 26 CSV de medición.
 
 ## 3. Cobertura de la rúbrica (20 puntos)
 
