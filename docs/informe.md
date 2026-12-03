@@ -1,5 +1,7 @@
 # Informe del proyecto — Ernesto Investing AI
 
+> **Versión final (Semana 13):** [`informe_final.md`](informe_final.md), [`informe_final.docx`](informe_final.docx) y [`informe_final.pdf`](informe_final.pdf), con 10 capítulos, índice, 12 figuras y tres anexos. Este archivo se conserva como borrador técnico de trabajo.
+
 **Estado:** documento técnico del prototipo. Los campos identificados como pendientes requieren evidencia o información del equipo; no representan pruebas realizadas. El documento debe completarse con las capturas y revisarse antes de su presentación.
 
 ## 1. Resumen ejecutivo

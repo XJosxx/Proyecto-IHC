@@ -156,9 +156,9 @@ Proyecto-IHC/
 ### 7.6 Verificación transversal (repetir en cada commit y al final)
 - [x] Servidor HTTP local y revisión automatizada de las 13 páginas y medición en Chrome.
 - [x] Consola sin errores en los recorridos probados; los 13 JSON cargan por `fetch` desde Chrome.
-- [ ] Idiomas es-PE, en-US, ar-EG (`dir="rtl"`), ja-JP, qu-PE (aviso borrador) y pseudo.
-- [ ] Tema claro/oscuro (gráficos incluidos); 375 px sin `overflow-x`; teclado y foco visible.
-- [ ] Aviso sintético/simulado en cada módulo; clasificación solo SUBE/BAJA; backtesting interpretado tal cual.
+- [x] Idiomas es-PE, en-US, ar-EG (`dir="rtl"`), ja-JP, qu-PE (aviso borrador) y pseudo. Verificado con `tests/browser-check.cjs` y capturas; las traducciones de ar/ja/qu siguen marcadas como borrador.
+- [x] Tema claro/oscuro (gráficos incluidos); 375 px sin `overflow-x`; teclado y foco visible. Verificado en estados iniciales; la auditoría completa de contraste sigue pendiente.
+- [x] Aviso sintético/simulado en cada módulo; clasificación solo SUBE/BAJA; backtesting interpretado tal cual. Las tres carteras simuladas pierden frente a SPY, QQQ, EPU y 1/N y así se publica.
 - [ ] Ninguna cifra escrita a mano: todo se lee de `data/*.json`.
 
 ### 7.7 Reglas para la siguiente IA local
@@ -195,3 +195,5 @@ Proyecto-IHC/
 | 2026-11-27 | (sin commit) | Pruebas con Playwright y Chrome existentes, reparación de árabe y navegación móvil; capturas y CSV. | 14 páginas, seis locales a 375 px; 26 CSV sin desbordes detectados. Falta auditoría manual y clave personal. |
 | 2026-11-27 | 3029e87 / 4390595 | Commits 9 y 10: integración y medición. | Verificados con Chrome, respuestas controladas y pruebas de datos. |
 | 2026-11-27 | (este commit) | Commit 11: pruebas, informe, checklist, capturas y CSV técnicos. | Recorridos y 13 JSON probados en Chrome; pendientes revisión humana y clave personal. |
+| 2026-12-03 | (sin commit) | Entregable 13: informe final de 10 capítulos con índice, 12 figuras y tres anexos en DOCX/PDF; lista de revisión actualizada; guion de video y manifiesto de CSV. | PDF de 21 páginas verificado (texto, índice con números de página y figuras); experimento recalculado desde los CSV (80 respuestas). |
+| 2026-12-03 | (sin commit) | Preparación de la publicación en Vercel: `.vercelignore`, pasos en el README y `.gitignore` para `.vercel/`, `.opencode/`, `.idea/` y `.vscode/`. | Sitio estático sin build ni variables de entorno; falta ejecutar el despliegue y pegar la URL. |

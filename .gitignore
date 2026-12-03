@@ -22,6 +22,9 @@ coverage/
 .idea/
 .vscode/
 
+# Archivos temporales de Word
+~$*
+
 
 
 #No se incluye

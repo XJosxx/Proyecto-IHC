@@ -1,0 +1,259 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Informe del proyecto — Semana 13</title><style>
+    @page { size: A4; margin: 2.4cm 2.4cm 2.4cm 2.4cm; }
+    body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; line-height: 1.45;
+           color: #1a1a1a; margin: 0; }
+    .cover { text-align: center; margin-top: 6cm; }
+    .cover-title { font-size: 24pt; font-weight: bold; line-height: 1.2; margin: 0 0 18pt 0; }
+    .cover-sub { font-size: 15pt; margin: 0 0 40pt 0; color: #444; }
+    .cover-meta { font-size: 11pt; margin: 4pt 0; }
+    h1 { font-size: 20pt; margin: 0 0 12pt 0; }
+    h2 { font-size: 15pt; margin: 20pt 0 8pt 0; padding-bottom: 3pt;
+         border-bottom: 1px solid #bbb; page-break-after: avoid; }
+    h3 { font-size: 12.5pt; margin: 14pt 0 6pt 0; page-break-after: avoid; }
+    h4 { font-size: 11.5pt; margin: 12pt 0 6pt 0; page-break-after: avoid; }
+    p { text-align: justify; margin: 0 0 8pt 0; }
+    ul, ol { margin: 0 0 10pt 0; padding-left: 20pt; }
+    li { margin-bottom: 4pt; text-align: justify; }
+    .code { font-family: Consolas, monospace; font-size: 9.5pt; background: #f2f2f2; }
+    .tablewrap { margin: 8pt 0 12pt 0; }
+    table { border-collapse: collapse; width: 100%; font-size: 9pt; }
+    th, td { border: 1px solid #999; padding: 3pt 4pt; vertical-align: top; text-align: left; }
+    th { background: #e8eef5; }
+    .figure { margin: 10pt 0 14pt 0; page-break-inside: avoid; text-align: center; }
+    .figure img { width: 100%; max-width: 16cm; }
+    .caption { font-size: 9pt; font-style: italic; text-align: center; margin-top: 4pt; color: #333; }
+    .nota { font-size: 10pt; font-style: italic; color: #444; }
+    a { color: #0b57a4; }
+    </style></head><body><div class="cover">
+<p class="cover-title">Prototipo IHC de Interfaz del Sistema Web Investing AI, internacionalizado y completo</p>
+<p class="cover-sub">Informe del proyecto — Semana 13</p>
+<p class="cover-meta">Curso: Interacción Hombre-Computador (202W0606) · Semestre 2026-2 · Sesión 13</p>
+<p class="cover-meta">Docente: Prof. Mg. Ing. Ernesto D. Cancho-Rodríguez, MBA</p>
+<p class="cover-meta">Equipo D · Integrantes: ______________________________________</p>
+<p class="cover-meta">Fecha: 3 de diciembre de 2026</p>
+<p class="cover-meta">Repositorio: https://github.com/XJosxx/Proyecto-IHC</p>
+<p class="cover-meta">Sitio publicado: ______________________________________</p>
+</div>
+<div style="page-break-before:always"></div>
+<h1>Contenido</h1>
+<p>[[TOC]]</p>
+<div style="page-break-before:always"></div>
+<h2>1. Resumen ejecutivo</h2>
+<p><b>Ernesto Investing AI</b> es un prototipo de interfaz web para explorar información de mercado, señales de modelos y carteras hipotéticas. El sistema se construyó con HTML5, CSS3 y JavaScript puro, sin frameworks ni pasos de compilación, y reúne nueve módulos y cinco pantallas de apoyo en una navegación común, un tema claro/oscuro y seis configuraciones de idioma.</p>
+<p>El trabajo de la Semana 13 completó los cinco módulos pendientes (clasificación, regresión, optimizador, portafolios y backtesting), añadió las pantallas de perfil, configuración, ayuda y acerca de, y extendió el sistema base con una capa de internacionalización (i18n) que incluye español de Perú, inglés de Estados Unidos, árabe de Egipto con dirección RTL, japonés, quechua y pseudolocalización. Toda cadena visible se lee desde <span class="code">locales/*.json</span> y los formatos se resuelven con la API <span class="code">Intl</span>.</p>
+<p>La calidad de la interfaz se evaluó con dos instrumentos. Primero, una medición automatizada de truncados y desbordes sobre las 13 páginas del sitio en español y árabe a 375 px: <b>26 archivos CSV, 817 elementos medidos y cero desbordes horizontales</b> en el estado final. Segundo, una auditoría antes/después (versiones A y B) que redujo los truncados de 5 a 0, las fechas fijas de 1 a 0 y el dinero escrito a mano de 8 a 0 en español y árabe. Además se aplicó un experimento de formatos con cinco participantes y 80 respuestas, cuyos resultados se reportan sin ocultar que la muestra es pequeña.</p>
+<p>El prototipo declara de forma permanente que los modelos, portafolios y el backtesting son simulados y que no constituye asesoría de inversión. Las cotizaciones externas, cuando el usuario las solicita, provienen de Twelve Data (clave personal del visitante) y de la API pública de Binance; los históricos y las métricas siguen siendo sintéticos.</p>
+<h2>2. Problema, objetivos y usuarios</h2>
+<h3>2.1 Problema</h3>
+<p>Un inversionista principiante suele enfrentar tres dificultades al usar herramientas financieras: interpretar cifras aisladas sin contexto de incertidumbre, distinguir entre datos reales y resultados simulados, y operar interfaces que no se adaptan a su idioma, su zona horaria o su dispositivo. En un curso de IHC, además, el problema incluye demostrar que la interfaz es usable, accesible y verificable, no solo atractiva.</p>
+<h3>2.2 Objetivo general</h3>
+<p>Diseñar y construir un prototipo de interfaz que permita explorar un universo de 26 activos, comparar señales de 18 clasificadores y 18 regresores, revisar tres frentes de optimización, comparar tres niveles de cartera y auditar un backtesting, todo con incertidumbre visible, internacionalización completa y declaración explícita de lo simulado.</p>
+<h3>2.3 Objetivos específicos</h3>
+<ul>
+<li>Completar los nueve módulos y las pantallas de soporte con una navegación única y un aviso de simulación permanente.</li>
+<li>Externalizar el 100 % de las cadenas visibles y formatear números, fechas, moneda y plurales con <span class="code">Intl</span>.</li>
+<li>Soportar árabe con <span class="code">dir=&quot;rtl&quot;</span> mediante propiedades CSS lógicas y sin desbordes a 375 px.</li>
+<li>Medir truncados y desbordes antes y después de las correcciones, y exportar la evidencia en CSV.</li>
+<li>Mantener la honestidad de los datos: no recalcular modelos en el navegador ni alterar los resultados del backtesting.</li>
+</ul>
+<h3>2.4 Usuarios</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Perfil</th><th>Necesidad principal</th><th>Respuesta de la interfaz</th></tr></thead><tbody>
+<tr><td>Estudiante de finanzas</td><td>Entender una señal y su riesgo</td><td>Clasificación binaria con probabilidad, regresión con banda p10–p90</td></tr>
+<tr><td>Inversionista novato</td><td>Comparar alternativas sin operar dinero real</td><td>Portafolios en tres niveles y orden simulada con confirmación</td></tr>
+<tr><td>Docente o evaluador</td><td>Verificar criterios de IHC e i18n</td><td>Página de medición, CSV exportables y declaración de límites</td></tr>
+<tr><td>Investigador del curso</td><td>Revisar resultados reproducibles</td><td>JSON precalculados intactos y pruebas sin dependencias</td></tr>
+</table></div>
+<h3>2.5 Alcance y exclusiones</h3>
+<p>El sitio no conecta un bróker, no ejecuta órdenes reales ni promete rentabilidad. Tampoco convierte divisas al cambiar de idioma: la cantidad y la moneda (USD) se conservan y solo cambia el formato. Los algoritmos evolutivos y el entrenamiento no se ejecutan en el navegador; se visualizan resultados precalculados.</p>
+<h2>3. Arquitectura del sistema</h2>
+<p>El sistema es una aplicación estática de una sola página por módulo. No existe un backend propio: el servidor solo entrega archivos y los datos viajan como JSON. La tabla siguiente resume los componentes.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Capa</th><th>Archivos</th><th>Responsabilidad</th></tr></thead><tbody>
+<tr><td>Presentación</td><td>14 archivos HTML en la raíz</td><td>Estructura semántica, enlaces, formularios y regiones ARIA</td></tr>
+<tr><td>Estilos</td><td><span class="code">css/styles.css</span></td><td>Sistema visual, tema claro/oscuro, propiedades lógicas, estados y adaptación a 375 px</td></tr>
+<tr><td>Núcleo compartido</td><td><span class="code">js/common.js</span>, <span class="code">js/ui.js</span></td><td>Navegación única, aviso, tema, estados de carga/vacío/error, diálogo de confirmación</td></tr>
+<tr><td>Internacionalización</td><td><span class="code">js/i18n.js</span>, <span class="code">js/format.js</span>, <span class="code">locales/*.json</span></td><td>Carga de recursos, <span class="code">lang</span>/<span class="code">dir</span>, <span class="code">Intl.NumberFormat</span>, <span class="code">DateTimeFormat</span>, <span class="code">PluralRules</span>, <span class="code">Collator</span></td></tr>
+<tr><td>Módulos</td><td><span class="code">js/modules/*.js</span></td><td>Clasificación, regresión, optimizador, portafolios y backtesting</td></tr>
+<tr><td>Datos</td><td><span class="code">data/*.json</span> (13 archivos)</td><td>Universo, precios, OHLCV, correlaciones, modelos, carteras y backtesting</td></tr>
+<tr><td>Servicios externos</td><td><span class="code">js/quotes.js</span></td><td>Cotizaciones de Twelve Data y Binance con manejo de error y tiempo de espera</td></tr>
+<tr><td>Persistencia local</td><td><span class="code">localStorage</span> / <span class="code">sessionStorage</span></td><td>Idioma, tema, zona horaria, watchlist, cartera y órdenes; la clave de cotizaciones vive solo en la sesión</td></tr>
+</table></div>
+<p>El flujo de una vista típica es: el HTML carga el núcleo, <span class="code">i18n.js</span> resuelve el locale guardado y aplica <span class="code">lang</span>/<span class="code">dir</span>; el módulo solicita sus JSON con <span class="code">fetch</span>, muestra esqueletos de carga y, si la petición falla, presenta un estado de error con reintento. Los gráficos se dibujan con ECharts 5.5.1 desde un CDN y cada gráfico tiene una tabla alternativa accesible.</p>
+<p>La publicación se resolvió como sitio estático: al no existir <span class="code">package.json</span> ni compilación, el repositorio se sirve tal cual desde la raíz. Esta decisión reduce la superficie de fallos y permite que cualquier evaluador abra la URL sin instalar dependencias.</p>
+<h2>4. Frontend: módulos e interfaz</h2>
+<h3>4.1 Inventario de pantallas</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Pantalla</th><th>Contenido principal</th><th>Evidencia</th></tr></thead><tbody>
+<tr><td><span class="code">index.html</span></td><td>Dashboard, universo de 26 activos, velas, volumen, detalle de activo y comparador</td><td>Capturas 1 y 2</td></tr>
+<tr><td><span class="code">watchlist.html</span></td><td>Alertas con plural y hora local, historial y minigráficos con tabla alternativa</td><td>Captura de anexo</td></tr>
+<tr><td><span class="code">trading.html</span></td><td>Orden simulada, validaciones, confirmación e historial de órdenes</td><td>Captura 8</td></tr>
+<tr><td><span class="code">leaderboard.html</span></td><td>Ranking de la liga con la posición del usuario</td><td>Captura de anexo</td></tr>
+<tr><td><span class="code">clasificacion.html</span></td><td>Mapa de calor 26 × 18 (468 celdas), consenso y métricas</td><td>Captura 3</td></tr>
+<tr><td><span class="code">regresion.html</span></td><td>Historia, 30 sesiones proyectadas, mediana y banda p10–p90</td><td>Captura 4</td></tr>
+<tr><td><span class="code">optimizador.html</span></td><td>Markowitz, NSGA-II y NSGA-III con selección por teclado</td><td>Captura 5</td></tr>
+<tr><td><span class="code">portafolios.html</span></td><td>Tres niveles de riesgo, pesos, razones y envío a Trading</td><td>Captura 6</td></tr>
+<tr><td><span class="code">backtesting.html</span></td><td>Curvas base 100, drawdown, métricas y rebalanceos</td><td>Captura 7</td></tr>
+<tr><td><span class="code">perfil.html</span></td><td>Datos del usuario y preferencias</td><td>Anexo</td></tr>
+<tr><td><span class="code">configuracion.html</span></td><td>Idioma, zona horaria y tema persistentes</td><td>Anexo</td></tr>
+<tr><td><span class="code">ayuda.html</span></td><td>Pautas IHC y guía de uso</td><td>Captura 12</td></tr>
+<tr><td><span class="code">acerca.html</span></td><td>Alcance, licencia y uso de IA</td><td>Anexo</td></tr>
+<tr><td><span class="code">medicion.html</span></td><td>Medición de truncados/desbordes y exportación CSV</td><td>Captura 9</td></tr>
+</table></div>
+<div class="figure"><img src="file:///D:/Tareas_momentaneas/Ciclo 6/IHC/Tareas/Proyecto_Final/Proyecto-IHC/docs/capturas/index-es-PE-1280.png" alt="Figura 1. Dashboard en español de Perú a 1280 px, con velas, volumen y el panel de cotización externa."/><p class="caption">Figura 1. Dashboard en español de Perú a 1280 px, con velas, volumen y el panel de cotización externa.</p></div>
+<h3>4.2 Estados y retroalimentación</h3>
+<p>Cada módulo implementa tres estados: carga con esqueletos (<span class="code">UI.loading</span>), vacío con un mensaje localizado (<span class="code">UI.empty</span>) y error con acción de reintento (<span class="code">UI.error</span>, además del manejador global de <span class="code">common.js</span>). Las acciones destructivas o irreversibles, como enviar una orden simulada, usan un diálogo con foco atrapado, cierre con <span class="code">Escape</span> y retorno del foco al control de origen.</p>
+<h3>4.3 Tema, teclado y móvil</h3>
+<p>El tema claro/oscuro se guarda en <span class="code">localStorage</span> y se aplica antes del primer pintado para evitar destellos. La navegación completa es posible con teclado: enlace «Saltar al contenido», <span class="code">:focus-visible</span> en todos los controles, tablas ordenables con <span class="code">Enter</span> y <span class="code">Espacio</span>, y selección de puntos del optimizador con las flechas. A 375 px ninguna página genera desplazamiento horizontal, comprobado en los seis locales.</p>
+<div class="figure"><img src="file:///D:/Tareas_momentaneas/Ciclo 6/IHC/Tareas/Proyecto_Final/Proyecto-IHC/docs/capturas/index-ar-EG-375.png" alt="Figura 2. Dashboard en árabe de Egipto a 375 px: dirección RTL, navegación y tarjetas sin desborde."/><p class="caption">Figura 2. Dashboard en árabe de Egipto a 375 px: dirección RTL, navegación y tarjetas sin desborde.</p></div>
+<h2>5. Backend, servicios y datos</h2>
+<h3>5.1 Datos sintéticos precalculados</h3>
+<p>Los 13 archivos de <span class="code">data/</span> se leen, no se generan ni se modifican. Contienen un universo de 26 activos, 504 sesiones de precio, 120 sesiones OHLCV, la matriz de correlación y covarianza, los resultados de 18 clasificadores y 18 regresores, los frentes del optimizador, tres niveles de cartera, el backtesting y los datos de demostración de dashboard, watchlist y leaderboard. El archivo <span class="code">13_patrones_y_parametros.json</span> declara la semilla, la fecha de ancla y qué campos son reales y cuáles sintéticos.</p>
+<h3>5.2 Servicios de cotización</h3>
+<p>Twelve Data entrega cotizaciones de acciones y ETF mediante una clave que el visitante escribe en el Dashboard. La clave y las últimas respuestas se guardan en <span class="code">sessionStorage</span> y se envían directamente al proveedor; no se incluyen en el repositorio ni en variables de entorno, porque cualquier variable de un sitio estático sería visible. Binance, mediante <span class="code">data-api.binance.vision</span>, ofrece una consulta pública de criptomonedas en pares USDT sin clave.</p>
+<p>Ambos adaptadores validan la respuesta, aplican un tiempo de espera, distinguen errores de red de errores del proveedor y no sustituyen un fallo con precios inventados. Cuando una cotización falta, Trading oculta la valoración total en lugar de calcularla con datos incompletos.</p>
+<h3>5.3 Integridad</h3>
+<p>La prueba <span class="code">tests/data-integrity.cjs</span> verifica dimensiones, clases permitidas, límites de pesos y coherencia de curvas. La clasificación es estrictamente binaria: las salidas son <span class="code">SUBE</span> o <span class="code">BAJA</span>, sin estados neutros. En el backtesting, la comparación entre la mediana final y el retorno redondeado no cumple la tolerancia de ±0,01 en META, MSFT y SPY, con una desviación máxima de 0,021411 atribuible al redondeo del JSON original; los datos se conservan intactos y la diferencia se documenta.</p>
+<h2>6. Modelos simulados y resultados</h2>
+<h3>6.1 Clasificación</h3>
+<p>Dieciocho modelos (11 de aprendizaje automático y 7 de aprendizaje profundo) emiten una señal binaria por activo. La interfaz muestra el mapa de calor de 26 activos por 18 modelos, el consenso y métricas de exactitud, precisión, recall, F1, AUC y matriz de confusión. La exactitud se mantiene en el rango honesto del 52–58 %, coherente con un problema financiero real y sin inflar resultados.</p>
+<div class="figure"><img src="file:///D:/Tareas_momentaneas/Ciclo 6/IHC/Tareas/Proyecto_Final/Proyecto-IHC/docs/capturas/clasificacion-es-PE-1280.png" alt="Figura 3. Clasificación binaria: 468 celdas con color, símbolo y signo; el consenso y las métricas acompañan la lectura."/><p class="caption">Figura 3. Clasificación binaria: 468 celdas con color, símbolo y signo; el consenso y las métricas acompañan la lectura.</p></div>
+<h3>6.2 Regresión</h3>
+<p>Dieciocho regresores proyectan 30 sesiones por activo. La vista combina la historia reciente con la mediana del ensamble y una banda p10–p90, de modo que ninguna predicción aparece como una cifra única. El selector de activo y de familia (ML/DL) actualiza el gráfico y una tabla alternativa con los mismos valores.</p>
+<div class="figure"><img src="file:///D:/Tareas_momentaneas/Ciclo 6/IHC/Tareas/Proyecto_Final/Proyecto-IHC/docs/capturas/regresion-es-PE-1280.png" alt="Figura 4. Regresión a 30 sesiones con banda p10–p90 y tabla alternativa."/><p class="caption">Figura 4. Regresión a 30 sesiones con banda p10–p90 y tabla alternativa.</p></div>
+<h3>6.3 Optimizador</h3>
+<p>El módulo presenta 170 puntos distribuidos en los frentes de Markowitz (universo completo y elegibles), NSGA-II (dos objetivos) y NSGA-III (tres objetivos, con color por CVaR). Al seleccionar un punto se muestran pesos y métricas; los pesos suman 1 con tolerancia ±0,02 y ningún activo supera el 25 %. El navegador no recalcula la frontera.</p>
+<div class="figure"><img src="file:///D:/Tareas_momentaneas/Ciclo 6/IHC/Tareas/Proyecto_Final/Proyecto-IHC/docs/capturas/optimizador-es-PE-1280.png" alt="Figura 5. Optimizador con los tres frentes y panel de pesos y métricas."/><p class="caption">Figura 5. Optimizador con los tres frentes y panel de pesos y métricas.</p></div>
+<h3>6.4 Portafolios</h3>
+<p>Tres niveles —Conservador, Moderado y Agresivo— se comparan con dona de composición, pesos y una razón por activo. El botón «Llevar a Trading» comparte el estado con el módulo de operación. Los valores reproducen el archivo <span class="code">08_portafolios_3_niveles_riesgo.json</span> sin alteraciones.</p>
+<div class="figure"><img src="file:///D:/Tareas_momentaneas/Ciclo 6/IHC/Tareas/Proyecto_Final/Proyecto-IHC/docs/capturas/portafolios-es-PE-1280.png" alt="Figura 6. Portafolios en tres niveles con composición y razones por activo."/><p class="caption">Figura 6. Portafolios en tres niveles con composición y razones por activo.</p></div>
+<h3>6.5 Backtesting</h3>
+<p>El backtesting usa un método walk-forward mensual con ventana de 126 sesiones, filtro de momentum a 63 sesiones, comisión de 5 pb sobre el turnover y 252 sesiones. Los resultados se muestran tal como vienen, incluso cuando son desfavorables:</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Cartera</th><th>Retorno total</th><th>CAGR</th><th>Volatilidad anual</th><th>Sharpe</th><th>Máx. drawdown</th></tr></thead><tbody>
+<tr><td>Conservador</td><td>−4,10 %</td><td>−4,10 %</td><td>14,67 %</td><td>−0,552</td><td>−12,43 %</td></tr>
+<tr><td>Moderado</td><td>−6,19 %</td><td>−6,19 %</td><td>21,97 %</td><td>−0,464</td><td>−14,54 %</td></tr>
+<tr><td>Agresivo</td><td>−16,51 %</td><td>−16,51 %</td><td>22,95 %</td><td>−0,894</td><td>−19,30 %</td></tr>
+<tr><td>SPY</td><td>15,09 %</td><td>15,09 %</td><td>15,71 %</td><td>0,706</td><td>−9,83 %</td></tr>
+<tr><td>QQQ</td><td>25,70 %</td><td>25,70 %</td><td>21,59 %</td><td>1,005</td><td>−14,89 %</td></tr>
+<tr><td>EPU</td><td>28,97 %</td><td>28,97 %</td><td>27,94 %</td><td>0,894</td><td>−17,23 %</td></tr>
+<tr><td>Igual ponderado (1/N)</td><td>14,87 %</td><td>14,87 %</td><td>17,11 %</td><td>0,635</td><td>−10,10 %</td></tr>
+</table></div>
+<p>Las tres carteras simuladas pierden dinero y quedan por debajo de todos los referentes. La interpretación de la interfaz se genera a partir de estas métricas y no oculta el resultado: un backtesting que solo muestra casos favorables no sería creíble.</p>
+<div class="figure"><img src="file:///D:/Tareas_momentaneas/Ciclo 6/IHC/Tareas/Proyecto_Final/Proyecto-IHC/docs/capturas/backtesting-es-PE-1280.png" alt="Figura 7. Backtesting: curvas base 100, drawdown y referencias SPY, QQQ, EPU y 1/N."/><p class="caption">Figura 7. Backtesting: curvas base 100, drawdown y referencias SPY, QQQ, EPU y 1/N.</p></div>
+<h2>7. Internacionalización, RTL y formatos</h2>
+<h3>7.1 Recursos y selector</h3>
+<p>Existen seis recursos: <span class="code">es-PE</span>, <span class="code">en-US</span>, <span class="code">ar-EG</span>, <span class="code">ja-JP</span>, <span class="code">qu-PE</span> y <span class="code">pseudo</span>. El selector muestra endónimos (Español (Perú), English (US), العربية (مصر), 日本語, Runasimi) y no usa banderas, porque la bandera representa un país y no una lengua. Árabe, japonés y quechua llevan el aviso visible de «Traducción en borrador».</p>
+<h3>7.2 Dirección y CSS lógico</h3>
+<p>Al activar <span class="code">ar-EG</span>, el documento actualiza <span class="code">lang=&quot;ar-EG&quot;</span> y <span class="code">dir=&quot;rtl&quot;</span>. Los estilos usan propiedades lógicas (<span class="code">margin-inline</span>, <span class="code">padding-inline</span>, <span class="code">inset-inline</span>, <span class="code">text-align: start</span>) y evitan <span class="code">left</span>/<span class="code">right</span>, de modo que la interfaz se refleja sin duplicar hojas de estilo. Los iconos direccionales y los gráficos respetan la lectura de derecha a izquierda.</p>
+<h3>7.3 Formatos con Intl</h3>
+<ul>
+<li>Números y porcentajes: <span class="code">Intl.NumberFormat</span> con el locale activo.</li>
+<li>Fechas y horas: <span class="code">Intl.DateTimeFormat</span> con la zona horaria elegida en Configuración.</li>
+<li>Plurales: <span class="code">Intl.PluralRules</span> para las alertas de la watchlist.</li>
+<li>Orden alfabético: <span class="code">Intl.Collator</span> en las listas y tablas ordenables.</li>
+</ul>
+<p>La regla de divisa es explícita: al cambiar de idioma se modifica el formato, nunca la cantidad ni la moneda. Un valor en USD sigue siendo el mismo monto en USD en los seis locales.</p>
+<div class="figure"><img src="file:///D:/Tareas_momentaneas/Ciclo 6/IHC/Tareas/Proyecto_Final/Proyecto-IHC/docs/capturas/trading-es-PE-1280.png" alt="Figura 8. Trading simulado: validación, confirmación e historial; los importes conservan la divisa."/><p class="caption">Figura 8. Trading simulado: validación, confirmación e historial; los importes conservan la divisa.</p></div>
+<h3>7.4 Pseudolocalización</h3>
+<p>El locale <span class="code">pseudo</span> alarga las cadenas y las rodea de marcas para exponer truncados y anchos rígidos antes de traducir. Es una herramienta de prueba, no un idioma de producción, y se usa junto con la medición automatizada.</p>
+<h2>8. Medición de truncados y desbordes</h2>
+<h3>8.1 Método</h3>
+<p>La página <span class="code">medicion.html</span> recorre una página y un ancho seleccionados, compara <span class="code">scrollWidth</span> con <span class="code">clientWidth</span> en cada elemento visible y registra el resultado en un CSV rotulado <span class="code">PRUEBA_TECNICA_BOT</span>. La medición se ejecutó en español y árabe a 375 px sobre las 13 páginas del sitio.</p>
+<h3>8.2 Resultados de la medición automatizada</h3>
+<ul>
+<li>26 archivos CSV (13 páginas × 2 locales) y 817 elementos medidos, además del documento.</li>
+<li>Cero elementos con desborde horizontal en el estado final.</li>
+<li>El ancho del enlace «Saltar al contenido» creció de 156 a 207 px tras la corrección de espaciado, sin generar desborde.</li>
+</ul>
+<h3>8.3 Auditoría antes/después</h3>
+<p>La auditoría del kit comparó una versión A (antes de las correcciones) con una versión B (después), en cinco locales y con y sin pseudolocalización:</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Métrica</th><th>Versión A</th><th>Versión B</th></tr></thead><tbody>
+<tr><td>Truncados por locale</td><td>5 (4 en árabe sin pseudo)</td><td>0</td></tr>
+<tr><td>Desbordes horizontales</td><td>0</td><td>0</td></tr>
+<tr><td>Fechas escritas a mano</td><td>1</td><td>0</td></tr>
+<tr><td>Cantidades de dinero escritas a mano</td><td>8</td><td>0 en es-PE y ar-EG; 7 en en-US y ja-JP</td></tr>
+<tr><td><span class="code">lang</span> correcto</td><td>No en en-US, ja-JP, qu-PE y ar-EG</td><td>Sí en los cinco locales</td></tr>
+<tr><td><span class="code">dir</span> correcto</td><td>No en ar-EG</td><td>Sí en los cinco locales</td></tr>
+</table></div>
+<p>La tabla conserva los dos casos que no llegan a cero: las versiones en inglés y japonés mantienen siete marcas de dinero fijo, que se documentan como pendientes en lugar de declararse resueltas. Las capturas incluidas corresponden al estado final; la comparación «antes» se sustenta en los registros A/B, no en capturas antiguas que no se conservaron.</p>
+<div class="figure"><img src="file:///D:/Tareas_momentaneas/Ciclo 6/IHC/Tareas/Proyecto_Final/Proyecto-IHC/docs/capturas/medicion-es-PE-1280.png" alt="Figura 9. Página de medición: selección de página y ancho, resultados y exportación CSV."/><p class="caption">Figura 9. Página de medición: selección de página y ancho, resultados y exportación CSV.</p></div>
+<h3>8.4 Experimento de formatos con personas</h3>
+<p>Se aplicó un experimento intra-sujeto con cinco participantes y ocho ítems (cuatro numéricos y cuatro financieros), contrabalanceado en dos órdenes. Se obtuvieron 80 respuestas:</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Formato</th><th>Respuestas</th><th>Aciertos</th><th>Exactitud</th><th>Mediana de tiempo</th></tr></thead><tbody>
+<tr><td>A</td><td>40</td><td>33</td><td>82,5 %</td><td>1,71 s</td></tr>
+<tr><td>B</td><td>40</td><td>31</td><td>77,5 %</td><td>2,31 s</td></tr>
+</table></div>
+<p>El formato A fue más exacto y más rápido en la mediana, pero la diferencia no es concluyente: la muestra es pequeña, hubo un tiempo atípico de 217 s y el orden de los bloques pudo introducir aprendizaje. El informe no afirma superioridad estadística; recomienda repetir el experimento con más participantes y un protocolo documentado.</p>
+<h2>9. Pruebas, accesibilidad y publicación</h2>
+<h3>9.1 Pruebas sin dependencias</h3>
+<p>Ocho scripts de Node verifican referencias y sintaxis, disponibilidad de 14 páginas y 13 JSON por HTTP local, invariantes de los datos, plurales y dirección, adaptadores de cotización con respuestas controladas, validación y cancelación de órdenes, y componentes de interfaz. Todos se ejecutan con <span class="code">node tests/&lt;archivo&gt;.cjs</span>.</p>
+<h3>9.2 Pruebas de navegador</h3>
+<p><span class="code">tests/browser-check.cjs</span> recorrió las 14 páginas a 1280 y 375 px en español y árabe, las 14 páginas a 375 px en inglés, japonés, quechua y pseudolocalización, y el tema oscuro en español y árabe. También se comprobaron el primer foco, las etiquetas de controles, los encabezados de tabla, los nombres de gráficos, el foco del diálogo y la persistencia del tema. <span class="code">tests/smoke.spec.js</span> quedó preparado pero no se ejecutó porque requiere <span class="code">@playwright/test</span>.</p>
+<h3>9.3 Accesibilidad</h3>
+<p>La interfaz incluye enlace «Saltar al contenido», foco visible, etiquetas asociadas, <span class="code">scope</span> en encabezados de tabla, texto alternativo y tabla de datos para cada gráfico, y contraste medido en las referencias por encima de 6,7:1. La revisión completa de contraste y de todos los estados interactivos sigue pendiente y se declara como limitación; no se afirma conformidad WCAG 2.2 AA total.</p>
+<div class="figure"><img src="file:///D:/Tareas_momentaneas/Ciclo 6/IHC/Tareas/Proyecto_Final/Proyecto-IHC/docs/capturas/index-es-PE-1280-dark.png" alt="Figura 10. Tema oscuro del Dashboard: el contraste se conserva y las series mantienen su codificación."/><p class="caption">Figura 10. Tema oscuro del Dashboard: el contraste se conserva y las series mantienen su codificación.</p></div>
+<h3>9.4 Publicación</h3>
+<p>El sitio se publica como proyecto estático. El despliegue se realiza importando el repositorio en Vercel con el preset «Other», sin comando de compilación y con la raíz como directorio de salida; cada cambio en <span class="code">main</span> genera una nueva versión. El archivo <span class="code">.vercelignore</span> excluye del sitio los documentos internos y las pruebas, que permanecen en GitHub como evidencia.</p>
+<h2>10. Lecciones aprendidas, limitaciones y trabajo futuro</h2>
+<h3>10.1 Lecciones</h3>
+<ol>
+<li><b>La incertidumbre es parte del diseño.</b> Mostrar una banda p10–p90 o una probabilidad cambia la lectura de una predicción y reduce la falsa precisión.</li>
+<li><b>La i18n se diseña, no se traduce al final.</b> El uso de propiedades lógicas y anchos flexibles evitó duplicar estilos para RTL y redujo los truncados a cero en la medición.</li>
+<li><b>La honestidad se demuestra con datos incómodos.</b> Publicar un backtesting con retornos negativos y una exactitud de 52–58 % es más creíble que presentar resultados perfectos.</li>
+<li><b>La medición automatizada no sustituye la revisión humana.</b> Detecta desbordes por ancho, pero no truncados visuales, contraste ni calidad de traducción.</li>
+</ol>
+<h3>10.2 Limitaciones</h3>
+<ul>
+<li>Las traducciones de árabe, japonés y quechua son borradores sin revisión de hablantes competentes.</li>
+<li>Los estados de carga, vacío y error existen, pero no se capturaron todos en cada pantalla.</li>
+<li>La auditoría de contraste y la navegación por teclado no cubren todavía todos los estados dinámicos.</li>
+<li>La muestra del experimento de formatos es de cinco personas.</li>
+<li>Las cotizaciones externas dependen de la red, del plan gratuito y de la región; la clave personal no se verificó en un navegador real.</li>
+</ul>
+<h3>10.3 Trabajo futuro</h3>
+<p>Completar la revisión de traducciones y de accesibilidad, ampliar la muestra del experimento, añadir capturas de estados interactivos y registrar una prueba con clave personal. En el plano técnico, queda automatizar la medición en integración continua y añadir pruebas de regresión visual.</p>
+<h2>Referencias</h2>
+<p>Cancho-Rodríguez, E. D. (2026). *Especificaciones del Trabajo Grupal — Semana 13: Prototipo IHC de Interfaz del Sistema Web Investing AI internacionalizado y completo*. Curso IHC 202W0606.</p>
+<p>Cancho-Rodríguez, E. D. (2026). *Especificaciones técnicas de los módulos base S13 y kit de internacionalización*. Material del curso.</p>
+<p>Apache Software Foundation. (2024). *Apache ECharts* (versión 5.5.1) [Software]. https://echarts.apache.org</p>
+<p>Mozilla Foundation. (2026). *Intl* — JavaScript reference. MDN Web Docs. https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Intl</p>
+<p>Twelve Data. (2026). *API documentation*. https://twelvedata.com/docs</p>
+<p>Binance. (2026). *Public market data API*. https://data-api.binance.vision</p>
+<p>World Wide Web Consortium. (2023). *Web Content Accessibility Guidelines (WCAG) 2.2*. https://www.w3.org/TR/WCAG22/</p>
+<h2>Anexo A. Inventario del repositorio</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Elemento</th><th>Cantidad / detalle</th></tr></thead><tbody>
+<tr><td>Páginas HTML</td><td>14 (9 módulos, 4 de soporte y la página de medición)</td></tr>
+<tr><td>Archivos de datos</td><td>13 JSON en <span class="code">data/</span>, sin modificar</td></tr>
+<tr><td>Locales</td><td>6 (<span class="code">es-PE</span>, <span class="code">en-US</span>, <span class="code">ar-EG</span>, <span class="code">ja-JP</span>, <span class="code">qu-PE</span>, <span class="code">pseudo</span>)</td></tr>
+<tr><td>Capturas</td><td>28 imágenes en <span class="code">docs/capturas/</span> (14 en español a 1280 px, 14 en árabe a 375 px, más variantes oscuras)</td></tr>
+<tr><td>Mediciones</td><td>26 CSV en <span class="code">docs/capturas/mediciones/</span></td></tr>
+<tr><td>Pruebas</td><td>8 scripts Node, 1 recorrido de navegador y 1 especificación Playwright preparada</td></tr>
+</table></div>
+<h2>Anexo B. Índice de capturas</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Figura</th><th>Archivo</th><th>Descripción</th></tr></thead><tbody>
+<tr><td>1</td><td><span class="code">index-es-PE-1280.png</span></td><td>Dashboard en español a 1280 px</td></tr>
+<tr><td>2</td><td><span class="code">index-ar-EG-375.png</span></td><td>Dashboard en árabe a 375 px (RTL)</td></tr>
+<tr><td>3</td><td><span class="code">clasificacion-es-PE-1280.png</span></td><td>Mapa de calor 26 × 18</td></tr>
+<tr><td>4</td><td><span class="code">regresion-es-PE-1280.png</span></td><td>Proyección con banda p10–p90</td></tr>
+<tr><td>5</td><td><span class="code">optimizador-es-PE-1280.png</span></td><td>Frentes de Markowitz y NSGA</td></tr>
+<tr><td>6</td><td><span class="code">portafolios-es-PE-1280.png</span></td><td>Tres niveles de cartera</td></tr>
+<tr><td>7</td><td><span class="code">backtesting-es-PE-1280.png</span></td><td>Curvas, drawdown y referencias</td></tr>
+<tr><td>8</td><td><span class="code">trading-es-PE-1280.png</span></td><td>Orden simulada e historial</td></tr>
+<tr><td>9</td><td><span class="code">medicion-es-PE-1280.png</span></td><td>Medición y exportación CSV</td></tr>
+<tr><td>10</td><td><span class="code">index-es-PE-1280-dark.png</span></td><td>Dashboard en tema oscuro</td></tr>
+<tr><td>11</td><td><span class="code">clasificacion-ar-EG-375.png</span></td><td>Clasificación en árabe a 375 px</td></tr>
+<tr><td>12</td><td><span class="code">ayuda-es-PE-1280.png</span></td><td>Pautas IHC documentadas en la ayuda</td></tr>
+</table></div>
+<p>Las capturas restantes (watchlist, leaderboard, perfil, configuración, acerca y sus variantes en árabe) están disponibles en <span class="code">docs/capturas/</span>.</p>
+<div class="figure"><img src="file:///D:/Tareas_momentaneas/Ciclo 6/IHC/Tareas/Proyecto_Final/Proyecto-IHC/docs/capturas/clasificacion-ar-EG-375.png" alt="Figura 11. Clasificación en árabe de Egipto a 375 px: mapa de calor y consenso en dirección RTL."/><p class="caption">Figura 11. Clasificación en árabe de Egipto a 375 px: mapa de calor y consenso en dirección RTL.</p></div>
+<div class="figure"><img src="file:///D:/Tareas_momentaneas/Ciclo 6/IHC/Tareas/Proyecto_Final/Proyecto-IHC/docs/capturas/ayuda-es-PE-1280.png" alt="Figura 12. Pantalla de ayuda con las pautas IHC documentadas para el usuario."/><p class="caption">Figura 12. Pantalla de ayuda con las pautas IHC documentadas para el usuario.</p></div>
+<h2>Anexo C. Declaración de uso de IA y de datos reales y sintéticos</h2>
+<p><b>Uso de IA.</b> Parte del código y de la redacción se elaboró con asistencia de IA generativa. El equipo revisó, ejecutó y verificó el contenido; las pruebas y los resultados se reportan con sus límites. Los prompts utilizados se documentan en <span class="code">PROMPTS_USADOS.md</span>.</p>
+<p><b>Qué es real.</b> La fecha de ancla de los precios, la volatilidad, la beta y la correlación estimadas, y las cotizaciones externas que el visitante solicita a Twelve Data o Binance en el momento de la consulta.</p>
+<p><b>Qué es sintético.</b> El histórico de precios, los 18 clasificadores, los 18 regresores, los frentes del optimizador, las tres carteras, el backtesting, la watchlist de demostración, el ranking y las órdenes simuladas.</p>
+<p><b>Advertencia.</b> Los datos sintéticos y los resultados simulados no constituyen asesoría de inversión. Las cifras del backtesting, incluidas las pérdidas, se muestran sin alteración.</p></body></html>
