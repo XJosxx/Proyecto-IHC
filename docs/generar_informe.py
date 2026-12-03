@@ -101,11 +101,11 @@ def main():
             cerrar_lista()
             cerrar_tabla()
             alt, ruta = m.group(1), m.group(2)
-            absoluta = os.path.abspath(os.path.join(BASE, ruta)).replace("\\", "/")
+            # Ruta relativa: el HTML funciona sin depender de la ruta absoluta del equipo.
             partes.append(
-                '<div class="figure"><img src="file:///%s" alt="%s"/>'
+                '<div class="figure"><img src="%s" alt="%s"/>'
                 '<p class="caption">%s</p></div>'
-                % (absoluta, html.escape(alt), inline(alt))
+                % (html.escape(ruta), html.escape(alt), inline(alt))
             )
             i += 1
             continue
