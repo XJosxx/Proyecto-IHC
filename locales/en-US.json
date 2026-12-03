@@ -17,7 +17,7 @@
     "trading": "Simulated trading",
     "leaderboard": "Leaderboard",
     "clasificacion": "Classification",
-    "regresion": "30-day regression",
+    "regresion": "30-session regression",
     "optimizador": "Optimizer",
     "portafolios": "Portfolios",
     "backtesting": "Backtesting",
@@ -26,7 +26,8 @@
     "ayuda": "Help",
     "acerca": "About",
     "medicion": "i18n measurement",
-    "new": "new"
+    "new": "new",
+    "recomendaciones": "Recommendations"
   },
   "lang": {
     "label": "Language"
@@ -93,7 +94,10 @@
     "results": {
       "one": "{n} result",
       "other": "{n} results"
-    }
+    },
+    "undo": "Undo",
+    "menu": "Actions",
+    "watchlist": "View in watchlist"
   },
   "errors": {
     "fetch": "Could not read {file}. Open the site from a server (GitHub Pages or python -m http.server), not by double-clicking."
@@ -246,7 +250,8 @@
     "consistency": "Ensemble consistency",
     "checkOk": "Verified (deviation {diff}).",
     "checkBad": "Check: deviation {diff}.",
-    "noChart": "The chart could not load. Use the alternative table."
+    "noChart": "The chart could not load. Use the alternative table.",
+    "model": "Model"
   },
   "opt": {
     "title": "Optimizer: Markowitz, NSGA-II and NSGA-III",
@@ -512,7 +517,32 @@
       "var_1d_mayor_a_pct": "Daily change above (%)"
     },
     "realNotice": "Fetch each quote to evaluate alerts. Sparklines and thresholds are from the synthetic demo.",
-    "simulatedHistory": "Earlier synthetic history"
+    "simulatedHistory": "Earlier synthetic history",
+    "actions": "Actions",
+    "alertType": "Alert type",
+    "threshold": "Threshold",
+    "thresholdNote": "For change alerts, the threshold is expressed as a percentage of the day.",
+    "state": "State",
+    "edit": "Edit",
+    "deactivate": "Deactivate",
+    "activate": "Activate",
+    "deleteAlert": "Delete alert",
+    "noAlerts": "No alerts configured.",
+    "noQuote": "Fetch the quote.",
+    "addAlertFor": "Add alert for {ticker}",
+    "editAlert": "Edit alert",
+    "alertSaved": "Alert for {ticker} saved.",
+    "alertRemoved": "Alert for {ticker} deleted.",
+    "alertToggled": "Alert for {ticker} updated.",
+    "thresholdError": "Enter a numeric threshold.",
+    "removed": "{ticker} removed from the watchlist.",
+    "added": "{ticker} added to the watchlist.",
+    "already": "{ticker} is already in the watchlist.",
+    "notInList": "{ticker} is not in your watchlist.",
+    "focused": "Focused",
+    "focus": "Highlight in the list",
+    "openRegression": "View regression",
+    "menuFor": "Actions for {ticker}"
   },
   "league": {
     "title": "League leaderboard",
@@ -555,5 +585,90 @@
     "empty": "Select a pair and request its price.",
     "change": "24-hour change",
     "source": "Source: Binance · Window close time: {date}"
+  },
+  "router": {
+    "invalid": "The address had an invalid value; the default view is shown.",
+    "invalidAsset": "The asset in the address does not exist; a valid one is shown.",
+    "invalidFilter": "The filter in the address is invalid; showing without a filter.",
+    "invalidModel": "The model in the address does not exist; its card was closed.",
+    "invalidPoint": "The point in the address does not exist; another portfolio was selected."
+  },
+  "crumb": {
+    "label": "Breadcrumb",
+    "home": "Home"
+  },
+  "shortcut": {
+    "title": "Keyboard shortcuts",
+    "key": "Key",
+    "action": "Action",
+    "help": "Open this shortcut help",
+    "follow": "Follow the current asset in the watchlist",
+    "undo": "Undo the last action",
+    "menuKey": "Right click / ⋯",
+    "menu": "Open the item's action menu",
+    "keyboard": "Navigate, activate and close",
+    "note": "Shortcuts are disabled while typing in a field. Every action has a visible equivalent button.",
+    "more": "See all shortcuts in the help page"
+  },
+  "pwa": {
+    "offline": "Offline. The saved copy is shown; data cutoff date {date}.",
+    "unknownDate": "unknown"
+  },
+  "ficha": {
+    "title": "Model card",
+    "close": "Close card",
+    "sample": "Test observations",
+    "signal": "Signal for {ticker}",
+    "matrix": "Confusion matrix (predicted × actual)",
+    "predUp": "Predicts UP",
+    "predDown": "Predicts DOWN",
+    "realUp": "Actual UP",
+    "realDown": "Actual DOWN",
+    "limits": "Limits: evaluated on {n} observations with {acc} accuracy, close to chance. It is not retrained in the browser and is not investment advice.",
+    "version": "Version: results precomputed from the synthetic dataset; data and model are not updated in this demo."
+  },
+  "reco": {
+    "title": "Recommendations",
+    "sub": "A declared rule that combines the consensus of the 18 classifiers with the median return of the 18 regressors. It does not compute models in the browser.",
+    "ruleTitle": "Decision rule",
+    "rule": "If consensus is UP and the 30-session median return is positive, the signal is aligned. If consensus is DOWN and the return is negative, it is also aligned. Any other case is a conflict and is shown as a warning.",
+    "ruleNote": "The rule is an academic heuristic over precomputed results; it is not investment advice.",
+    "filterSignal": "State",
+    "aligned": "Aligned",
+    "conflict": "In conflict",
+    "pending": "Undecided",
+    "reset": "Reset filters",
+    "summary": "{total} assets: {aligned} aligned, {conflict} in conflict, {accepted} accepted.",
+    "decisions": "Recorded decisions",
+    "decisionsNote": "Decisions are stored in this browser and can be undone.",
+    "noDecisions": "No decisions recorded yet.",
+    "accepted": "Accepted",
+    "discarded": "Discarded",
+    "accept": "Accept and follow",
+    "discard": "Discard",
+    "acceptedToast": "{ticker} accepted and added to the watchlist.",
+    "discardedToast": "{ticker} discarded.",
+    "conflictNote": "Classifier and regression disagree: review before deciding.",
+    "decision": "Decision",
+    "state": "State",
+    "actions": "Actions",
+    "undoDecision": "Remove decision",
+    "clearDecision": "Remove decision",
+    "openRegression": "View regression",
+    "menuLabel": "Actions for {ticker}",
+    "classifier": "Classifier",
+    "regression": "Regression",
+    "empty": "No asset matches the filters.",
+    "more": "More actions for {ticker}"
+  },
+  "notif": {
+    "title": "Notification centre",
+    "button": "Notifications",
+    "note": "Alert triggers from this session and from earlier lookups saved in this browser are recorded here.",
+    "markAll": "Mark all as read",
+    "markRead": "Mark as read",
+    "read": "Read",
+    "unread": "New",
+    "empty": "No notifications."
   }
 }

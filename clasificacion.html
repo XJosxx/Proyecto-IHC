@@ -3,10 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title data-i18n="clf.title">Clasificación binaria de tendencia</title>
 <link rel="stylesheet" href="css/styles.css">
 <link rel="icon" href="data:,">
-</head>
+<title>Clasificación binaria de tendencia · Ernesto Investing AI</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#102b49"></head>
 <body data-page="clasificacion">
 <main>
 <h1 data-i18n="clf.title">Clasificación binaria de tendencia</h1>
@@ -33,12 +32,17 @@
 <h2 data-i18n="clf.metrics"></h2>
 <div id="metrics" class="tw"></div>
 
+<section id="fichaWrap" aria-labelledby="ficha-title" hidden>
+  <h2 id="ficha-title" data-i18n="ficha.title"></h2>
+  <div id="ficha" class="card ficha" aria-live="polite"></div>
+</section>
+
 <p class="aviso" data-i18n="clf.honesty"></p>
 </main>
 <script src="js/i18n.js"></script>
 <script src="js/format.js"></script>
 <script src="js/ui.js"></script>
-<script src="js/common.js"></script>
+<script src="js/router.js"></script><script src="js/common.js"></script>
 <script src="js/modules/clasificacion.js"></script>
 </body>
 </html>

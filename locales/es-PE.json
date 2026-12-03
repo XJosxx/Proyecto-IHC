@@ -17,7 +17,7 @@
     "trading": "Trading simulado",
     "leaderboard": "Leaderboard",
     "clasificacion": "Clasificación",
-    "regresion": "Regresión 30 días",
+    "regresion": "Regresión 30 sesiones",
     "optimizador": "Optimizador",
     "portafolios": "Portafolios",
     "backtesting": "Backtesting",
@@ -26,7 +26,8 @@
     "ayuda": "Ayuda",
     "acerca": "Acerca de",
     "medicion": "Medición i18n",
-    "new": "nuevo"
+    "new": "nuevo",
+    "recomendaciones": "Recomendaciones"
   },
   "lang": {
     "label": "Idioma"
@@ -93,7 +94,10 @@
     "results": {
       "one": "{n} resultado",
       "other": "{n} resultados"
-    }
+    },
+    "undo": "Deshacer",
+    "menu": "Acciones",
+    "watchlist": "Ver en watchlist"
   },
   "errors": {
     "fetch": "No se pudo leer {file}. Abra el sitio desde un servidor (GitHub Pages o python -m http.server), no con doble clic."
@@ -246,7 +250,8 @@
     "consistency": "Coherencia del ensamble",
     "checkOk": "Verificada (desvío {diff}).",
     "checkBad": "Revisar: desvío {diff}.",
-    "noChart": "No se pudo cargar el gráfico. Use la tabla alternativa."
+    "noChart": "No se pudo cargar el gráfico. Use la tabla alternativa.",
+    "model": "Modelo"
   },
   "opt": {
     "title": "Optimizador: Markowitz, NSGA-II y NSGA-III",
@@ -512,7 +517,32 @@
       "var_1d_mayor_a_pct": "Variación diaria superior a (%)"
     },
     "realNotice": "Consulta cada cotización para evaluar alertas. Los minigráficos y umbrales pertenecen a la demostración sintética.",
-    "simulatedHistory": "Historial sintético anterior"
+    "simulatedHistory": "Historial sintético anterior",
+    "actions": "Acciones",
+    "alertType": "Tipo de alerta",
+    "threshold": "Umbral",
+    "thresholdNote": "En las alertas de variación, el umbral se expresa en porcentaje del día.",
+    "state": "Estado",
+    "edit": "Editar",
+    "deactivate": "Desactivar",
+    "activate": "Activar",
+    "deleteAlert": "Eliminar alerta",
+    "noAlerts": "Sin alertas configuradas.",
+    "noQuote": "Consulte la cotización.",
+    "addAlertFor": "Agregar alerta para {ticker}",
+    "editAlert": "Editar alerta",
+    "alertSaved": "Alerta de {ticker} guardada.",
+    "alertRemoved": "Alerta de {ticker} eliminada.",
+    "alertToggled": "Alerta de {ticker} actualizada.",
+    "thresholdError": "Ingrese un umbral numérico.",
+    "removed": "{ticker} quitado de la watchlist.",
+    "added": "{ticker} agregado a la watchlist.",
+    "already": "{ticker} ya está en la watchlist.",
+    "notInList": "{ticker} no está en su watchlist.",
+    "focused": "En foco",
+    "focus": "Resaltar en la lista",
+    "openRegression": "Ver regresión",
+    "menuFor": "Acciones para {ticker}"
   },
   "league": {
     "title": "Leaderboard de la liga",
@@ -555,5 +585,90 @@
     "empty": "Selecciona un par y consulta su precio.",
     "change": "Variación en 24 horas",
     "source": "Fuente: Binance · Hora de cierre de la ventana: {date}"
+  },
+  "router": {
+    "invalid": "La dirección tenía un valor no válido; se muestra la vista predeterminada.",
+    "invalidAsset": "El activo de la dirección no existe; se muestra uno válido.",
+    "invalidFilter": "El filtro de la dirección no es válido; se muestra sin filtro.",
+    "invalidModel": "El modelo de la dirección no existe; se cerró su ficha.",
+    "invalidPoint": "El punto de la dirección no existe; se eligió otro portafolio."
+  },
+  "crumb": {
+    "label": "Ruta de navegación",
+    "home": "Inicio"
+  },
+  "shortcut": {
+    "title": "Atajos de teclado",
+    "key": "Tecla",
+    "action": "Acción",
+    "help": "Abrir esta ayuda de atajos",
+    "follow": "Seguir el activo actual en la watchlist",
+    "undo": "Deshacer la última acción",
+    "menuKey": "Clic derecho / ⋯",
+    "menu": "Abrir el menú de acciones del elemento",
+    "keyboard": "Navegar, activar y cerrar",
+    "note": "Los atajos se desactivan mientras escribe en un campo. Todas las acciones tienen un botón visible equivalente.",
+    "more": "Ver todos los atajos en la ayuda"
+  },
+  "pwa": {
+    "offline": "Sin conexión. Se muestra la copia guardada; los datos tienen fecha de corte {date}.",
+    "unknownDate": "desconocida"
+  },
+  "ficha": {
+    "title": "Ficha del modelo",
+    "close": "Cerrar ficha",
+    "sample": "Observaciones de prueba",
+    "signal": "Señal para {ticker}",
+    "matrix": "Matriz de confusión (predicho × real)",
+    "predUp": "Predice SUBE",
+    "predDown": "Predice BAJA",
+    "realUp": "Real SUBE",
+    "realDown": "Real BAJA",
+    "limits": "Límites: se evaluó con {n} observaciones y una exactitud de {acc}, cerca del azar. No se reentrena en el navegador y no es asesoría de inversión.",
+    "version": "Versión: resultados precalculados del conjunto de datos sintético; los datos y el modelo no se actualizan en esta demostración."
+  },
+  "reco": {
+    "title": "Recomendaciones",
+    "sub": "Regla declarada que combina el consenso de los 18 clasificadores con el retorno mediano de los 18 regresores. No calcula modelos en el navegador.",
+    "ruleTitle": "Regla de decisión",
+    "rule": "Si el consenso es SUBE y el retorno mediano a 30 sesiones es positivo, la señal está alineada. Si el consenso es BAJA y el retorno es negativo, también. En cualquier otro caso hay conflicto y se muestra como advertencia.",
+    "ruleNote": "La regla es una heurística académica sobre resultados precalculados; no es asesoría de inversión.",
+    "filterSignal": "Estado",
+    "aligned": "Alineada",
+    "conflict": "En conflicto",
+    "pending": "Sin decisión",
+    "reset": "Restablecer filtros",
+    "summary": "{total} activos: {aligned} alineados, {conflict} en conflicto, {accepted} aceptados.",
+    "decisions": "Decisiones registradas",
+    "decisionsNote": "Las decisiones se guardan en este navegador y se pueden deshacer.",
+    "noDecisions": "Aún no hay decisiones registradas.",
+    "accepted": "Aceptada",
+    "discarded": "Descartada",
+    "accept": "Aceptar y seguir",
+    "discard": "Descartar",
+    "acceptedToast": "{ticker} aceptada y añadida a la watchlist.",
+    "discardedToast": "{ticker} descartada.",
+    "conflictNote": "El clasificador y la regresión no coinciden: revise antes de decidir.",
+    "decision": "Decisión",
+    "state": "Estado",
+    "actions": "Acciones",
+    "undoDecision": "Quitar decisión",
+    "clearDecision": "Quitar decisión",
+    "openRegression": "Ver regresión",
+    "menuLabel": "Acciones de {ticker}",
+    "classifier": "Clasificador",
+    "regression": "Regresión",
+    "empty": "Ningún activo coincide con los filtros.",
+    "more": "Más acciones para {ticker}"
+  },
+  "notif": {
+    "title": "Centro de notificaciones",
+    "button": "Notificaciones",
+    "note": "Se registran los disparos de alertas de esta sesión y de las consultas anteriores guardadas en este navegador.",
+    "markAll": "Marcar todo como leído",
+    "markRead": "Marcar como leída",
+    "read": "Leída",
+    "unread": "Nueva",
+    "empty": "No hay notificaciones."
   }
 }

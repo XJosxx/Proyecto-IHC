@@ -169,11 +169,16 @@
     sel.value = state.selected;
   }
 
-  function selectPoint(key) {
+  function selectPoint(key, sincronizar) {
     state.selected = key;
     var sel = $("#point");
     if (sel) sel.value = key;
     renderPanel();
+    if (sincronizar !== false) {
+      Router.set({ point: key });
+      var p = puntos.filter(function (x) { return x.key === key; })[0];
+      if (p) Router.updateTitle(t(meta(p.mk).label) + " · " + p.id);
+    }
   }
 
   function renderPanel() {
@@ -273,6 +278,8 @@
   function eventos() {
     $("#method").addEventListener("change", function (e) {
       state.method = e.target.value;
+      ensureSelection();
+      Router.set({ method: state.method, point: state.selected });
       renderAll();
     });
     $("#point").addEventListener("change", function (e) { selectPoint(e.target.value); });
@@ -285,6 +292,23 @@
       }
     });
     window.addEventListener("resize", function () { if (chart) chart.resize(); });
+  }
+
+  function leerURL() {
+    state.method = Router.get("method", "");
+    if (state.method && M.every(function (m) { return m.key !== state.method; })) {
+      Router.recover("method", "router.invalidFilter");
+      state.method = "";
+    }
+    state.selected = Router.get("point", "");
+    if (state.selected) {
+      var visible = puntosVisibles().some(function (p) { return p.key === state.selected; });
+      if (!visible) {
+        Router.recover("point", "router.invalidPoint");
+        state.selected = "";
+      }
+    }
+    if (!state.selected) ensureSelection();
   }
 
   window.onLocale = function () {
@@ -305,8 +329,18 @@
     UI.loading($("#chart"), 4);
     D = await loadJSON("07_optimizador_markowitz_nsga.json");
     buildPuntos();
+    leerURL();
     llenarFiltros();
     eventos();
     renderAll();
+    var p = puntos.filter(function (x) { return x.key === state.selected; })[0];
+    if (p) Router.updateTitle(t(meta(p.mk).label) + " · " + p.id);
+    Router.onChange(function () {
+      leerURL();
+      if ($("#method")) $("#method").value = state.method;
+      renderAll();
+      var actual = puntos.filter(function (x) { return x.key === state.selected; })[0];
+      Router.updateTitle(actual ? t(meta(actual.mk).label) + " · " + actual.id : "");
+    });
   };
 })();

@@ -10,7 +10,8 @@ var PAGES = [
   { href: "regresion.html", key: "nav.regresion", page: "regresion", isNew: true },
   { href: "optimizador.html", key: "nav.optimizador", page: "optimizador", isNew: true },
   { href: "portafolios.html", key: "nav.portafolios", page: "portafolios", isNew: true },
-  { href: "backtesting.html", key: "nav.backtesting", page: "backtesting", isNew: true }
+  { href: "backtesting.html", key: "nav.backtesting", page: "backtesting", isNew: true },
+  { href: "recomendaciones.html", key: "nav.recomendaciones", page: "recomendaciones", isNew: true }
 ];
 
 var SUPPORT_PAGES = [
@@ -73,6 +74,127 @@ function navItems(list, page) {
   }).join("");
 }
 
+/* Pila de acciones reversibles. Ctrl+Z y el botón «Deshacer» del aviso usan la misma pila. */
+var undoStack = [];
+function pushUndo(fn) {
+  if (typeof fn !== "function") return;
+  undoStack.push(fn);
+  if (undoStack.length > 20) undoStack.shift();
+}
+function undoLast() {
+  var fn = undoStack.pop();
+  if (typeof fn === "function") {
+    fn();
+    return true;
+  }
+  return false;
+}
+window.EIAUndo = {
+  push: pushUndo,
+  undo: undoLast,
+  canUndo: function () { return undoStack.length > 0; }
+};
+
+// Añade un activo a la watchlist desde cualquier vista (atajo S o botón visible).
+function seguirActivo(ticker) {
+  if (!ticker) return;
+  var lista = store("eia_watch") || [];
+  if (lista.indexOf(ticker) === -1) {
+    lista.push(ticker);
+    store("eia_watch", lista);
+    UI.toast(t("watch.added", { ticker: ticker }), "ok");
+  } else {
+    UI.toast(t("watch.already", { ticker: ticker }), "ok");
+  }
+  document.dispatchEvent(new CustomEvent("watch:change", { detail: { ticker: ticker } }));
+}
+window.EIAFollow = seguirActivo;
+
+function avisoAtajos() {
+  var filas = [
+    ["?", t("shortcut.help")],
+    ["S", t("shortcut.follow")],
+    ["Ctrl+Z", t("shortcut.undo")],
+    [t("shortcut.menuKey"), t("shortcut.menu")],
+    ["Tab / Enter / Esc", t("shortcut.keyboard")]
+  ];
+  var cuerpo = '<table class="table-shortcuts"><caption class="sr">' + UI.escape(t("shortcut.title")) + "</caption><thead><tr>" +
+    '<th scope="col" class="l">' + UI.escape(t("shortcut.key")) + "</th>" +
+    '<th scope="col" class="l">' + UI.escape(t("shortcut.action")) + "</th></tr></thead><tbody>" +
+    filas.map(function (f) {
+      return '<tr><th scope="row" class="l"><kbd>' + UI.escape(f[0]) + "</kbd></th><td class=\"l\">" + UI.escape(f[1]) + "</td></tr>";
+    }).join("") + "</tbody></table>" +
+    '<p class="mut">' + UI.escape(t("shortcut.note")) + "</p>" +
+    '<p><a href="ayuda.html#atajos">' + UI.escape(t("shortcut.more")) + "</a></p>";
+  UI.modal({ title: t("shortcut.title"), body: cuerpo });
+}
+
+function esCampoDeTexto(el) {
+  if (!el) return false;
+  var tag = (el.tagName || "").toLowerCase();
+  return tag === "input" || tag === "textarea" || tag === "select" || el.isContentEditable;
+}
+
+function atajosDeTeclado() {
+  document.addEventListener("keydown", function (e) {
+    if (e.defaultPrevented) return;
+    var tecla = e.key || "";
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && (tecla === "z" || tecla === "Z")) {
+      if (esCampoDeTexto(e.target)) return;
+      if (window.EIAUndo && window.EIAUndo.canUndo()) {
+        e.preventDefault();
+        window.EIAUndo.undo();
+      }
+      return;
+    }
+    if (e.ctrlKey || e.metaKey || e.altKey || esCampoDeTexto(e.target)) return;
+    if (tecla === "?") {
+      e.preventDefault();
+      avisoAtajos();
+      return;
+    }
+    if (tecla === "s" || tecla === "S") {
+      e.preventDefault();
+      var actual = store("eia_asset") || "";
+      seguirActivo(actual);
+    }
+  });
+  var btn = $("#atajos");
+  if (btn) btn.addEventListener("click", avisoAtajos);
+}
+
+/* PWA: registra el service worker y avisa cuando no hay red, con la fecha de corte de los datos. */
+function iniciarPWA() {
+  var banner = $("#offline-banner");
+  var texto = $("#offline-text");
+  function fechaCorte() {
+    return loadJSON("13_patrones_y_parametros.json").then(function (d) {
+      var fecha = d.fecha_generacion || d.fecha_ancla_precios || "";
+      return fecha ? fmt.date(fecha) : "";
+    }).catch(function () { return ""; });
+  }
+  function pintar() {
+    if (!banner) return;
+    if (navigator.onLine) {
+      banner.hidden = true;
+      return;
+    }
+    banner.hidden = false;
+    fechaCorte().then(function (f) {
+      if (texto) texto.textContent = t("pwa.offline", { date: f || t("pwa.unknownDate") });
+    });
+  }
+  window.addEventListener("online", pintar);
+  window.addEventListener("offline", pintar);
+  pintar();
+  if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
+    navigator.serviceWorker.register("sw.js").catch(function (e) {
+      console.warn("Service worker no registrado:", e.message);
+    });
+  }
+}
+
+
 function buildShell() {
   applyTheme(store("eia_theme"));
   var page = document.body.getAttribute("data-page") || "";
@@ -89,9 +211,12 @@ function buildShell() {
     '<span class="sp"></span>' +
     '<label class="sr" for="lang" data-i18n="lang.label">Idioma</label>' +
     '<select id="lang" class="lang-select" aria-label="' + t("lang.label") + '" data-i18n-aria="lang.label">' + options + "</select>" +
+    '<button id="atajos" type="button" aria-label="' + t("shortcut.title") + '" title="' + t("shortcut.title") + '" data-i18n-aria="shortcut.title" data-i18n-title="shortcut.title"><span aria-hidden="true">?</span></button>' +
     '<button id="tema" type="button" aria-pressed="false"><span aria-hidden="true">◐</span></button>' +
     "</div></header>" +
-    '<p id="draft-banner" class="aviso draft" hidden><span data-i18n="notice.draft"></span> <strong id="draft-lang"></strong></p>'
+    '<div class="crumb-bar"><nav id="crumbs" class="crumbs" aria-label="' + t("crumb.label") + '"></nav></div>' +
+    '<p id="draft-banner" class="aviso draft" hidden><span data-i18n="notice.draft"></span> <strong id="draft-lang"></strong></p>' +
+    '<p id="offline-banner" class="aviso offline" hidden role="status"><span aria-hidden="true">⚠</span> <span id="offline-text"></span></p>'
   );
 
   var main = document.querySelector("main");
@@ -103,6 +228,9 @@ function buildShell() {
   document.body.insertAdjacentHTML("beforeend",
     '<footer class="foot"><p data-i18n="app.tagline"></p><p><a href="medicion.html" data-i18n="nav.medicion"></a></p></footer>'
   );
+  // Quita la reserva de espacio en el mismo fotograma en que aparece el
+  // armazón: así no hay ningún desplazamiento visible.
+  document.body.classList.add("shell-listo");
 
   var themeBtn = $("#tema");
   if (themeBtn) {
@@ -117,8 +245,7 @@ function buildShell() {
 
   var lang = $("#lang");
   if (lang) {
-    lang.addEventListener("change", async function () {
-      try {
+    lang.addEventListener("change", async function () {      try {
         await I18n.setLocale(lang.value);
         if (window.onLocale) await window.onLocale();
       } catch (err) {
@@ -159,24 +286,45 @@ window.updateDraft = updateDraft;
 
 async function bootstrap() {
   try { await I18n.init(); } catch (e) { window.appFailed = true; console.error("i18n:", e); }
-  buildShell();
   try { I18n.apply(document); } catch (e) { console.error(e); }
   updateDraft();
   updateThemeButton();
+  if (window.Router) Router.start();
+  document.documentElement.classList.remove("i18n-pending");
+  atajosDeTeclado();
+  iniciarPWA();
   if (window.init) {
-    var loading = document.createElement("div");
-    loading.setAttribute("role", "status");
-    loading.setAttribute("aria-live", "polite");
-    loading.className = "state";
-    loading.textContent = t("common.loading");
-    var main = document.querySelector("main");
-    if (main) main.insertBefore(loading, main.firstChild);
+    await esperarECharts();
     try { await window.init(); }
     catch (e) { window.appFailed = true; showError(e); }
-    finally { loading.remove(); }
   }
   window.appReady = true;
   document.dispatchEvent(new Event("app:ready"));
 }
 
-document.addEventListener("DOMContentLoaded", bootstrap);
+// ECharts se carga con defer para no bloquear el análisis del documento.
+// Las vistas con gráficos esperan a que esté disponible antes de dibujar.
+function esperarECharts() {
+  if (window.echarts) return Promise.resolve();
+  if (!document.querySelector('script[src*="echarts"]')) return Promise.resolve();
+  return new Promise(function (resolve) {
+    var inicio = Date.now();
+    (function comprobar() {
+      if (window.echarts || Date.now() - inicio > 8000) return resolve();
+      setTimeout(comprobar, 40);
+    })();
+  });
+}
+
+// El armazón (cabecera, ruta, avisos) se construye al analizar el documento,
+// antes del primer pintado: así no desplaza el contenido que ya está visible,
+// que era la causa principal de CLS. Las traducciones llegan después con
+// I18n.init() y no cambian la estructura, solo el texto.
+function arrancar() {
+  document.removeEventListener("DOMContentLoaded", arrancar);
+  try { if (window.I18n && I18n.preload) I18n.preload(); } catch (e) { console.error(e); }
+  try { buildShell(); } catch (e) { console.error(e); }
+  bootstrap();
+}
+
+arrancar();

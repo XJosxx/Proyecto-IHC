@@ -17,6 +17,10 @@
   var dict = {};
   var fallback = {};
 
+  // Oculta el cuerpo hasta aplicar el primer diccionario para evitar saltos (CLS) por textos vacíos.
+  document.documentElement.classList.add("i18n-pending");
+  setTimeout(function () { document.documentElement.classList.remove("i18n-pending"); }, 1500);
+
   // Acentos usados por la pseudolocalización para simular otras escrituras.
   var ACCENTS = { a: "á", e: "é", i: "í", o: "ö", u: "ú", n: "ñ", c: "ç", s: "š", y: "ý", z: "ž" };
 
@@ -145,6 +149,17 @@
     await setLocale(saved, false);
   }
 
+  // Lectura síncrona del idioma guardado. Permite fijar lang/dir antes del
+  // primer pintado y evitar el destello en LTR y el salto de dirección.
+  function preload() {
+    var saved = DEFAULT_LOCALE;
+    try { saved = localStorage.getItem(STORAGE_KEY) || DEFAULT_LOCALE; } catch (e) { saved = DEFAULT_LOCALE; }
+    if (!meta(saved)) saved = DEFAULT_LOCALE;
+    current = saved;
+    applyDocumentLanguage();
+    return current;
+  }
+
   function locale() { return current; }
   function dir() { return meta(current).dir; }
   function isRTL() { return dir() === "rtl"; }
@@ -153,6 +168,7 @@
 
   window.I18n = {
     init: init,
+    preload: preload,
     t: t,
     tp: tp,
     apply: apply,

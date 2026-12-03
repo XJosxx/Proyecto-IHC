@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Leaderboard · Ernesto Investing AI</title><link rel="stylesheet" href="css/styles.css"><link rel="icon" href="data:,">
-</head>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#102b49"></head>
 <body data-page="leaderboard"><main>
 <h1 data-i18n="league.title"></h1>
 <p class="mut" data-i18n="league.intro"></p><p data-i18n="league.realNotice"></p>
 <div class="tw"><table><thead><tr><th scope="col">#</th><th scope="col" class="l" data-i18n="league.alias"></th><th scope="col" data-i18n="league.team"></th><th scope="col" data-i18n="league.return"></th><th scope="col" data-i18n="league.orders"></th><th scope="col">Sharpe</th></tr></thead><tbody id="tb"></tbody></table></div>
-<script src="js/i18n.js"></script><script src="js/format.js"></script><script src="js/ui.js"></script><script src="js/common.js"></script><script src="js/quotes.js"></script>
+<script src="js/i18n.js"></script><script src="js/format.js"></script><script src="js/ui.js"></script><script src="js/router.js"></script><script src="js/common.js"></script><script src="js/quotes.js"></script>
 <script>
 window.init=async()=>{ const L=await loadJSON("12_leaderboard_liga.json"), w=await loadJSON("11_watchlist_alertas_portafolio_demo.json"); const S=store("eia_port")||w.portafolio_demo;
  const base=w.portafolio_demo.efectivo+w.portafolio_demo.posiciones.reduce((a,p)=>a+p.cantidad*p.costo,0); const complete=S.posiciones.every(p=>LiveQuotes.cached(p.ticker)); const nav=complete?S.efectivo+S.posiciones.reduce((a,p)=>a+p.cantidad*LiveQuotes.cached(p.ticker).price,0):null;

@@ -1,10 +1,12 @@
-/* Módulo de clasificación binaria de tendencia. Lee 05_clasificadores_binarios.json. */
+/* Módulo de clasificación binaria de tendencia. Lee 05_clasificadores_binarios.json.
+   El estado (activo, grupo, familia y ficha del modelo) vive en la URL para que
+   Atrás/Adelante y los enlaces compartidos reconstruyan la misma vista. */
 (function () {
   "use strict";
 
   var D = null;          // datos de clasificadores
   var U = null;          // universo de tickers
-  var state = { group: "", family: "", asset: "", sort: { key: "exactitud", dir: "desc" } };
+  var state = { group: "", family: "", asset: "", model: "", sort: { key: "exactitud", dir: "desc" } };
 
   function pct(v) { return fmt.percent(Number(v) * 100, 1); }
 
@@ -26,6 +28,74 @@
     return D.modelos.filter(function (m) { return !state.family || m.familia === state.family; });
   }
 
+  function modeloPorNombre(nombre) {
+    return D.modelos.filter(function (m) { return m.modelo === nombre; })[0] || null;
+  }
+
+  // --- Ficha del modelo: qué es, cómo se midió y cuáles son sus límites ---
+
+  function abrirFicha(nombre) {
+    if (!modeloPorNombre(nombre)) return;
+    state.model = nombre;
+    Router.set({ model: nombre });
+    renderFicha();
+    var host = $("#fichaWrap");
+    if (host) {
+      host.hidden = false;
+      var titulo = $("#ficha-title");
+      if (titulo && titulo.scrollIntoView) titulo.scrollIntoView({ block: "nearest" });
+    }
+  }
+
+  function cerrarFicha() {
+    state.model = "";
+    Router.set({ model: null });
+    renderFicha();
+  }
+
+  function renderFicha() {
+    var host = $("#ficha");
+    var wrap = $("#fichaWrap");
+    if (!host || !wrap) return;
+    var m = state.model ? modeloPorNombre(state.model) : null;
+    if (!m) {
+      wrap.hidden = true;
+      host.innerHTML = "";
+      return;
+    }
+    wrap.hidden = false;
+    var c = m.matriz_confusion || {};
+    var pred = null;
+    if (state.asset && D.predicciones[state.asset]) {
+      pred = D.predicciones[state.asset].modelos.filter(function (x) { return x.modelo === m.modelo; })[0] || null;
+    }
+    var senal = pred
+      ? '<span class="pill ' + (pred.senal === "SUBE" ? "up" : "dn") + '">' +
+        (pred.senal === "SUBE" ? "▲ " + t("clf.signalUp") : "▼ " + t("clf.signalDown")) + "</span> " + pct(pred.prob_sube)
+      : t("common.none");
+    host.innerHTML =
+      '<header class="ficha-head"><h3>' + UI.escape(m.modelo) + " · " + UI.escape(m.familia) + "</h3>" +
+      '<button type="button" id="ficha-cerrar">' + UI.escape(t("ficha.close")) + "</button></header>" +
+      '<dl>' +
+      "<dt>" + UI.escape(t("clf.accuracy")) + "</dt><dd>" + pct(m.exactitud) + "</dd>" +
+      "<dt>" + UI.escape(t("clf.precision")) + "</dt><dd>" + pct(m.precision) + "</dd>" +
+      "<dt>" + UI.escape(t("clf.recall")) + "</dt><dd>" + pct(m.recall) + "</dd>" +
+      "<dt>" + UI.escape(t("clf.f1")) + "</dt><dd>" + fmt.num(m.f1, 3) + "</dd>" +
+      "<dt>" + UI.escape(t("clf.auc")) + "</dt><dd>" + fmt.num(m.auc, 3) + "</dd>" +
+      "<dt>" + UI.escape(t("ficha.sample")) + "</dt><dd>" + fmt.num(m.n_prueba, 0) + "</dd>" +
+      "<dt>" + UI.escape(t("ficha.signal", { ticker: state.asset })) + "</dt><dd>" + senal + "</dd>" +
+      "</dl>" +
+      '<div class="tw"><table class="ficha-matrix"><caption>' + UI.escape(t("ficha.matrix")) + "</caption><thead><tr>" +
+      '<th scope="col"> </th><th scope="col">' + UI.escape(t("ficha.predUp")) + '</th><th scope="col">' + UI.escape(t("ficha.predDown")) + "</th></tr></thead><tbody>" +
+      '<tr><th scope="row">' + UI.escape(t("ficha.realUp")) + "</th><td>" + (c.VP || 0) + "</td><td>" + (c.FN || 0) + "</td></tr>" +
+      '<tr><th scope="row">' + UI.escape(t("ficha.realDown")) + "</th><td>" + (c.FP || 0) + "</td><td>" + (c.VN || 0) + "</td></tr>" +
+      "</tbody></table></div>" +
+      '<p class="mut">' + UI.escape(t("ficha.limits", { n: m.n_prueba, acc: pct(m.exactitud) })) + "</p>" +
+      '<p class="mut">' + UI.escape(t("ficha.version")) + "</p>";
+    var b = $("#ficha-cerrar");
+    if (b) b.addEventListener("click", cerrarFicha);
+  }
+
   function renderConsensus() {
     var host = $("#consensus");
     if (!host) return;
@@ -43,7 +113,7 @@
       '<div class="metric"><div class="lbl">' + UI.escape(t("clf.avgProb")) + "</div><div class=\"val\">" + pct(p.prob_media) + "</div></div>" +
       '<div class="metric"><div class="lbl">' + UI.escape(t("clf.confidence")) + "</div><div class=\"val\">" + UI.escape(conf) + "</div></div>" +
       "</div>" +
-      '<p style="margin-top:.8rem"><a href="regresion.html?ticker=' + encodeURIComponent(state.asset) + '">' + UI.escape(t("clf.linkRegression")) + " →</a></p>" +
+      '<p style="margin-top:.8rem"><a href="regresion.html?asset=' + encodeURIComponent(state.asset) + '">' + UI.escape(t("clf.linkRegression")) + " →</a></p>" +
       "</div>";
   }
 
@@ -54,7 +124,9 @@
     var modelos = modelosFiltrados();
     if (!tickers.length) { UI.empty(host, "clf.empty"); return; }
     var head = '<tr><th scope="col" class="l">' + UI.escape(t("common.ticker")) + "</th>" +
-      modelos.map(function (m) { return '<th scope="col">' + UI.escape(m.modelo) + "</th>"; }).join("") + "</tr>";
+      modelos.map(function (m) {
+        return '<th scope="col"><button type="button" class="th-btn" data-model="' + UI.escape(m.modelo) + '">' + UI.escape(m.modelo) + "</button></th>";
+      }).join("") + "</tr>";
     var body = tickers.map(function (u) {
       var p = D.predicciones[u.ticker];
       if (!p) return "";
@@ -82,7 +154,7 @@
       if (!p) return "";
       var up = p.consenso === "SUBE";
       var conf = p.confianza === "alta" ? t("clf.high") : (p.confianza === "media" ? t("clf.medium") : t("clf.low"));
-      return "<tr><th scope=\"row\" class=\"l\"><a href=\"regresion.html?ticker=" + encodeURIComponent(u.ticker) + "\">" + UI.escape(u.ticker) + "</a></th>" +
+      return "<tr><th scope=\"row\" class=\"l\"><a href=\"regresion.html?asset=" + encodeURIComponent(u.ticker) + "\">" + UI.escape(u.ticker) + "</a></th>" +
         '<td><span class="badge ' + (up ? "up" : "dn") + '">' + (up ? "▲ " + t("clf.signalUp") : "▼ " + t("clf.signalDown")) + "</span></td>" +
         "<td>" + p.votos_sube + " / " + p.votos_baja + "</td>" +
         "<td>" + pct(p.prob_media) + "</td>" +
@@ -107,7 +179,7 @@
     }
     var rows = modelos.map(function (m) {
       var c = m.matriz_confusion || {};
-      return "<tr><th scope=\"row\" class=\"l\">" + UI.escape(m.modelo) + "</th>" +
+      return "<tr><th scope=\"row\" class=\"l\"><button type=\"button\" class=\"row-btn\" data-model=\"" + UI.escape(m.modelo) + "\">" + UI.escape(m.modelo) + "</button></th>" +
         "<td>" + UI.escape(m.familia) + "</td>" +
         "<td>" + pct(m.exactitud) + "</td>" +
         "<td>" + pct(m.precision) + "</td>" +
@@ -138,6 +210,7 @@
     renderHeat();
     renderSummary();
     renderMetrics();
+    renderFicha();
   }
 
   function llenarFiltros() {
@@ -157,22 +230,66 @@
     asset.value = state.asset;
   }
 
+  // Sincroniza los controles con el estado leído de la URL.
+  function sincronizar() {
+    if ($("#grp")) $("#grp").value = state.group;
+    if ($("#fam")) $("#fam").value = state.family;
+    if ($("#asset")) $("#asset").value = state.asset;
+  }
+
   function eventos() {
     $("#grp").addEventListener("change", function (e) {
       state.group = e.target.value;
+      Router.set({ group: state.group });
       renderHeat();
       renderSummary();
     });
     $("#fam").addEventListener("change", function (e) {
       state.family = e.target.value;
+      Router.set({ family: state.family });
       renderHeat();
       renderMetrics();
     });
     $("#asset").addEventListener("change", function (e) {
       state.asset = e.target.value;
       store("eia_asset", state.asset);
+      Router.set({ asset: state.asset });
+      Router.updateTitle(state.asset);
       renderConsensus();
+      renderFicha();
     });
+    // Abre la ficha desde el mapa de calor o desde la tabla de métricas,
+    // con ratón o teclado (los elementos son botones reales).
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-model]");
+      if (b) abrirFicha(b.getAttribute("data-model"));
+    });
+  }
+
+  function leerURL() {
+    var legado = Router.get("ticker", "");
+    state.asset = Router.get("asset", "") || legado || store("eia_asset") || "AAPL";
+    if (!D.predicciones[state.asset]) {
+      var primero = fmt.sortBy(U, "ticker")[0];
+      if (Router.has("asset") || legado) Router.recover("asset", "router.invalidAsset");
+      state.asset = primero ? primero.ticker : "";
+    }
+    if (legado) Router.set({ ticker: null, asset: state.asset }, { replace: true });
+    state.group = Router.get("group", "");
+    if (state.group && !U.some(function (u) { return u.grupo === state.group; })) {
+      Router.recover("group", "router.invalidFilter");
+      state.group = "";
+    }
+    state.family = Router.get("family", "");
+    if (state.family && ["ML", "DL"].indexOf(state.family) === -1) {
+      Router.recover("family", "router.invalidFilter");
+      state.family = "";
+    }
+    state.model = Router.get("model", "");
+    if (state.model && !modeloPorNombre(state.model)) {
+      Router.recover("model", "router.invalidModel");
+      state.model = "";
+    }
   }
 
   window.onLocale = function () {
@@ -189,14 +306,16 @@
     UI.loading(cons, 2);
     var res = await Promise.all([loadJSON("05_clasificadores_binarios.json"), loadJSON("01_universo_tickers.json")]);
     D = res[0]; U = res[1];
-    var q = new URLSearchParams(location.search).get("ticker");
-    state.asset = q || store("eia_asset") || "AAPL";
-    if (!D.predicciones[state.asset]) {
-      var primero = fmt.sortBy(U, "ticker")[0];
-      state.asset = primero ? primero.ticker : "";
-    }
+    leerURL();
     llenarFiltros();
     eventos();
     renderAll();
+    Router.updateTitle(state.asset);
+    Router.onChange(function () {
+      leerURL();
+      sincronizar();
+      renderAll();
+      Router.updateTitle(state.asset);
+    });
   };
 })();

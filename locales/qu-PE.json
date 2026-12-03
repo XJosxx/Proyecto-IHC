@@ -17,7 +17,7 @@
     "trading": "Simulado qhatuy",
     "leaderboard": "Atipaqkuna qhawana",
     "clasificacion": "T'aqay",
-    "regresion": "30 p'unchaw regresión",
+    "regresion": "30 tantanakuy regresión",
     "optimizador": "Allinchay",
     "portafolios": "Portafolios",
     "backtesting": "Backtesting",
@@ -26,7 +26,8 @@
     "ayuda": "Yanapay",
     "acerca": "Mana",
     "medicion": "i18n tupuy",
-    "new": "musuq"
+    "new": "musuq",
+    "recomendaciones": "Yuyaychaykuna"
   },
   "lang": {
     "label": "Rimay"
@@ -93,7 +94,10 @@
     "results": {
       "one": "{n} taripay",
       "other": "{n} taripaykuna"
-    }
+    },
+    "undo": "Kutichiy",
+    "menu": "Ruwaykuna",
+    "watchlist": "Qhawana sutisuyupi rikuy"
   },
   "errors": {
     "fetch": "Manam {file} chaqllayta atikuchu. Servidorwan kichay (GitHub Pages utaq python -m http.server), manam iskay kutichu."
@@ -246,7 +250,8 @@
     "consistency": "Ensamble kikinchay",
     "checkOk": "Takyasqa ({diff} diferencia).",
     "checkBad": "Qhaway: {diff} diferencia.",
-    "noChart": "Gráficota mana chayamusqachu. Huk tabla llamk'achiy."
+    "noChart": "Gráficota mana chayamusqachu. Huk tabla llamk'achiy.",
+    "model": "Modelo"
   },
   "opt": {
     "title": "Allinchay: Markowitz, NSGA-II, NSGA-III",
@@ -512,7 +517,32 @@
       "var_1d_mayor_a_pct": "Daily change above (%)"
     },
     "realNotice": "Fetch each quote to evaluate alerts. Sparklines and thresholds are from the synthetic demo.",
-    "simulatedHistory": "Earlier synthetic history"
+    "simulatedHistory": "Earlier synthetic history",
+    "actions": "Ruwaykuna",
+    "alertType": "Alerta laya",
+    "threshold": "Umbral",
+    "thresholdNote": "Variación alertakunapi umbral p'unchaw porcentaje hina.",
+    "state": "Estado",
+    "edit": "Allichay",
+    "deactivate": "Mana llamk'achiy",
+    "activate": "Llamk'achiy",
+    "deleteAlert": "Alerta quchuy",
+    "noAlerts": "Mana alertakuna churaychu.",
+    "noQuote": "Preciota qhaway.",
+    "addAlertFor": "{ticker} alerta yapay",
+    "editAlert": "Alerta allichay",
+    "alertSaved": "{ticker} alerta waqaychasqa.",
+    "alertRemoved": "{ticker} alerta quchusqa.",
+    "alertToggled": "{ticker} alerta musuqyachisqa.",
+    "thresholdError": "Número umbralta churay.",
+    "removed": "{ticker} qhawana sutisuyumanta quchusqa.",
+    "added": "{ticker} qhawana sutisuyuman yapasqa.",
+    "already": "{ticker} qhawana sutisuyupiña kashan.",
+    "notInList": "{ticker} manam qhawana sutisuyuykipi kanchu.",
+    "focused": "Akllasqa",
+    "focus": "Sutisuyupi rikuchiy",
+    "openRegression": "Regresiónta rikuy",
+    "menuFor": "{ticker} ruwaykuna"
   },
   "league": {
     "title": "League leaderboard",
@@ -555,5 +585,90 @@
     "empty": "Select a pair and request its price.",
     "change": "24-hour change",
     "source": "Source: Binance · Window close time: {date}"
+  },
+  "router": {
+    "invalid": "URL nisqapi mana allin chanin. Allin rikuchiy rikuchisqa.",
+    "invalidAsset": "URL nisqapi activo mana kashanchu. Huk activo rikuchisqa.",
+    "invalidFilter": "URL nisqapi filtro mana allinchu. Filtro mana kashaq rikuchisqa.",
+    "invalidModel": "URL nisqapi modelo mana kashanchu. Ficha wisq'asqa.",
+    "invalidPoint": "URL nisqapi punto mana kashanchu. Huk cartera akllasqa."
+  },
+  "crumb": {
+    "label": "Ñan qhaway",
+    "home": "Qallariy"
+  },
+  "shortcut": {
+    "title": "Teclado ruwaykuna",
+    "key": "Tecla",
+    "action": "Ruway",
+    "help": "Kay yanapayta kichay",
+    "follow": "Kunan activota qhawana sutisuyuman yapay",
+    "undo": "Qhipa ruwayta kutichiy",
+    "menuKey": "Paña ñit'iy / ⋯",
+    "menu": "Elemento ruwaykunata kichay",
+    "keyboard": "Puriy, ruway, wisq'ay",
+    "note": "Qillqana patapi kashaqtiyki teclado ruwaykuna mana llamk'anchu. Llapan ruwaykunaq botón rikuchisqa.",
+    "more": "Llapan ruwaykunata yanapaypi rikuy"
+  },
+  "pwa": {
+    "offline": "Mana internetchu. Waqaychasqa copia rikuchisqa; datos p'uchukay p'unchaw {date}.",
+    "unknownDate": "mana yachasqa"
+  },
+  "ficha": {
+    "title": "Modelo ficha",
+    "close": "Fichata wisq'ay",
+    "sample": "Prueba qhawakuna",
+    "signal": "{ticker} señal",
+    "matrix": "Confusión matriz (yuyay × chiqaq)",
+    "predUp": "SUBE yuyay",
+    "predDown": "BAJA yuyay",
+    "realUp": "Chiqaq SUBE",
+    "realDown": "Chiqaq BAJA",
+    "limits": "Límites: {n} qhawakunapi evaluasqa, {acc} exactitud, azarpaq hina. Mana navegadorpi yachachisqa, mana inversión yanapaychu.",
+    "version": "Versión: resultados sintético datosmanta ñawpaqman calculasqa; kay demostraciónpi datos hinaspa modelo mana musuqyachinchu."
+  },
+  "reco": {
+    "title": "Yuyaychaykuna",
+    "sub": "18 clasificadorkunaq consensonta 18 regresorkunaq mediana kutimuyninwan tupachin. Navegadorpi mana modelokunata calculanchu.",
+    "ruleTitle": "Ruway kamachiy",
+    "rule": "Consenso SUBE hinaspa 30 sesionkunaq mediana kutimuynin positivo kaptin, señal alineada. Consenso BAJA hinaspa kutimuynin negativo kaptin, hinallataq. Huk caso piqa conflicto, warning hina rikuchisqa.",
+    "ruleNote": "Kay kamachiy académico heurística ñawpaqman calculasqa resultadosmanta; mana inversión yanapaychu.",
+    "filterSignal": "Estado",
+    "aligned": "Alineada",
+    "conflict": "Conflicto",
+    "pending": "Mana ruwasqa",
+    "reset": "Filtrokunata qallarichiy",
+    "summary": "{total} activokuna: {aligned} alineada, {conflict} conflicto, {accepted} aceptada.",
+    "decisions": "Ruwasqa decisionkuna",
+    "decisionsNote": "Decisionkuna kay navegadorpi waqaychasqa hinaspa kutichiyta atikun.",
+    "noDecisions": "Manaraq decisionkuna kanchu.",
+    "accepted": "Aceptada",
+    "discarded": "Descartada",
+    "accept": "Aceptay hinaspa qhatiy",
+    "discard": "Descartay",
+    "acceptedToast": "{ticker} aceptasqa hinaspa qhawana sutisuyuman yapasqa.",
+    "discardedToast": "{ticker} descartasqa.",
+    "conflictNote": "Clasificador hinaspa regresión mana tupachinkuchu: decisión ñawpaqta qhaway.",
+    "decision": "Decisión",
+    "state": "Estado",
+    "actions": "Ruwaykuna",
+    "undoDecision": "Decisión quchuy",
+    "clearDecision": "Decisión quchuy",
+    "openRegression": "Regresiónta rikuy",
+    "menuLabel": "{ticker} ruwaykuna",
+    "classifier": "Clasificador",
+    "regression": "Regresión",
+    "empty": "Mana activo filtrokunawan tupaqchu.",
+    "more": "{ticker} aswan ruwaykuna"
+  },
+  "notif": {
+    "title": "Willakuykuna centro",
+    "button": "Willakuykuna",
+    "note": "Kay sesión hinaspa kay navegadorpi waqaychasqa qhawakunamanta alertakunata qillqan.",
+    "markAll": "Llapan leey hina churachiy",
+    "markRead": "Leey hina churachiy",
+    "read": "Leesqa",
+    "unread": "Musuq",
+    "empty": "Mana willakuykuna."
   }
 }

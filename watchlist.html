@@ -1,22 +1,304 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Watchlist y alertas · Ernesto Investing AI</title><link rel="stylesheet" href="css/styles.css"><link rel="icon" href="data:,">
-</head>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#102b49"></head>
 <body data-page="watchlist"><main>
 <h1 data-i18n="watch.title"></h1>
 <p data-i18n="watch.realNotice"></p><p id="watch-status" role="status"></p>
-<div class="row"><div><label for="add" data-i18n="watch.addAsset"></label><select id="add"></select></div><button id="bt" class="primary" type="button" data-i18n="watch.add"></button></div>
-<div class="tw" style="margin-top:1rem"><table><thead><tr><th scope="col" data-i18n="common.ticker"></th><th scope="col" data-i18n="common.last"></th><th scope="col" data-i18n="watch.day"></th><th scope="col" class="l" data-i18n="watch.sessions"></th><th scope="col" data-i18n="watch.alert"></th><th scope="col" data-i18n="watch.remove"></th></tr></thead><tbody id="tb"></tbody></table></div>
-<h2 data-i18n="watch.configured"></h2><p id="alert-count"></p><ul id="al"></ul><h2 data-i18n="watch.history"></h2><ul id="alert-history"></ul>
-<script src="js/i18n.js"></script><script src="js/format.js"></script><script src="js/ui.js"></script><script src="js/common.js"></script><script src="js/quotes.js"></script>
+<div class="row"><div><label for="add" data-i18n="watch.addAsset"></label><select id="add"></select></div><button id="bt" class="primary" type="button" data-i18n="watch.add"></button>
+<button id="notif-toggle" type="button" aria-expanded="false" aria-controls="notif"><span data-i18n="notif.button"></span> (<span id="notif-count">0</span>)</button></div>
+<div class="tw" style="margin-top:1rem"><table><thead><tr><th scope="col" data-i18n="common.ticker"></th><th scope="col" data-i18n="common.last"></th><th scope="col" data-i18n="watch.day"></th><th scope="col" class="l" data-i18n="watch.sessions"></th><th scope="col" data-i18n="watch.alert"></th><th scope="col" data-i18n="watch.actions"></th></tr></thead><tbody id="tb"></tbody></table></div>
+
+<section id="notif" class="card" aria-labelledby="notif-title" hidden>
+<div class="row" style="justify-content:space-between;align-items:center">
+<h2 id="notif-title" style="margin:0" data-i18n="notif.title"></h2>
+<div class="row" style="gap:.5rem"><button id="notif-read" type="button" data-i18n="notif.markAll"></button><button id="notif-close" type="button" data-i18n="common.close"></button></div>
+</div>
+<p class="mut" data-i18n="notif.note"></p>
+<ul id="notif-list" class="notif-list"></ul>
+</section>
+
+<h2 data-i18n="watch.configured"></h2><p id="alert-count"></p>
+<div class="tw"><table><caption class="sr" data-i18n="watch.configured"></caption><thead><tr><th scope="col" class="l" data-i18n="common.ticker"></th><th scope="col" class="l" data-i18n="watch.alertType"></th><th scope="col" data-i18n="watch.threshold"></th><th scope="col" data-i18n="watch.state"></th><th scope="col" data-i18n="watch.actions"></th></tr></thead><tbody id="al"></tbody></table></div>
+<h2 data-i18n="watch.history"></h2><ul id="alert-history"></ul>
+<script src="js/i18n.js"></script><script src="js/format.js"></script><script src="js/ui.js"></script><script src="js/router.js"></script><script src="js/common.js"></script><script src="js/quotes.js"></script>
 <script>
-let D,W,A,P,H;
-window.init=async()=>{ D=await loadJSON("10_dashboard_mercado.json"); const w=await loadJSON("11_watchlist_alertas_portafolio_demo.json"); P=await loadJSON("02_precios_sinteticos_504d.json");
- W=store("eia_watch")||w.watchlist_inicial.slice(); A=w.alertas; H=store("eia_alert_history")||[]; $("#add").innerHTML=D.map(d=>`<option>${d.ticker}</option>`).join(""); $("#bt").onclick=()=>{const t=$("#add").value; if(!W.includes(t)){W.push(t);store("eia_watch",W);render()}}; window.onLocale=render; render(); };
-function spark(ticker){ const s=P.cierres[ticker].slice(-60), dates=P.fechas.slice(-s.length), mn=Math.min(...s), mx=Math.max(...s); const pts=s.map((v,i)=>`${(i*3).toFixed(1)},${(28-28*(v-mn)/(mx-mn||1)).toFixed(1)}`).join(" "); const rows=s.map((value,i)=>`<tr><th scope="row">${UI.escape(fmt.date(dates[i]))}</th><td>${fmt.usd(value)}</td></tr>`).join(""); return `<svg width="180" height="30" viewBox="0 0 180 30" role="img" aria-label="${UI.escape(t("watch.spark",{ticker}))}"><polyline fill="none" stroke="currentColor" stroke-width="1.6" points="${pts}"/></svg><details><summary>${UI.escape(t("common.viewTable"))}</summary><div class="tw"><table><caption class="sr">${UI.escape(t("watch.spark",{ticker}))}</caption><thead><tr><th scope="col">${UI.escape(t("market.date"))}</th><th scope="col">${UI.escape(t("market.close"))}</th></tr></thead><tbody>${rows}</tbody></table></div></details>`; }
-function alertTxt(ticker,q){ const a=A.filter(x=>x.ticker===ticker&&x.activa); if(!a.length || !q) return "—"; return a.map(x=>{ let ok=false; if(x.tipo==="precio_sobre")ok=q.price>=x.umbral; if(x.tipo==="precio_bajo")ok=q.price<=x.umbral; if(x.tipo==="var_1d_menor_a_pct"&&q.change!==null)ok=q.change<=x.umbral; if(x.tipo==="var_1d_mayor_a_pct"&&q.change!==null)ok=q.change>=x.umbral; const id=x.ticker+":"+x.tipo+":"+x.umbral+":real"; if(ok&&!new URLSearchParams(location.search).has("measure")&&!H.some(h=>h.id===id)){H.push({id,date:new Date().toISOString(),ticker:x.ticker,type:x.tipo,threshold:x.umbral,source:q.source,quoteDate:q.datetime});store("eia_alert_history",H)} return `<span class="tag">${UI.escape(t("watch.types."+x.tipo))} ${fmt.num(x.umbral)}${ok?" · "+UI.escape(t("watch.triggered")):""}</span>`}).join(" "); }
-function render(){ $("#tb").innerHTML=W.map(ticker=>{const d=D.find(x=>x.ticker===ticker),q=LiveQuotes.cached(ticker);if(!d)return "";return `<tr><th scope="row">${UI.escape(ticker)}</th><td>${q?fmt.usd(q.price):"—"}<br><button type="button" data-refresh="${UI.escape(ticker)}">${UI.escape(t("live.refresh"))}</button>${q?`<small>${UI.escape(q.datetime)} ${UI.escape(q.timezone||"")}</small>`:""}</td><td class="${q&&q.change!==null?fmt.cls(q.change):"mut"}">${q&&q.change!==null?fmt.arrow(q.change)+" "+fmt.pct(q.change):"—"}</td><td class="l">${spark(ticker)}</td><td>${alertTxt(ticker,q)}</td><td><button type="button" data-q="${UI.escape(ticker)}" aria-label="${UI.escape(t("watch.removeAsset",{ticker}))}">✕</button></td></tr>`}).join("")||`<tr><td colspan="6">${UI.escape(t("common.empty"))}</td></tr>`;
- document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{W=W.filter(x=>x!==b.dataset.q);store("eia_watch",W);render()});
- document.querySelectorAll("[data-refresh]").forEach(b=>b.onclick=async()=>{b.disabled=true;$("#watch-status").textContent=t("common.loading");try{await LiveQuotes.fetchQuote(b.dataset.refresh);$("#watch-status").textContent="";render()}catch(err){$("#watch-status").textContent=t("live."+err.message);b.disabled=false}});
- $("#alert-count").textContent=tp("watch.alertCount",A.filter(a=>a.activa).length); $("#al").innerHTML=A.map(a=>`<li>${UI.escape(a.ticker)}: ${UI.escape(t("watch.types."+a.tipo))} ${fmt.num(a.umbral)} · ${UI.escape(t(a.activa?"watch.active":"watch.inactive"))}</li>`).join(""); $("#alert-history").innerHTML=H.slice().reverse().map(h=>`<li>${UI.escape(fmt.datetime(h.date))} · ${UI.escape(h.ticker)} · ${UI.escape(t("watch.types."+h.type))} ${fmt.num(h.threshold)} · ${UI.escape(h.source||t("watch.simulatedHistory"))}</li>`).join("")||`<li>${UI.escape(t("common.empty"))}</li>`; }
+let D,W,A,P,H,leidas, destacado="", avisados={};
+const TIPOS=["precio_sobre","precio_bajo","var_1d_menor_a_pct","var_1d_mayor_a_pct"];
+
+function guardarW(){store("eia_watch",W)}
+function guardarA(){store("eia_alerts",A)}
+function guardarH(){store("eia_alert_history",H)}
+function guardarLeidas(){store("eia_notif_read",leidas)}
+function instantanea(){return {W:W.slice(),A:JSON.parse(JSON.stringify(A))}}
+function restaurar(s){W=s.W.slice();A=JSON.parse(JSON.stringify(s.A));guardarW();guardarA();render()}
+function conDeshacer(antes,mensaje){
+  pushUndo(()=>restaurar(antes));
+  UI.toast(mensaje,"ok",{label:t("common.undo"),onClick:()=>restaurar(antes)});
+}
+
+window.init=async()=>{
+  D=await loadJSON("10_dashboard_mercado.json");
+  const w=await loadJSON("11_watchlist_alertas_portafolio_demo.json");
+  P=await loadJSON("02_precios_sinteticos_504d.json");
+  W=store("eia_watch")||w.watchlist_inicial.slice();
+  A=store("eia_alerts")||w.alertas.map((a,i)=>Object.assign({id:"a"+i},a));
+  A.forEach((a,i)=>{if(!a.id)a.id="a"+i});
+  H=store("eia_alert_history")||[];
+  leidas=store("eia_notif_read")||[];
+  $("#add").innerHTML=D.map(d=>`<option>${d.ticker}</option>`).join("");
+  $("#bt").onclick=()=>agregar($("#add").value);
+  $("#notif-toggle").onclick=()=>alternarNotif();
+  $("#notif-read").onclick=marcarTodasLeidas;
+  $("#notif-close").onclick=()=>alternarNotif(false);
+  $("#tb").addEventListener("click",accionTabla);
+  $("#tb").addEventListener("contextmenu",menuFila);
+  $("#al").addEventListener("click",accionAlerta);
+  $("#notif-list").addEventListener("click",accionNotif);
+  document.addEventListener("watch:change",render);
+  leerURL();
+  render();
+  window.onLocale=()=>{render();pintarNotif()};
+  Router.onChange(()=>{leerURL();render()});
+};
+
+/* Estado de la URL: ?asset= resalta el activo y fija el título de la vista. */
+function leerURL(){
+  const a=Router.get("asset","");
+  if(!a){destacado="";return}
+  if(!D.some(d=>d.ticker===a)){Router.recover("asset","router.invalidAsset");destacado="";return}
+  destacado=a;
+  Router.updateTitle(a);
+  if(!W.includes(a) && !avisados[a]){
+    avisados[a]=true;
+    UI.toast(t("watch.notInList",{ticker:a}),"error",{label:t("watch.add"),onClick:()=>agregar(a)});
+  }
+}
+
+function agregar(ticker){
+  if(!ticker)return;
+  if(W.includes(ticker)){UI.toast(t("watch.already",{ticker}),"ok");return}
+  const antes=instantanea();
+  W.push(ticker);guardarW();render();
+  conDeshacer(antes,t("watch.added",{ticker}));
+}
+
+function quitar(ticker){
+  const antes=instantanea();
+  W=W.filter(x=>x!==ticker);guardarW();render();
+  conDeshacer(antes,t("watch.removed",{ticker}));
+}
+
+function seleccionar(ticker){
+  destacado=ticker;
+  Router.set({asset:ticker});
+  Router.updateTitle(ticker);
+  render();
+}
+
+function spark(ticker){
+  const serie=P.cierres[ticker];
+  if(!serie)return "";
+  const s=serie.slice(-60), dates=P.fechas.slice(-s.length), mn=Math.min(...s), mx=Math.max(...s);
+  const pts=s.map((v,i)=>`${(i*3).toFixed(1)},${(28-28*(v-mn)/(mx-mn||1)).toFixed(1)}`).join(" ");
+  const rows=s.map((value,i)=>`<tr><th scope="row">${UI.escape(fmt.date(dates[i]))}</th><td>${fmt.usd(value)}</td></tr>`).join("");
+  return `<svg width="180" height="30" viewBox="0 0 180 30" role="img" aria-label="${UI.escape(t("watch.spark",{ticker}))}"><polyline fill="none" stroke="currentColor" stroke-width="1.6" points="${pts}"/></svg><details><summary>${UI.escape(t("common.viewTable"))}</summary><div class="tw"><table><caption class="sr">${UI.escape(t("watch.spark",{ticker}))}</caption><thead><tr><th scope="col">${UI.escape(t("market.date"))}</th><th scope="col">${UI.escape(t("market.close"))}</th></tr></thead><tbody>${rows}</tbody></table></div></details>`;
+}
+
+function alertasDe(ticker){return A.filter(x=>x.ticker===ticker)}
+
+/* Evalúa las alertas con la cotización externa y registra los disparos como notificaciones. */
+function alertTxt(ticker,q){
+  const a=alertasDe(ticker).filter(x=>x.activa);
+  if(!a.length)return `<span class="mut">${UI.escape(t("watch.noAlerts"))}</span>`;
+  if(!q)return `<span class="mut">${UI.escape(t("watch.noQuote"))}</span>`;
+  return a.map(x=>{
+    let ok=false;
+    if(x.tipo==="precio_sobre")ok=q.price>=x.umbral;
+    if(x.tipo==="precio_bajo")ok=q.price<=x.umbral;
+    if(x.tipo==="var_1d_menor_a_pct"&&q.change!==null)ok=q.change<=x.umbral;
+    if(x.tipo==="var_1d_mayor_a_pct"&&q.change!==null)ok=q.change>=x.umbral;
+    const id=x.ticker+":"+x.tipo+":"+x.umbral+":real";
+    if(ok&&!new URLSearchParams(location.search).has("measure")&&!H.some(h=>h.id===id)){
+      H.push({id,date:new Date().toISOString(),ticker:x.ticker,type:x.tipo,threshold:x.umbral,source:q.source,quoteDate:q.datetime});
+      guardarH();
+    }
+    return `<span class="tag">${UI.escape(t("watch.types."+x.tipo))} ${fmt.num(x.umbral)}${ok?" · "+UI.escape(t("watch.triggered")):""}</span>`;
+  }).join(" ");
+}
+
+function fila(ticker){
+  const d=D.find(x=>x.ticker===ticker),q=LiveQuotes.cached(ticker);
+  if(!d)return "";
+  const activo=destacado===ticker;
+  return `<tr data-ticker="${UI.escape(ticker)}" class="${activo?"hl-row":""}">
+  <th scope="row" class="l"><button type="button" class="row-btn" data-ver="${UI.escape(ticker)}">${UI.escape(ticker)}</button>${
+    activo?` <span class="tag">${UI.escape(t("watch.focused"))}</span>`:""}</th>
+  <td>${q?fmt.usd(q.price):"—"}<br><button type="button" data-refresh="${UI.escape(ticker)}">${UI.escape(t("live.refresh"))}</button>${q?`<small>${UI.escape(q.datetime)} ${UI.escape(q.timezone||"")}</small>`:""}</td>
+  <td class="${q&&q.change!==null?fmt.cls(q.change):"mut"}">${q&&q.change!==null?fmt.arrow(q.change)+" "+fmt.pct(q.change):"—"}</td>
+  <td class="l">${spark(ticker)}</td>
+  <td>${alertTxt(ticker,q)}</td>
+  <td><div class="row" style="gap:.35rem;flex-wrap:nowrap">
+  <button type="button" data-add-alert="${UI.escape(ticker)}" aria-label="${UI.escape(t("watch.addAlertFor",{ticker}))}">+</button>
+  <button type="button" class="menu-btn" data-menu="${UI.escape(ticker)}" aria-haspopup="menu" aria-label="${UI.escape(t("watch.menuFor",{ticker}))}">⋯</button>
+  <button type="button" data-q="${UI.escape(ticker)}" aria-label="${UI.escape(t("watch.removeAsset",{ticker}))}">✕</button>
+  </div></td></tr>`;
+}
+
+function render(){
+  $("#tb").innerHTML=W.map(fila).join("")||`<tr><td colspan="6">${UI.escape(t("common.empty"))}</td></tr>`;
+  pintarAlertas();
+  pintarHistorial();
+  pintarNotif();
+}
+
+function pintarAlertas(){
+  $("#alert-count").textContent=tp("watch.alertCount",A.filter(a=>a.activa).length);
+  $("#al").innerHTML=A.map(a=>`<tr>
+    <th scope="row" class="l"><button type="button" class="row-btn" data-ver="${UI.escape(a.ticker)}">${UI.escape(a.ticker)}</button></th>
+    <td class="l">${UI.escape(t("watch.types."+a.tipo))}</td>
+    <td>${fmt.num(a.umbral)}</td>
+    <td>${UI.escape(t(a.activa?"watch.active":"watch.inactive"))}</td>
+    <td><div class="row" style="gap:.35rem;flex-wrap:nowrap">
+    <button type="button" data-edit="${UI.escape(a.id)}">${UI.escape(t("watch.edit"))}</button>
+    <button type="button" data-toggle="${UI.escape(a.id)}" aria-pressed="${a.activa?"true":"false"}">${UI.escape(t(a.activa?"watch.deactivate":"watch.activate"))}</button>
+    <button type="button" data-del="${UI.escape(a.id)}" aria-label="${UI.escape(t("watch.deleteAlert"))}">✕</button>
+    </div></td></tr>`).join("")||`<tr><td colspan="5">${UI.escape(t("watch.noAlerts"))}</td></tr>`;
+}
+
+function pintarHistorial(){
+  $("#alert-history").innerHTML=H.slice().reverse().map(h=>`<li>${UI.escape(fmt.datetime(h.date))} · ${UI.escape(h.ticker)} · ${UI.escape(t("watch.types."+h.type))} ${fmt.num(h.threshold)} · ${UI.escape(h.source||t("watch.simulatedHistory"))}</li>`).join("")||`<li>${UI.escape(t("common.empty"))}</li>`;
+}
+
+function noLeidas(){return H.filter(h=>leidas.indexOf(h.id)<0).length}
+
+function pintarNotif(){
+  $("#notif-count").textContent=noLeidas();
+  $("#notif-list").innerHTML=H.slice().reverse().map(h=>{
+    const nueva=leidas.indexOf(h.id)<0;
+    return `<li class="${nueva?"unread":""}"><div><strong>${UI.escape(h.ticker)}</strong> · ${UI.escape(t("watch.types."+h.type))} ${fmt.num(h.threshold)}${nueva?` <span class="tag">${UI.escape(t("notif.unread"))}</span>`:""}<br><time datetime="${UI.escape(h.date)}">${UI.escape(fmt.datetime(h.date))}</time></div><button type="button" data-leer="${UI.escape(h.id)}">${UI.escape(t(nueva?"notif.markRead":"notif.read"))}</button></li>`;
+  }).join("")||`<li>${UI.escape(t("notif.empty"))}</li>`;
+}
+
+function alternarNotif(estado){
+  const panel=$("#notif");
+  const abrir=estado===undefined?panel.hidden:estado;
+  panel.hidden=!abrir;
+  $("#notif-toggle").setAttribute("aria-expanded",abrir?"true":"false");
+  if(abrir){
+    pintarNotif();
+    const primero=panel.querySelector("button");
+    if(primero)primero.focus();
+  } else {
+    $("#notif-toggle").focus();
+  }
+}
+
+function marcarTodasLeidas(){
+  leidas=H.map(h=>h.id);
+  guardarLeidas();pintarNotif();
+}
+
+function accionNotif(e){
+  const b=e.target.closest("button[data-leer]");
+  if(!b)return;
+  const id=b.getAttribute("data-leer");
+  if(leidas.indexOf(id)<0){leidas.push(id);guardarLeidas();pintarNotif()}
+}
+
+function accionTabla(e){
+  const ver=e.target.closest("[data-ver]");
+  if(ver){seleccionar(ver.getAttribute("data-ver"));return}
+  const agregarAl=e.target.closest("[data-add-alert]");
+  if(agregarAl){editarAlerta(agregarAl.getAttribute("data-add-alert"),null);return}
+  const menu=e.target.closest("button[data-menu]");
+  if(menu){
+    const r=menu.getBoundingClientRect();
+    abrirMenu(menu.getAttribute("data-menu"),r.left,r.bottom+4);
+    return;
+  }
+  const quitarBtn=e.target.closest("button[data-q]");
+  if(quitarBtn){quitar(quitarBtn.getAttribute("data-q"));return}
+  const refresh=e.target.closest("button[data-refresh]");
+  if(refresh){
+    const ticker=refresh.getAttribute("data-refresh");
+    refresh.disabled=true;
+    $("#watch-status").textContent=t("common.loading");
+    LiveQuotes.fetchQuote(ticker).then(()=>{$("#watch-status").textContent="";render()}).catch(err=>{
+      $("#watch-status").textContent=t("live."+err.message);refresh.disabled=false;
+    });
+  }
+}
+
+function menuFila(e){
+  const filaEl=e.target.closest("tr[data-ticker]");
+  if(!filaEl)return;
+  e.preventDefault();
+  abrirMenu(filaEl.getAttribute("data-ticker"),e.clientX,e.clientY);
+}
+
+function abrirMenu(ticker,x,y){
+  UI.menu([
+    {label:t("watch.openRegression"),onClick:()=>{location.href="regresion.html?asset="+encodeURIComponent(ticker)}},
+    {label:t("watch.addAlertFor",{ticker}),onClick:()=>editarAlerta(ticker,null)},
+    {label:t("watch.focus"),onClick:()=>seleccionar(ticker)},
+    {label:t("watch.remove"),onClick:()=>quitar(ticker)}
+  ],x,y,t("watch.menuFor",{ticker}));
+}
+
+function accionAlerta(e){
+  const editar=e.target.closest("button[data-edit]");
+  if(editar){
+    const a=A.find(x=>x.id===editar.getAttribute("data-edit"));
+    if(a)editarAlerta(a.ticker,a.id);
+    return;
+  }
+  const toggle=e.target.closest("button[data-toggle]");
+  if(toggle){
+    const a=A.find(x=>x.id===toggle.getAttribute("data-toggle"));
+    if(!a)return;
+    const antes=instantanea();
+    a.activa=!a.activa;guardarA();render();
+    conDeshacer(antes,t("watch.alertToggled",{ticker:a.ticker}));
+    return;
+  }
+  const del=e.target.closest("button[data-del]");
+  if(del){
+    const id=del.getAttribute("data-del");
+    const a=A.find(x=>x.id===id);
+    if(!a)return;
+    const antes=instantanea();
+    A=A.filter(x=>x.id!==id);guardarA();render();
+    conDeshacer(antes,t("watch.alertRemoved",{ticker:a.ticker}));
+  }
+}
+
+/* Alta y edición de alertas en un diálogo modal accesible. */
+function editarAlerta(ticker,id){
+  const a=id?A.find(x=>x.id===id):null;
+  const ref=D.find(x=>x.ticker===ticker);
+  const porDefecto=a?a.umbral:(ref?ref.ultimo:"");
+  const tipo=a?a.tipo:TIPOS[0];
+  const cuerpo=
+    `<div><label for="al-tipo">${UI.escape(t("watch.alertType"))}</label><select id="al-tipo">`+
+    TIPOS.map(x=>`<option value="${x}"${x===tipo?" selected":""}>${UI.escape(t("watch.types."+x))}</option>`).join("")+`</select></div>`+
+    `<div><label for="al-umbral">${UI.escape(t("watch.threshold"))}</label><input id="al-umbral" type="number" step="0.01" inputmode="decimal" value="${UI.escape(String(porDefecto))}"></div>`+
+    `<p class="mut">${UI.escape(t("watch.thresholdNote"))}</p>`;
+  UI.modal({
+    title:a?t("watch.editAlert"):t("watch.addAlertFor",{ticker}),
+    body:cuerpo,
+    actions:[
+      {label:t("common.cancel"),value:null},
+      {label:t("common.save"),primary:true,value:()=>({tipo:document.getElementById("al-tipo").value,umbral:Number(document.getElementById("al-umbral").value)})}
+    ]
+  }).then(res=>{
+    if(!res)return;
+    if(!isFinite(res.umbral)){UI.toast(t("watch.thresholdError"),"error");return}
+    const antes=instantanea();
+    if(a){a.tipo=res.tipo;a.umbral=res.umbral;guardarA()}
+    else{A.push({id:"a"+Date.now(),ticker:ticker,tipo:res.tipo,umbral:res.umbral,activa:true});guardarA()}
+    render();
+    conDeshacer(antes,t("watch.alertSaved",{ticker}));
+  });
+}
 </script></main></body></html>

@@ -222,15 +222,38 @@
     $("#asset").addEventListener("change", function (e) {
       state.asset = e.target.value;
       store("eia_asset", state.asset);
+      Router.set({ asset: state.asset });
+      Router.updateTitle(state.asset);
       renderKpis();
       renderChart();
       renderAltTable();
     });
     $("#fam").addEventListener("change", function (e) {
       state.family = e.target.value;
+      Router.set({ family: state.family });
       renderMetrics();
     });
     window.addEventListener("resize", function () { if (chart) chart.resize(); });
+  }
+
+  function sincronizar() {
+    if ($("#asset")) $("#asset").value = state.asset;
+    if ($("#fam")) $("#fam").value = state.family;
+  }
+
+  function leerURL() {
+    var legado = Router.get("ticker", "");
+    state.asset = Router.get("asset", "") || legado || store("eia_asset") || Object.keys(D.predicciones)[0];
+    if (!D.predicciones[state.asset]) {
+      if (Router.has("asset") || legado) Router.recover("asset", "router.invalidAsset");
+      state.asset = Object.keys(D.predicciones)[0];
+    }
+    if (legado) Router.set({ ticker: null, asset: state.asset }, { replace: true });
+    state.family = Router.get("family", "");
+    if (state.family && ["ML", "DL"].indexOf(state.family) === -1) {
+      Router.recover("family", "router.invalidFilter");
+      state.family = "";
+    }
   }
 
   window.onLocale = function () {
@@ -247,11 +270,16 @@
     UI.loading($("#metrics"), 5);
     var res = await Promise.all([loadJSON("06_regresores_precio_30d.json"), loadJSON("02_precios_sinteticos_504d.json")]);
     D = res[0]; H = res[1];
-    var q = new URLSearchParams(location.search).get("ticker");
-    state.asset = q || store("eia_asset") || Object.keys(D.predicciones)[0];
-    if (!D.predicciones[state.asset]) state.asset = Object.keys(D.predicciones)[0];
+    leerURL();
     llenarFiltros();
     eventos();
     renderAll();
+    Router.updateTitle(state.asset);
+    Router.onChange(function () {
+      leerURL();
+      sincronizar();
+      renderAll();
+      Router.updateTitle(state.asset);
+    });
   };
 })();

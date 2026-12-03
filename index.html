@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dashboard · Ernesto Investing AI</title><link rel="stylesheet" href="css/styles.css">
-<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script><link rel="icon" href="data:,">
-</head>
+<script defer src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script><link rel="icon" href="data:,">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#102b49"></head>
 <body data-page="dashboard"><main>
 <h1 data-i18n="market.title"></h1>
 <section class="card live-market" aria-labelledby="live-title"><h2 id="live-title" data-i18n="live.title"></h2><p data-i18n="live.description"></p><p data-i18n="live.limit"></p><div class="row"><div><label for="live-key" data-i18n="live.key"></label><input id="live-key" type="password" autocomplete="off" spellcheck="false"></div><button id="live-save" type="button" data-i18n="live.save"></button><button id="live-clear" type="button" data-i18n="live.clear"></button><div><label for="live-symbol" data-i18n="common.asset"></label><select id="live-symbol"></select></div><button id="live-refresh" class="primary" type="button" data-i18n="live.refresh"></button></div><p><a href="https://twelvedata.com/pricing" target="_blank" rel="noopener noreferrer" data-i18n="live.getKey"></a></p><div id="live-result" role="status" aria-live="polite"></div></section>
@@ -17,17 +17,38 @@
 <section><h2 data-i18n="market.compare"></h2><label for="compare" data-i18n="market.compareAsset"></label><select id="compare"></select><div class="tw"><table><thead><tr><th scope="col" data-i18n="common.asset"></th><th scope="col" data-i18n="common.last"></th><th scope="col" data-i18n="market.change"></th><th scope="col" data-i18n="market.volatility"></th><th scope="col">Beta</th></tr></thead><tbody id="compare-table"></tbody></table></div></section>
 <h2 data-i18n="market.universe"></h2>
 <div class="tw"><table><caption class="mut" style="text-align:start;padding:.4rem" data-i18n="market.tableCaption"></caption><thead><tr><th scope="col" data-i18n="common.ticker"></th><th scope="col" class="l" data-i18n="common.group"></th><th scope="col" data-i18n="common.last"></th><th scope="col" data-i18n="market.day1"></th><th scope="col" data-i18n="market.day5"></th><th scope="col" data-i18n="market.month1"></th><th scope="col" data-i18n="market.month3"></th><th scope="col" data-i18n="market.volatility"></th><th scope="col">Beta</th></tr></thead><tbody id="tb"></tbody></table></div>
-<script src="js/i18n.js"></script><script src="js/format.js"></script><script src="js/ui.js"></script><script src="js/common.js"></script><script src="js/quotes.js"></script>
+<script src="js/i18n.js"></script><script src="js/format.js"></script><script src="js/ui.js"></script><script src="js/router.js"></script><script src="js/common.js"></script><script src="js/quotes.js"></script>
 <script>
 let D,O,ch;
+/* Sincroniza los controles con el estado de la URL (Atrás/Adelante o enlace compartido). */
+function sincronizarURL(){
+ const tk=Router.get("ticker",""), cp=Router.get("compare",""), gr=Router.get("group","");
+ if(D.some(d=>d.ticker===tk)) $("#sel").value=tk;
+ if(D.some(d=>d.ticker===cp)) $("#compare").value=cp;
+ if(gr==="" || D.some(d=>d.grupo===gr)) $("#grp").value=gr;
+ store("eia_asset",$("#sel").value);
+ table(); draw();
+ Router.updateTitle($("#sel").value);
+}
 window.init=async()=>{ D=await loadJSON("10_dashboard_mercado.json"); O=await loadJSON("03_ohlcv_sintetico_120d.json");
  kpis();
  $("#sel").innerHTML=D.map(d=>`<option>${d.ticker}</option>`).join(""); $("#compare").innerHTML=$("#sel").innerHTML; const gs=[...new Set(D.map(d=>d.grupo))]; $("#grp").insertAdjacentHTML("beforeend",gs.map(g=>`<option>${g}</option>`).join(""));
- const selected=store("eia_asset"); if(D.some(d=>d.ticker===selected)) $("#sel").value=selected;
- LiveQuotes.mount(D); $("#sel").onchange=()=>{store("eia_asset",$("#sel").value);draw()}; $("#compare").onchange=detail; $("#grp").onchange=table; table(); draw(); window.addEventListener("resize",()=>ch&&ch.resize()); window.onTheme=draw; window.onLocale=()=>{kpis();table();draw();LiveQuotes.render()}; };
+ let tk=Router.get("ticker",""), cp=Router.get("compare",""), gr=Router.get("group","");
+ if(tk && !D.some(d=>d.ticker===tk)){ Router.recover("ticker","router.invalidAsset"); tk=""; }
+ if(gr && !gs.includes(gr)){ Router.recover("group","router.invalidFilter"); gr=""; }
+ if(!tk){ tk=store("eia_asset")||""; if(!D.some(d=>d.ticker===tk)) tk=D[0].ticker; }
+ if(!cp || !D.some(d=>d.ticker===cp)) cp=tk;
+ $("#sel").value=tk; $("#compare").value=cp; $("#grp").value=gr; store("eia_asset",tk);
+ Router.updateTitle(tk);
+ LiveQuotes.mount(D);
+ $("#sel").onchange=()=>{ const v=$("#sel").value; store("eia_asset",v); Router.set({ticker:v}); Router.updateTitle(v); draw(); };
+ $("#compare").onchange=()=>{ Router.set({compare:$("#compare").value}); detail(); };
+ $("#grp").onchange=()=>{ Router.set({group:$("#grp").value}); table(); };
+ table(); draw(); window.addEventListener("resize",()=>ch&&ch.resize()); window.onTheme=draw; window.onLocale=()=>{kpis();table();draw();LiveQuotes.render()};
+ Router.onChange(sincronizarURL); };
 function kpis(){ $("#kpis").innerHTML=["SPY","QQQ","EPU"].map(ticker=>{const d=D.find(x=>x.ticker===ticker);return `<div class="card kpi"><div class="mut">${UI.escape(ticker)} · ${UI.escape(d.nombre)}</div><div class="v">${fmt.usd(d.ultimo)}</div><div class="${fmt.cls(d.var_1d_pct)}">${fmt.arrow(d.var_1d_pct)} ${fmt.pct(d.var_1d_pct)}</div></div>`}).join(""); }
 function table(){ const g=$("#grp").value; $("#tb").innerHTML=D.filter(d=>!g||d.grupo===g).map(d=>`<tr><th scope="row">${UI.escape(d.ticker)}</th><td class="l">${UI.escape(d.grupo)}</td><td>${fmt.usd(d.ultimo)}</td>${["var_1d_pct","var_5d_pct","var_1m_pct","var_3m_pct"].map(k=>`<td class="${fmt.cls(d[k])}">${fmt.arrow(d[k])} ${fmt.pct(d[k])}</td>`).join("")}<td>${fmt.percent(d.volatilidad_anual_pct)}</td><td>${fmt.num(d.beta_vs_SPY)}</td></tr>`).join(""); }
-function detail(){const a=D.find(x=>x.ticker===$("#sel").value), b=D.find(x=>x.ticker===$("#compare").value); $("#asset-detail").textContent=`${a.ticker} · ${a.nombre} · ${fmt.usd(a.ultimo)} · ${fmt.arrow(a.var_1d_pct)} ${fmt.pct(a.var_1d_pct)}`; $("#regression-link").href="regresion.html?ticker="+encodeURIComponent(a.ticker); $("#compare-table").innerHTML=[a,b].map(x=>`<tr><th scope="row">${UI.escape(x.ticker)}</th><td>${fmt.usd(x.ultimo)}</td><td class="${fmt.cls(x.var_1d_pct)}">${fmt.arrow(x.var_1d_pct)} ${fmt.pct(x.var_1d_pct)}</td><td>${fmt.percent(x.volatilidad_anual_pct)}</td><td>${fmt.num(x.beta_vs_SPY)}</td></tr>`).join(""); }
+function detail(){const a=D.find(x=>x.ticker===$("#sel").value), b=D.find(x=>x.ticker===$("#compare").value); $("#asset-detail").textContent=`${a.ticker} · ${a.nombre} · ${fmt.usd(a.ultimo)} · ${fmt.arrow(a.var_1d_pct)} ${fmt.pct(a.var_1d_pct)}`; $("#regression-link").href="regresion.html?asset="+encodeURIComponent(a.ticker); $("#compare-table").innerHTML=[a,b].map(x=>`<tr><th scope="row">${UI.escape(x.ticker)}</th><td>${fmt.usd(x.ultimo)}</td><td class="${fmt.cls(x.var_1d_pct)}">${fmt.arrow(x.var_1d_pct)} ${fmt.pct(x.var_1d_pct)}</td><td>${fmt.percent(x.volatilidad_anual_pct)}</td><td>${fmt.num(x.beta_vs_SPY)}</td></tr>`).join(""); }
 function draw(){ const ticker=$("#sel").value,s=O.series[ticker]; detail(); $("#ohlc-table").innerHTML=O.fechas.map((date,i)=>`<tr><th scope="row">${fmt.date(date)}</th><td>${fmt.usd(s.o[i])}</td><td>${fmt.usd(s.h[i])}</td><td>${fmt.usd(s.l[i])}</td><td>${fmt.usd(s.c[i])}</td></tr>`).join(""); const el=$("#chart"); if(!window.echarts){el.textContent=t("market.chartError");return}
  if(ch)ch.dispose(); ch=echarts.init(el); const dark=document.documentElement.getAttribute("data-theme")==="dark"||(!document.documentElement.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme:dark)").matches); const tc=dark?"#e9eff5":"#14202e";
  ch.setOption({animation:false,textStyle:{color:tc},tooltip:{trigger:"axis"},grid:{left:55,right:15,top:20,bottom:45},xAxis:{type:"category",data:O.fechas,axisLabel:{color:tc}},yAxis:{scale:true,axisLabel:{color:tc},splitLine:{lineStyle:{color:dark?"#2c3a49":"#d3dce6"}}},

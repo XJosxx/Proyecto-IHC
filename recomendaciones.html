@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recomendaciones · Ernesto Investing AI</title><link rel="stylesheet" href="css/styles.css"><link rel="icon" href="data:,"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#102b49">
+</head>
+<body data-page="recomendaciones"><main>
+<h1 data-i18n="reco.title"></h1>
+<p data-i18n="reco.sub"></p>
+<section class="card" aria-labelledby="rule-title">
+<h2 id="rule-title" data-i18n="reco.ruleTitle"></h2>
+<p data-i18n="reco.rule"></p>
+<p class="mut" data-i18n="reco.ruleNote"></p>
+</section>
+<div class="filters">
+<div><label for="rgrp" data-i18n="common.group"></label><select id="rgrp"></select></div>
+<div><label for="rsig" data-i18n="reco.filterSignal"></label><select id="rsig"><option value="" data-i18n="common.all"></option><option value="aligned" data-i18n="reco.aligned"></option><option value="conflict" data-i18n="reco.conflict"></option><option value="pending" data-i18n="reco.pending"></option></select></div>
+<button id="rreset" type="button" data-i18n="reco.reset"></button>
+</div>
+<p id="reco-summary" role="status" aria-live="polite"></p>
+<div id="cards" class="card-grid"></div>
+<section aria-labelledby="dec-title">
+<h2 id="dec-title" data-i18n="reco.decisions"></h2>
+<p class="mut" data-i18n="reco.decisionsNote"></p>
+<div id="decisions"></div>
+</section>
+<script src="js/i18n.js"></script><script src="js/format.js"></script><script src="js/ui.js"></script><script src="js/router.js"></script><script src="js/common.js"></script>
+<script src="js/modules/recomendaciones.js"></script>
+</main></body></html>

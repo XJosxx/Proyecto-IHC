@@ -34,7 +34,9 @@
     if (btn && typeof retry === "function") btn.addEventListener("click", retry);
   }
 
-  function toast(message, kind) {
+  // Aviso flotante. Si se pasa una acción {label, onClick}, se muestra un botón
+  // visible equivalente a Ctrl+Z (por ejemplo, «Deshacer»).
+  function toast(message, kind, action) {
     var host = el("#toast");
     if (!host) {
       host = document.createElement("div");
@@ -46,10 +48,130 @@
     var item = document.createElement("div");
     item.className = "toast " + (kind || "");
     item.setAttribute("role", "status");
-    item.textContent = message;
+    var texto = document.createElement("span");
+    texto.textContent = message;
+    item.appendChild(texto);
+    var espera = 2600;
+    if (action && typeof action.onClick === "function") {
+      var boton = document.createElement("button");
+      boton.type = "button";
+      boton.className = "toast-action";
+      boton.textContent = action.label || t("common.undo");
+      boton.addEventListener("click", function () {
+        action.onClick();
+        if (item.parentNode) item.parentNode.removeChild(item);
+      });
+      item.appendChild(boton);
+      espera = 6000;
+    }
     host.appendChild(item);
-    setTimeout(function () { item.classList.add("out"); }, 2600);
-    setTimeout(function () { if (item.parentNode) item.parentNode.removeChild(item); }, 3200);
+    setTimeout(function () { item.classList.add("out"); }, espera);
+    setTimeout(function () { if (item.parentNode) item.parentNode.removeChild(item); }, espera + 600);
+  }
+
+  // Diálogo modal genérico. Devuelve una promesa con el valor de la acción elegida.
+  function modal(options) {
+    var opts = options || {};
+    return new Promise(function (resolve) {
+      var lastFocus = document.activeElement;
+      var acciones = opts.actions || [{ label: t("common.close"), value: null, primary: true }];
+      var backdrop = document.createElement("div");
+      backdrop.className = "modal-backdrop";
+      backdrop.innerHTML =
+        '<div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">' +
+        '<h2 id="modal-title">' + escapeHtml(opts.title || "") + "</h2>" +
+        '<div class="modal-body">' + (opts.body || "") + "</div>" +
+        '<div class="modal-actions"></div></div>';
+      var cont = el(".modal-actions", backdrop);
+      acciones.forEach(function (a) {
+        var b = document.createElement("button");
+        b.type = "button";
+        if (a.primary) b.className = "primary";
+        b.textContent = a.label;
+        b.addEventListener("click", function () {
+          close(typeof a.value === "function" ? a.value() : a.value);
+        });
+        cont.appendChild(b);
+      });
+      document.body.appendChild(backdrop);
+      var focusables = Array.prototype.slice.call(backdrop.querySelectorAll("button"));
+      function close(value) {
+        document.removeEventListener("keydown", onKey);
+        if (backdrop.parentNode) backdrop.parentNode.removeChild(backdrop);
+        if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+        resolve(value);
+      }
+      function onKey(e) {
+        if (e.key === "Escape") { e.preventDefault(); close(null); }
+        if (e.key === "Tab" && focusables.length) {
+          var idx = focusables.indexOf(document.activeElement);
+          if (e.shiftKey && idx <= 0) { e.preventDefault(); focusables[focusables.length - 1].focus(); }
+          else if (!e.shiftKey && idx === focusables.length - 1) { e.preventDefault(); focusables[0].focus(); }
+        }
+      }
+      backdrop.addEventListener("click", function (e) { if (e.target === backdrop) close(null); });
+      document.addEventListener("keydown", onKey);
+      (focusables[focusables.length - 1] || backdrop).focus();
+    });
+  }
+
+  // Menú contextual accesible. Se abre con clic derecho o con el botón visible ⋯.
+  // items: [{label, onClick, disabled}]
+  var menuAbierto = null;
+
+  function cerrarMenu() {
+    if (!menuAbierto) return;
+    if (menuAbierto.parentNode) menuAbierto.parentNode.removeChild(menuAbierto);
+    menuAbierto = null;
+    document.removeEventListener("keydown", teclasMenu, true);
+    document.removeEventListener("pointerdown", fueraMenu, true);
+  }
+
+  function teclasMenu(e) {
+    if (!menuAbierto) return;
+    var botones = Array.prototype.slice.call(menuAbierto.querySelectorAll("button"));
+    var idx = botones.indexOf(document.activeElement);
+    if (e.key === "Escape") { e.preventDefault(); cerrarMenu(); }
+    else if (e.key === "ArrowDown") { e.preventDefault(); botones[(idx + 1) % botones.length].focus(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); botones[(idx - 1 + botones.length) % botones.length].focus(); }
+    else if (e.key === "Tab") { e.preventDefault(); }
+  }
+
+  function fueraMenu(e) {
+    if (menuAbierto && !menuAbierto.contains(e.target)) cerrarMenu();
+  }
+
+  function contextMenu(items, x, y, etiqueta) {
+    cerrarMenu();
+    var menu = document.createElement("div");
+    menu.className = "ctx-menu";
+    menu.setAttribute("role", "menu");
+    menu.setAttribute("aria-label", etiqueta || t("common.menu"));
+    (items || []).forEach(function (item) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("role", "menuitem");
+      b.textContent = item.label;
+      if (item.disabled) b.disabled = true;
+      b.addEventListener("click", function () {
+        cerrarMenu();
+        if (typeof item.onClick === "function") item.onClick();
+      });
+      menu.appendChild(b);
+    });
+    document.body.appendChild(menu);
+    // Se mantiene dentro de la ventana, incluso en RTL y a 375 px.
+    var r = menu.getBoundingClientRect();
+    var left = Math.min(x, window.innerWidth - r.width - 8);
+    var top = Math.min(y, window.innerHeight - r.height - 8);
+    menu.style.insetInlineStart = Math.max(8, left) + "px";
+    menu.style.insetBlockStart = Math.max(8, top) + "px";
+    menuAbierto = menu;
+    document.addEventListener("keydown", teclasMenu, true);
+    document.addEventListener("pointerdown", fueraMenu, true);
+    var primero = menu.querySelector("button:not([disabled])");
+    if (primero) primero.focus();
+    return cerrarMenu;
   }
 
   // Diálogo modal accesible; devuelve una promesa que resuelve true/false.
@@ -120,6 +242,9 @@
     empty: empty,
     error: error,
     toast: toast,
+    modal: modal,
+    menu: contextMenu,
+    closeMenu: cerrarMenu,
     confirm: confirmDialog,
     sortable: sortable
   };

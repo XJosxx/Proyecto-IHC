@@ -424,3 +424,117 @@ button, .btn { min-block-size: 2.65rem; font-weight: 600; }
 .live-quote { border-inline-start: 4px solid var(--ac2); padding: .75rem 1rem; margin-block-start: 1rem; background: var(--hl); }
 .live-price { font-size: 1.5rem; font-weight: 700; margin-inline-start: .5rem; }
 td small { display: block; color: var(--mut); white-space: normal; }
+
+/* Migas de pan, atajos y aviso sin conexión */
+.crumb-bar { max-inline-size: 90rem; margin-inline: auto; padding: .45rem 1.25rem 0; }
+.crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: .35rem; margin: 0; padding: 0; font-size: .82rem; color: var(--mut); }
+.crumbs li + li::before { content: "›"; margin-inline-end: .35rem; color: var(--mut); }
+.crumbs a { color: var(--mut); }
+#atajos { inline-size: 2.4rem; padding: 0; font-weight: 700; }
+.aviso.offline { border-inline-start-color: var(--dn); background: var(--dn-bg); color: var(--fg); margin-inline: 1.25rem; }
+.offline #offline-banner { position: sticky; top: 0; z-index: 40; }
+kbd {
+  font: .82rem/1.4 ui-monospace, Consolas, monospace;
+  border: 1px solid var(--bd);
+  border-block-end-width: 2px;
+  border-radius: 5px;
+  padding: .05rem .35rem;
+  background: var(--hl);
+  white-space: nowrap;
+}
+.table-shortcuts { margin-block: .4rem 1rem; }
+#atajos { scroll-margin-block-start: 5.5rem; }
+.toast-action { margin-inline-start: .8rem; padding: .2rem .55rem; min-block-size: auto; font-size: .85rem; }
+
+/* Menú contextual (clic derecho o botón ⋯) */
+.ctx-menu {
+  position: fixed;
+  z-index: 120;
+  min-inline-size: 12rem;
+  background: var(--panel);
+  border: 1px solid var(--bd);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  padding: .25rem;
+  display: grid;
+}
+.ctx-menu button { text-align: start; border: 0; background: transparent; border-radius: 6px; min-block-size: 2.2rem; }
+.ctx-menu button:hover, .ctx-menu button:focus-visible { background: var(--hl); }
+.menu-btn { min-inline-size: 2.4rem; padding-inline: .5rem; font-weight: 700; }
+
+/* Recomendaciones y centro de notificaciones */
+.reco-card { display: grid; gap: .7rem; }
+.reco-card header { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; flex-wrap: wrap; }
+.reco-card .reco-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+.reco-card.conflict { border-inline-start: 4px solid var(--warn); }
+.reco-card.accepted { border-inline-start: 4px solid var(--up); }
+.reco-card.discarded { opacity: .65; border-inline-start: 4px solid var(--bd); }
+.notif-list { list-style: none; padding: 0; margin: 0; }
+.notif-list li { display: flex; justify-content: space-between; gap: .6rem; align-items: start; padding: .5rem 0; border-block-end: 1px solid var(--bd); }
+.notif-list li.unread { font-weight: 700; }
+.notif-list time { color: var(--mut); font-weight: 400; font-size: .82rem; white-space: nowrap; }
+.ficha { border-inline-start: 4px solid var(--ac); }
+.ficha dl { display: grid; grid-template-columns: max-content 1fr; gap: .3rem .9rem; margin: .5rem 0 0; font-size: .9rem; }
+.ficha dt { color: var(--mut); }
+.ficha dd { margin: 0; }
+.ficha-head { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; flex-wrap: wrap; }
+.ficha-head h3 { margin: 0; font-size: 1.05rem; }
+tr.hl-row { background: var(--hl); box-shadow: inset 3px 0 0 var(--ac); }
+.modal label { display: block; margin-block-start: .6rem; }
+.modal input, .modal select { inline-size: 100%; }
+.ficha-matrix { margin-block: .6rem; }
+.ficha-matrix caption { text-align: start; color: var(--mut); font-size: .85rem; }
+.ficha-matrix th, .ficha-matrix td { padding: .3rem .6rem; }
+/* Botones que parecen texto: abren la ficha del modelo sin perder el aspecto de tabla */
+.th-btn, .row-btn {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  padding: .1rem .2rem;
+  margin: 0;
+  min-block-size: auto;
+  text-align: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+}
+.th-btn { font-weight: 700; }
+.th-btn:hover, .row-btn:hover { color: var(--ac); }
+
+/* --- Reserva de espacio del armazón (CLS) ---
+   La cabecera, la ruta de navegación y los avisos se construyen con
+   JavaScript. Este bloque ocupa su altura desde el primer pintado y las
+   alturas mínimas impiden que el texto traducido las haga crecer, de modo
+   que el contenido no se desplaza cuando llegan (causa principal del CLS
+   medido en la versión anterior). */
+:root { --shell-reserva: 12.75rem; }
+html.i18n-pending body { visibility: hidden; }
+@media (max-width: 720px) { :root { --shell-reserva: 13.0625rem; } }
+body::before { content: ""; display: block; block-size: var(--shell-reserva); }
+body.shell-listo::before { display: none; }
+header.top nav ul { min-block-size: 4.875rem; align-content: start; }
+.crumb-bar { min-block-size: 2.75rem; }
+@media (max-width: 720px) {
+  header.top nav ul { min-block-size: 2.0625rem; }
+  .crumb-bar { min-block-size: 2.5rem; }
+}
+
+
+/* Reserva de altura para contenedores dinámicos que cargan JSON (reduce CLS) */
+body[data-page="clasificacion"] #consensus { min-block-size: 11rem; }
+body[data-page="clasificacion"] #heatWrap { min-block-size: 48rem; }
+body[data-page="portafolios"] #cards { min-block-size: 15rem; }
+body[data-page="portafolios"] #summary { min-block-size: 14rem; }
+body[data-page="recomendaciones"] #cards { min-block-size: 60rem; }
+body[data-page="regresion"] #metrics,
+body[data-page="backtesting"] #metrics,
+body[data-page="optimizador"] #weights { min-block-size: 10rem; }
+@media (max-width: 720px) {
+  body[data-page="clasificacion"] #consensus { min-block-size: 26rem; }
+  body[data-page="portafolios"] #cards { min-block-size: 46rem; }
+}
+body[data-page="regresion"] #kpis { min-block-size: 5rem; }
+body[data-page="watchlist"] main > .row + .tw { min-block-size: 34rem; }
+@media (max-width: 720px) {
+  body[data-page="regresion"] #kpis { min-block-size: 20rem; }
+}

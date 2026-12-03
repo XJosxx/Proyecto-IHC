@@ -149,10 +149,14 @@
     renderReasons();
   }
 
-  function seleccionar(nivel) {
+  function seleccionar(nivel, sincronizar) {
     state.level = nivel;
     store("eia_portfolio_view", nivel);
     renderAll();
+    if (sincronizar !== false) {
+      Router.set({ level: nivel });
+      Router.updateTitle(levelName(nivel));
+    }
   }
 
   function enviar(nivel) {
@@ -183,6 +187,18 @@
     window.addEventListener("resize", function () { if (chart) chart.resize(); });
   }
 
+  function leerURL() {
+    var nivel = Router.get("level", "");
+    if (nivel) {
+      var valido = D.niveles.some(function (n) { return n.nivel === nivel; });
+      if (!valido) {
+        Router.recover("level", "router.invalidFilter");
+        nivel = "";
+      }
+    }
+    state.level = nivel || store("eia_portfolio_view") || D.niveles[0].nivel;
+  }
+
   window.onLocale = function () { if (D) renderAll(); };
   window.onTheme = function () { if (D) renderChart(); };
 
@@ -193,8 +209,14 @@
     UI.loading($("#reasons"), 4);
     UI.loading($("#chart"), 4);
     D = await loadJSON("08_portafolios_3_niveles_riesgo.json");
-    state.level = store("eia_portfolio_view") || D.niveles[0].nivel;
+    leerURL();
     eventos();
     renderAll();
+    Router.updateTitle(levelName(state.level));
+    Router.onChange(function () {
+      leerURL();
+      renderAll();
+      Router.updateTitle(levelName(state.level));
+    });
   };
 })();

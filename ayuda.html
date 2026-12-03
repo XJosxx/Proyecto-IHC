@@ -3,10 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title data-i18n="help.title">Ayuda</title>
 <link rel="stylesheet" href="css/styles.css">
 <link rel="icon" href="data:,">
-</head>
+<title>Ayuda · Ernesto Investing AI</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#102b49"></head>
 <body data-page="ayuda">
 <main>
 <h1 data-i18n="help.title"></h1>
@@ -28,11 +27,27 @@
   <li data-i18n="help.esc"></li>
 </ul>
 <p class="ok" data-i18n="help.focus"></p>
+
+<h2 id="atajos" data-i18n="shortcut.title"></h2>
+<p data-i18n="shortcut.note"></p>
+<div class="tw">
+<table class="table-shortcuts">
+  <caption class="sr" data-i18n="shortcut.title"></caption>
+  <thead><tr><th scope="col" class="l" data-i18n="shortcut.key"></th><th scope="col" class="l" data-i18n="shortcut.action"></th></tr></thead>
+  <tbody>
+    <tr><th scope="row" class="l"><kbd>?</kbd></th><td class="l" data-i18n="shortcut.help"></td></tr>
+    <tr><th scope="row" class="l"><kbd>S</kbd></th><td class="l" data-i18n="shortcut.follow"></td></tr>
+    <tr><th scope="row" class="l"><kbd>Ctrl+Z</kbd></th><td class="l" data-i18n="shortcut.undo"></td></tr>
+    <tr><th scope="row" class="l"><kbd data-i18n="shortcut.menuKey"></kbd></th><td class="l" data-i18n="shortcut.menu"></td></tr>
+    <tr><th scope="row" class="l"><kbd>Tab / Enter / Esc</kbd></th><td class="l" data-i18n="shortcut.keyboard"></td></tr>
+  </tbody>
+</table>
+</div>
 <p class="mut" data-i18n="help.contact"></p>
 </main>
 <script src="js/i18n.js"></script>
 <script src="js/format.js"></script>
 <script src="js/ui.js"></script>
-<script src="js/common.js"></script>
+<script src="js/router.js"></script><script src="js/common.js"></script>
 </body>
 </html>

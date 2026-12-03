@@ -17,7 +17,7 @@
     "trading": "模擬取引",
     "leaderboard": "リーダーボード",
     "clasificacion": "分類",
-    "regresion": "30日回帰",
+    "regresion": "30セッション回帰",
     "optimizador": "オプティマイザー",
     "portafolios": "ポートフォリオ",
     "backtesting": "バックテスト",
@@ -26,7 +26,8 @@
     "ayuda": "ヘルプ",
     "acerca": "概要",
     "medicion": "i18n測定",
-    "new": "新規"
+    "new": "新規",
+    "recomendaciones": "推奨"
   },
   "lang": {
     "label": "言語"
@@ -93,7 +94,10 @@
     "results": {
       "one": "{n}件",
       "other": "{n}件"
-    }
+    },
+    "undo": "元に戻す",
+    "menu": "操作",
+    "watchlist": "ウォッチリストで見る"
   },
   "errors": {
     "fetch": "{file} を読み込めませんでした。ダブルクリックではなく、サーバー（GitHub Pages または python -m http.server）から開いてください。"
@@ -246,7 +250,8 @@
     "consistency": "アンサンブルの整合性",
     "checkOk": "確認済み（偏差 {diff}）。",
     "checkBad": "要確認：偏差 {diff}。",
-    "noChart": "グラフを読み込めませんでした。代替表をご利用ください。"
+    "noChart": "グラフを読み込めませんでした。代替表をご利用ください。",
+    "model": "モデル"
   },
   "opt": {
     "title": "オプティマイザー：Markowitz、NSGA-II、NSGA-III",
@@ -511,7 +516,32 @@
       "var_1d_mayor_a_pct": "日次変動が次を超える（%）"
     },
     "realNotice": "アラートの判定には各銘柄の価格を取得してください。小型チャートと閾値は合成データです。",
-    "simulatedHistory": "以前の合成履歴"
+    "simulatedHistory": "以前の合成履歴",
+    "actions": "操作",
+    "alertType": "アラートの種類",
+    "threshold": "しきい値",
+    "thresholdNote": "変動アラートのしきい値は 1 日の割合（％）です。",
+    "state": "状態",
+    "edit": "編集",
+    "deactivate": "無効化",
+    "activate": "有効化",
+    "deleteAlert": "アラートを削除",
+    "noAlerts": "アラートが設定されていません。",
+    "noQuote": "価格を取得してください。",
+    "addAlertFor": "{ticker} のアラートを追加",
+    "editAlert": "アラートを編集",
+    "alertSaved": "{ticker} のアラートを保存しました。",
+    "alertRemoved": "{ticker} のアラートを削除しました。",
+    "alertToggled": "{ticker} のアラートを更新しました。",
+    "thresholdError": "数値のしきい値を入力してください。",
+    "removed": "{ticker} をウォッチリストから削除しました。",
+    "added": "{ticker} をウォッチリストに追加しました。",
+    "already": "{ticker} はすでにウォッチリストにあります。",
+    "notInList": "{ticker} はウォッチリストにありません。",
+    "focused": "選択中",
+    "focus": "一覧で強調",
+    "openRegression": "回帰を見る",
+    "menuFor": "{ticker} の操作"
   },
   "league": {
     "title": "リーグ順位",
@@ -554,5 +584,90 @@
     "empty": "ペアを選んで価格を取得してください。",
     "change": "24時間の変動",
     "source": "提供元: Binance · 集計期間の終了時刻: {date}"
+  },
+  "router": {
+    "invalid": "URL の値が無効です。既定の表示に戻しました。",
+    "invalidAsset": "URL の資産が存在しません。有効な資産を表示します。",
+    "invalidFilter": "URL のフィルタが無効です。フィルタなしで表示します。",
+    "invalidModel": "URL のモデルが存在しません。モデルカードを閉じました。",
+    "invalidPoint": "URL の点が存在しません。別のポートフォリオを選びました。"
+  },
+  "crumb": {
+    "label": "パンくずリスト",
+    "home": "ホーム"
+  },
+  "shortcut": {
+    "title": "キーボードショートカット",
+    "key": "キー",
+    "action": "操作",
+    "help": "このショートカット一覧を開く",
+    "follow": "現在の資産をウォッチリストに追加",
+    "undo": "直前の操作を元に戻す",
+    "menuKey": "右クリック / ⋯",
+    "menu": "要素の操作メニューを開く",
+    "keyboard": "移動・実行・閉じる",
+    "note": "入力欄の編集中はショートカットが無効になります。すべての操作に表示ボタンがあります。",
+    "more": "ヘルプですべてのショートカットを見る"
+  },
+  "pwa": {
+    "offline": "オフラインです。保存済みのコピーを表示しています。データの基準日は {date} です。",
+    "unknownDate": "不明"
+  },
+  "ficha": {
+    "title": "モデルカード",
+    "close": "カードを閉じる",
+    "sample": "テスト観測数",
+    "signal": "{ticker} のシグナル",
+    "matrix": "混同行列（予測 × 実績）",
+    "predUp": "上昇を予測",
+    "predDown": "下落を予測",
+    "realUp": "実績 上昇",
+    "realDown": "実績 下落",
+    "limits": "限界：{n} 件の観測で評価され、精度は {acc} で偶然に近い値です。ブラウザーで再学習せず、投資助言ではありません。",
+    "version": "バージョン：合成データセットから事前計算した結果です。このデモではデータとモデルを更新しません。"
+  },
+  "reco": {
+    "title": "推奨",
+    "sub": "18 の分類器の合意と 18 の回帰モデルの中央値を組み合わせる、明示されたルールです。ブラウザーではモデルを計算しません。",
+    "ruleTitle": "決定ルール",
+    "rule": "合意が上昇で 30 セッションの中央値リターンが正なら整合。合意が下落でリターンが負なら整合。それ以外は不一致として警告します。",
+    "ruleNote": "このルールは事前計算結果に対する学術的なヒューリスティックであり、投資助言ではありません。",
+    "filterSignal": "状態",
+    "aligned": "整合",
+    "conflict": "不一致",
+    "pending": "未決定",
+    "reset": "フィルタをリセット",
+    "summary": "{total} 資産：整合 {aligned}、不一致 {conflict}、承認 {accepted}。",
+    "decisions": "記録された決定",
+    "decisionsNote": "決定はこのブラウザーに保存され、元に戻せます。",
+    "noDecisions": "まだ決定がありません。",
+    "accepted": "承認",
+    "discarded": "却下",
+    "accept": "承認して追加",
+    "discard": "却下",
+    "acceptedToast": "{ticker} を承認し、ウォッチリストに追加しました。",
+    "discardedToast": "{ticker} を却下しました。",
+    "conflictNote": "分類器と回帰が一致しません。決定前に確認してください。",
+    "decision": "決定",
+    "state": "状態",
+    "actions": "操作",
+    "undoDecision": "決定を取り消す",
+    "clearDecision": "決定を取り消す",
+    "openRegression": "回帰を見る",
+    "menuLabel": "{ticker} の操作",
+    "classifier": "分類器",
+    "regression": "回帰",
+    "empty": "フィルタに一致する資産がありません。",
+    "more": "{ticker} のその他の操作"
+  },
+  "notif": {
+    "title": "通知センター",
+    "button": "通知",
+    "note": "このセッションと、このブラウザーに保存された過去の照会によるアラートを記録します。",
+    "markAll": "すべて既読にする",
+    "markRead": "既読にする",
+    "read": "既読",
+    "unread": "新着",
+    "empty": "通知はありません。"
   }
 }
