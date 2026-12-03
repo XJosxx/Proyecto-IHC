@@ -64,3 +64,15 @@
 | | | | | |
 
 **Observaciones del docente:** ____________________________________________________________
+
+
+## R.7 Ajuste final y entregables — Semana 14 (`W14.T14.v2P`)
+
+| N.º | Ítem | S/P/N | Evidencia | Bloqueo |
+|---|---|---|---|---|
+| 28 | Modelo conceptual (diagrama de clases con cuerpos blancos + tabla + glosario + matriz de Norman) | S | `docs/diagramas_w14/clases_modelo_conceptual.puml` / `.png` y Cap. 11 de `docs/informe_final.md` (modelo mental declarado `sin evidencia`) | — |
+| 29 | Comportamiento web: URL por estado, `title` único, Atrás/Adelante, rutas inválidas, migas | S | `js/router.js`; `tests/check_w14.py` (84/84 OK) | — |
+| 30 | Rendimiento percibido: CLS y LCP antes/después; meta CLS ≤ 0,10 en las 3 peores páginas | S | `docs/mediciones_w14/comparativo_antes_despues.csv` y `analisis_w14.ipynb` (máximo final `0.099` en `optimizador.html` 390 px; 0 px de desborde) | — |
+| 31 | Al menos dos aceleradores inclusivos sin excluir teclado ni un solo puntero | S | `Ctrl+Z` + botón visible `Deshacer`; atajos `?`/`S`/`Esc`; menú contextual + botón `⋯` (`js/ui.js`, `js/common.js`, `ayuda.html`) | — |
+| 32 | Bonificación PWA: manifiesto, íconos, service worker y aviso offline con fecha de corte | S | `manifest.webmanifest`, `icons/`, `sw.js`, `tests/check_w14.py` | — |
+| 33 | Entregables documentales: 5 diagramas UML (`.puml` y `.png`), notebook ejecutado, declaración de pruebas | S | `docs/diagramas_w14/`, `docs/mediciones_w14/analisis_w14.ipynb`, `docs/mediciones_w14/pruebas_personas_w14.md` | Faltan URL pública final (Vercel) y enlace del video de 3 minutos (grabación manual). |

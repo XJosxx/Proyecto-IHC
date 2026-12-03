@@ -1,0 +1,45 @@
+@startuml
+' Diagrama de casos de uso — Ernesto Investing AI (cuerpos blancos)
+skinparam backgroundColor white
+skinparam Shadowing false
+skinparam dpi 200
+skinparam defaultFontName "Arial"
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #111111
+  FontColor #111111
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #0B4F9C
+}
+
+left to right direction
+actor "Inversor Académico" as U
+actor "API Cotizaciones Gratis\n(Twelve Data / Binance)" as API
+
+rectangle "Ernesto Investing AI (Web + PWA)" {
+  usecase "Explorar mercado, detalle y comparador" as UC1
+  usecase "Gestionar Watchlist, alertas y notificaciones" as UC2
+  usecase "Consultar Clasificación binaria (SUBE/BAJA)\ny ficha de modelo" as UC3
+  usecase "Consultar Regresión a 30 sesiones\ncon banda p10-p90" as UC4
+  usecase "Evaluar Recomendaciones\n(aceptar / descartar / deshacer)" as UC5
+  usecase "Explorar Optimizador, Portafolios\ny Backtesting vs SPY/QQQ/EPU" as UC6
+  usecase "Ejecutar orden en Trading simulado\ny ver Leaderboard" as UC7
+  usecase "Cambiar idioma (LTR/RTL), zona horaria,\ntema y usar aceleradores" as UC8
+  usecase "Navegar por URL, historial Atrás/Adelante\ny modo offline PWA" as UC9
+}
+
+U --> UC1
+U --> UC2
+U --> UC3
+U --> UC4
+U --> UC5
+U --> UC6
+U --> UC7
+U --> UC8
+U --> UC9
+UC1 ..> API : consulta opcional
+UC2 ..> API : consulta opcional
+UC7 ..> API : referencia opcional
+@enduml

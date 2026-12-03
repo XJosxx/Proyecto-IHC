@@ -17,6 +17,7 @@ Sitio bursátil **educativo** construido con HTML5, CSS3 y JavaScript puro (sin 
 - Sitio publicado (Vercel): _pendiente de completar tras el despliegue_
 - Informe final: [`docs/informe_final.pdf`](docs/informe_final.pdf) · [`docs/informe_final.docx`](docs/informe_final.docx)
 - Índice de la entrega de la Semana 13: [`docs/entregable_13.md`](docs/entregable_13.md)
+- Índice de la entrega de la Semana 14: [`docs/entregable_14.md`](docs/entregable_14.md)
 
 ## Módulos (9)
 

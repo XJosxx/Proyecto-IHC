@@ -1,0 +1,40 @@
+@startuml
+' Diagrama de secuencia — Navegación URL, Recomendación y Deshacer (cuerpos blancos)
+skinparam backgroundColor white
+skinparam Shadowing false
+skinparam dpi 200
+skinparam defaultFontName "Arial"
+skinparam participant {
+  BackgroundColor #FFFFFF
+  BorderColor #111111
+  FontColor #111111
+}
+
+actor "Inversor Académico" as U
+participant "recomendaciones.html" as Vista
+participant "router.js" as Router
+participant "i18n.js / data/*.json" as Datos
+participant "ui.js / common.js" as UI
+database "localStorage" as LS
+
+U -> Vista : Abre recomendaciones.html?signal=conflict
+Vista -> Datos : Carga locales/es-PE.json + 05 y 06 JSON
+Datos --> Vista : Consenso (SUBE/BAJA) y retorno 30 sesiones
+Vista -> Router : Lee ?signal=conflict y actualiza title/migas
+Vista --> U : Muestra solo tarjetas en conflicto
+
+U -> Vista : Clic en "Aceptar" sobre activo (ej. NVDA)
+Vista -> LS : Guarda decisión y añade NVDA a eia_watch
+Vista -> UI : pushUndo(restaurar) + toast("Deshacer")
+UI --> U : Muestra aviso con botón visible "Deshacer"
+
+alt Usuario presiona Ctrl+Z o clic en "Deshacer"
+  U -> UI : Ctrl+Z / clic en botón "Deshacer"
+  UI -> LS : Restaura eia_watch y decisiones previas
+  UI --> U : Vista actualizada sin recargar
+else Usuario navega Atrás en el navegador
+  U -> Router : Botón Atrás (popstate)
+  Router --> Vista : Evento url:change
+  Vista --> U : Restaura filtro anterior de la URL
+end
+@enduml

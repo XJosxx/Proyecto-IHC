@@ -1,0 +1,38 @@
+@startuml
+' Diagrama de actividades — Flujo de análisis e inversión simulada (cuerpos blancos)
+skinparam backgroundColor white
+skinparam Shadowing false
+skinparam dpi 200
+skinparam defaultFontName "Arial"
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #111111
+  FontColor #111111
+}
+
+start
+:Abrir Ernesto Investing AI (index.html);
+if (¿Parámetro URL válido?) then (No)
+  :Router.recover() limpia URL con replaceState;
+  :Mostrar aviso de ruta inválida;
+else (Sí)
+  :Cargar estado desde URL (ticker, grupo, filtros);
+endif
+
+if (¿Sin conexión?) then (Sí)
+  :Service Worker sirve cascarón y JSON en caché;
+  :Mostrar aviso de datos posiblemente desactualizados\ncon fecha de corte;
+endif
+
+:Explorar Dashboard, Clasificación (SUBE/BAJA)\ny Regresión a 30 sesiones (banda p10-p90);
+:Revisar Recomendaciones (regla declarada + conflictos);
+if (¿Aceptar recomendación?) then (Sí)
+  :Agregar activo a Watchlist y registrar Undo;
+else (No)
+  :Descartar con opción a Deshacer (Ctrl+Z / botón);
+endif
+
+:Seleccionar Portafolio en Optimizador / 3 niveles;
+:Enviar composición a Trading simulado y revisar Backtesting;
+stop
+@enduml

@@ -340,3 +340,80 @@ Las capturas restantes (watchlist, leaderboard, perfil, configuración, acerca y
 **Qué es sintético.** El histórico de precios, los 18 clasificadores, los 18 regresores, los frentes del optimizador, las tres carteras, el backtesting, la watchlist de demostración, el ranking y las órdenes simuladas.
 
 **Advertencia.** Los datos sintéticos y los resultados simulados no constituyen asesoría de inversión. Las cifras del backtesting, incluidas las pérdidas, se muestran sin alteración.
+
+
+\pagebreak
+
+# 11. Extensión de Semana 14: Modelo conceptual, comportamiento web, rendimiento percibido y PWA
+
+Esta sección documenta la continuación y extensión del sistema **Ernesto Investing AI** para los requisitos de la Semana 14 (`W14.T14.v2P`): explicitación del modelo conceptual, comportamiento web con `History API`, optimización del rendimiento percibido (CLS/LCP), aceleradores inclusivos y soporte PWA.
+
+## 11.1 Modelo conceptual y tabla de objetos
+
+El diagrama de clases del modelo conceptual se elaboró en PlantUML con cuerpos blancos ([clases_modelo_conceptual.puml](diagramas_w14/clases_modelo_conceptual.puml)) junto con los diagramas de componentes, secuencia, actividades y casos de uso en `docs/diagramas_w14/`.
+
+![Figura 13. Diagrama de clases del modelo conceptual de Ernesto Investing AI (cuerpos blancos)](diagramas_w14/clases_modelo_conceptual.png)
+
+| Objeto | Atributos principales | Operaciones clave | Relaciones |
+|---|---|---|---|
+| `Activo` | `ticker`, `nombre`, `grupo`, `precio_actual`, `variacion_1d_pct`, `volatilidad_anual` | `verDetalle()`, `compararCon(otro)` | Posee `*` `SeriePrecio`; evaluado por 18 `ClasificadorTendencia` y 18 `RegresorPrecio`. |
+| `SeriePrecio` | `fecha`, `apertura`, `maximo`, `minimo`, `cierre`, `volumen` | `filtrarRango(sesiones)` | Pertenece a `1` `Activo`. |
+| `ClasificadorTendencia` | `modelo`, `familia`, `probabilidad_sube`, `senal` (`SUBE`/`BAJA`), `exactitud`, `auc` | `obtenerConsenso()`, `verFichaModelo()` | Evalúa a `1` `Activo`; leído por `Recomendacion`. |
+| `RegresorPrecio` | `modelo`, `familia`, `horizonte_sesiones` (30), `mediana`, `banda_p10`, `banda_p90`, `retorno_proyectado_pct` | `proyectar30Sesiones()` | Proyecta `1` `Activo`; leído por `Recomendacion`. |
+| `Recomendacion` | `regla`, `estado_senal` (`ALINEADA`/`CONFLICTO`), `decision` | `evaluar()`, `aceptar()`, `descartar()`, `deshacer()` | Depende de `ClasificadorTendencia` y `RegresorPrecio` sobre `1` `Activo`. |
+| `FronteraOptimizacion` / `PortafolioModelo` | `metodo` (`Markowitz`, `NSGA-II`, `NSGA-III`), `nivel`, `pesos`, `sharpe`, `cvar_95` | `seleccionarPunto()`, `enviarATrading()` | Origina carteras modelo evaluadas en `Backtest`. |
+| `Watchlist` / `AlertaPrecio` | `tickers`, `id`, `tipo`, `umbral`, `estado`, `fecha_local` | `agregar()`, `quitar()`, `deshacer()`, `crear()`, `editar()`, `eliminar()` | Vigila `*` `Activo` y dispara alertas locales. |
+| `OrdenSimulada` | `id`, `lado`, `cantidad`, `precio_referencia`, `simulada` | `confirmar()`, `cancelar()` | Opera sobre `1` `Activo` (sin ejecución real). |
+| `PreferenciasUsuario` | `idioma`, `zona_horaria`, `tema` | `aplicarURL()`, `persistirLocalStorage()` | Personaliza las vistas y `localStorage`. |
+
+## 11.2 Glosario de un rótulo por concepto
+
+Para eliminar ambigüedades entre módulos, menús, botones, ayuda y archivos de idioma (`locales/*.json`), se unificó un rótulo único por concepto, resolviendo explícitamente el caso de la línea base (`30 días` frente a `30 sesiones`):
+
+| Concepto | Rótulo unificado | Términos descartados | Dónde se aplica |
+|---|---|---|---|
+| Horizonte de proyección | `30 sesiones` | `30 días`, `1 mes` | `regresion.html`, `recomendaciones.html`, `locales/*.json`, `ayuda.html` |
+| Dirección del clasificador | `SUBE` / `BAJA` | `NEUTRO`, `HOLD`, `MANTENER` | `clasificacion.html`, `recomendaciones.html`, `locales/*.json` |
+| Cartera de referencia | `Portafolio` | `Cesta`, `Cartera modelo` (en botones) | Menú superior, `portafolios.html`, `trading.html` |
+| Lista de seguimiento | `Watchlist` | `Favoritos`, `Seguimiento` | Menú superior, `watchlist.html`, atajo `S` |
+| Ejecución de órdenes | `Trading simulado` | `Orden real`, `Compra en vivo` | Menú superior, `trading.html`, avisos permanentes |
+
+## 11.3 Matriz de los tres modelos de Norman
+
+En cumplimiento de la regla de integridad `G.10` y conforme a [pruebas_personas_w14.md](mediciones_w14/pruebas_personas_w14.md), no se realizaron pruebas con participantes humanos en Semana 14, por lo que la columna del **modelo mental** se declara explícitamente como **`sin evidencia`**:
+
+| Concepto | Modelo de diseño (sistema) | Imagen del sistema (interfaz) | Modelo mental (usuario) |
+|---|---|---|---|
+| Horizonte a 30 sesiones | Arreglo de 30 pasos bursátiles hábiles (`06_regresion_precios_30d.json`) | Etiqueta unificada `30 sesiones`, eje con pasos `1..30` y banda `p10–p90` | `sin evidencia` |
+| Clasificación binaria | Probabilidad `P(sube)` de 18 modelos umbralizada en `SUBE` o `BAJA` | Celda con color + símbolo (`▲`/`▼`) + texto `SUBE`/`BAJA` y ficha del modelo | `sin evidencia` |
+| Recomendación y conflicto | Regla explícita que compara consenso binario con el signo del retorno mediano | Tarjeta con insignia `Alineada` o `En conflicto`, botones `Aceptar`/`Descartar` y `Deshacer` | `sin evidencia` |
+| Estado en la URL | Parámetros de consulta sincronizados vía `History API` (`js/router.js`) | Barra de direcciones con `?ticker=`, `?asset=`, `?family=`, `?signal=`, migas y `title` único | `sin evidencia` |
+| Persistencia simulada | Almacenamiento local del navegador (`localStorage`) + caché de cascarón (`sw.js`) | Pantalla `Acerca de` declara almacenamiento local; aviso offline indica fecha de corte | `sin evidencia` |
+
+## 11.4 Comportamiento web, aceleradores y PWA
+
+- **URL e historial (`js/router.js`):** Estado en la URL para activo, módulo y filtros en Dashboard (`?ticker=`, `?group=`), Clasificación (`?asset=`, `?family=`, `?model=`), Regresión (`?asset=`, `?family=`), Optimizador (`?method=`, `?point=`), Portafolios (`?level=`), Watchlist (`?asset=`) y Recomendaciones (`?signal=`, `?group=`). Soporta `Atrás`/`Adelante`, recarga directa, enlace compartido, `title` único por vista, migas de pan y recuperación automática de parámetros inválidos mediante `history.replaceState`.
+- **Aceleradores inclusivos (`js/ui.js`, `js/common.js`):**
+  1. **Deshacer (`Ctrl+Z`):** combinado con botón visible `Deshacer` en los avisos flotantes (`toast`) al aceptar/descartar recomendaciones o quitar elementos de Watchlist.
+  2. **Atajos de teclado (`?` para ayuda de atajos, `S` para seguir activo, `Esc` para cerrar diálogos) y menú contextual accesible:** replicado con botón visible `⋯` en filas de Watchlist y tarjetas, operable con teclado y con un solo puntero.
+- **PWA (bonificación):** Manifiesto (`manifest.webmanifest`), tres íconos (`icons/`), registro de Service Worker (`sw.js`) con caché del cascarón y aviso visible sin conexión que advierte sobre posible desactualización de datos y muestra la fecha de corte.
+
+## 11.5 Mediciones de rendimiento percibido (CLS, LCP y desborde)
+
+Se midió el sistema en Microsoft Edge headless (3 repeticiones por página en `390 px` y `1366 px`, mediana; más verificación de desborde en `360`, `768` y `1366 px`) antes y después de las correcciones de estabilidad visual (`i18n-pending` en `js/i18n.js`/`js/common.js` para evitar el primer pintado con textos vacíos y reservas `min-block-size` en `css/styles.css` para contenedores cargados desde JSON).
+
+![Figura 14. Comparativo de CLS antes vs después por página en Ernesto Investing AI](mediciones_w14/cls_antes_despues.png)
+
+| Página (peores casos iniciales) | Ancho (px) | CLS antes | CLS después | Desborde 360 / 768 / 1366 px |
+|---|---|---|---|---|
+| `clasificacion.html` | 390 | 1.5430 | **0.0410** | 0 / 0 / 0 |
+| `ayuda.html` | 390 | 0.8445 | **0.0000** | 0 / 0 / 0 |
+| `clasificacion.html` | 1366 | 0.8853 | **0.0630** | 0 / 0 / 0 |
+| `index.html` | 390 | 0.6540 | **0.0010** | 0 / 0 / 0 |
+| `portafolios.html` | 390 | 0.6550 | **0.0000** | 0 / 0 / 0 |
+| `regresion.html` | 390 | 0.4800 | **0.0030** | 0 / 0 / 0 |
+| `optimizador.html` (máximo final) | 390 | 0.3960 | **0.0990** | 0 / 0 / 0 |
+
+Todas las **15 páginas** en ambos anchos cumplen la meta **CLS ≤ 0,10** (máximo registrado `0.0990` en `optimizador.html` a `390 px`; `0.0000` en 7 páginas) y registran **0 px** de desborde horizontal en `360`, `768` y `1366 px` (incluyendo RTL a `375 px`). El análisis reproducible y los datos completos residen en `docs/mediciones_w14/comparativo_antes_despues.csv` y `docs/mediciones_w14/analisis_w14.ipynb`.
+
+**Verificación funcional W14 (`PRUEBA_TECNICA_BOT`):** `tests/check_w14.py` ejecutado sobre las 15 páginas tras los últimos cambios con **84 comprobaciones y 0 fallos**.

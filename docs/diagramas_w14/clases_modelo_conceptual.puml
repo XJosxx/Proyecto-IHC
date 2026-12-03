@@ -1,0 +1,160 @@
+@startuml
+' Diagrama de clases del modelo conceptual — Ernesto Investing AI (cuerpos blancos)
+skinparam style strictuml
+skinparam RoundCorner 12
+skinparam Padding 8
+skinparam defaultFontName "Arial"
+skinparam backgroundColor white
+skinparam Shadowing false
+skinparam dpi 200
+skinparam ArrowColor #0B4F9C
+skinparam ArrowThickness 1.5
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #111111
+  FontColor #111111
+  FontStyle bold
+  AttributeFontColor #111111
+  StereotypeFontColor #444444
+}
+
+class Activo {
+  +ticker : String
+  +nombre : String
+  +grupo : String
+  +precio_actual : Decimal
+  +variacion_1d_pct : Decimal
+  +volatilidad_anual : Decimal
+  --
+  +verDetalle() : void
+  +compararCon(otro : Activo) : void
+}
+
+class SeriePrecio {
+  +fecha : Date
+  +apertura : Decimal
+  +maximo : Decimal
+  +minimo : Decimal
+  +cierre : Decimal
+  +volumen : Integer
+  --
+  +filtrarRango(sesiones : int) : List
+}
+
+class ClasificadorTendencia {
+  +modelo : String
+  +familia : String
+  +probabilidad_sube : Decimal
+  +senal : Enum{SUBE, BAJA}
+  +exactitud : Decimal
+  +auc : Decimal
+  --
+  +obtenerConsenso() : Enum{SUBE, BAJA}
+  +verFichaModelo() : void
+}
+
+class RegresorPrecio {
+  +modelo : String
+  +familia : String
+  +horizonte_sesiones : int = 30
+  +mediana : List<Decimal>
+  +banda_p10 : List<Decimal>
+  +banda_p90 : List<Decimal>
+  +retorno_proyectado_pct : Decimal
+  --
+  +proyectar30Sesiones() : void
+}
+
+class Recomendacion {
+  +regla : String
+  +estado_senal : Enum{ALINEADA, CONFLICTO}
+  +decision : Enum{ACEPTADA, DESCARTADA, PENDIENTE}
+  --
+  +evaluar(c : ClasificadorTendencia, r : RegresorPrecio) : void
+  +aceptar() : void
+  +descartar() : void
+  +deshacer() : void
+}
+
+class PortafolioModelo {
+  +nivel : Enum{Conservador, Moderado, Agresivo}
+  +pesos : Map<String, Decimal>
+  +retorno_esperado_pct : Decimal
+  +volatilidad_pct : Decimal
+  +sharpe : Decimal
+  +cvar_95 : Decimal
+  --
+  +enviarATrading() : void
+}
+
+class FronteraOptimizacion {
+  +metodo : Enum{Markowitz, NSGA-II, NSGA-III}
+  +punto_id : String
+  +pesos : Map<String, Decimal>
+  --
+  +seleccionarPunto(id : String) : void
+}
+
+class Backtest {
+  +estrategia : String
+  +serie_base100 : List<Decimal>
+  +drawdown_max_pct : Decimal
+  +retorno_total_pct : Decimal
+  +rebalanceos : List<Date>
+  --
+  +compararBenchmark(bench : String) : void
+}
+
+class Watchlist {
+  +tickers : List<String>
+  --
+  +agregar(ticker : String) : void
+  +quitar(ticker : String) : void
+  +deshacer() : void
+}
+
+class AlertaPrecio {
+  +id : String
+  +tipo : String
+  +umbral : Decimal
+  +estado : Enum{activa, disparada}
+  +fecha_local : DateTime
+  --
+  +crear() : void
+  +editar() : void
+  +eliminar() : void
+}
+
+class OrdenSimulada {
+  +id : String
+  +lado : Enum{COMPRA, VENTA}
+  +cantidad : Decimal
+  +precio_referencia : Decimal
+  +simulada : Boolean = true
+  --
+  +confirmar() : void
+  +cancelar() : void
+}
+
+class PreferenciasUsuario {
+  +idioma : Enum{es-PE, en-US, ar-EG, ja-JP, qu-PE, pseudo}
+  +zona_horaria : String
+  +tema : Enum{claro, oscuro}
+  --
+  +aplicarURL(query : String) : void
+  +persistirLocalStorage() : void
+}
+
+Activo "1" o-- "*" SeriePrecio : tiene >
+Activo "1" -- "18" ClasificadorTendencia : evaluado por >
+Activo "1" -- "18" RegresorPrecio : proyectado por >
+Recomendacion "*" --> "1" Activo : sobre >
+Recomendacion ..> ClasificadorTendencia : lee consenso >
+Recomendacion ..> RegresorPrecio : lee mediana 30 sesiones >
+FronteraOptimizacion "1" *-- "*" PortafolioModelo : origina >
+PortafolioModelo "1" -- "1" Backtest : evaluado en >
+Watchlist "1" o-- "*" Activo : vigila >
+Watchlist "1" o-- "*" AlertaPrecio : dispara >
+OrdenSimulada "*" --> "1" Activo : opera (simulado) >
+PreferenciasUsuario "1" ..> "*" Watchlist : personaliza >
+@enduml

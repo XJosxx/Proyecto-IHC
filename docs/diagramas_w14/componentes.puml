@@ -1,0 +1,67 @@
+@startuml
+' Diagrama de componentes — Ernesto Investing AI (cuerpos blancos)
+skinparam backgroundColor white
+skinparam Shadowing false
+skinparam dpi 200
+skinparam defaultFontName "Arial"
+skinparam component {
+  BackgroundColor #FFFFFF
+  BorderColor #111111
+  FontColor #111111
+}
+skinparam package {
+  BackgroundColor #FFFFFF
+  BorderColor #0B4F9C
+  FontColor #0B4F9C
+}
+skinparam database {
+  BackgroundColor #FFFFFF
+  BorderColor #111111
+}
+
+package "Interfaz Web (15 páginas HTML5)" {
+  [Módulos principales\n(index, watchlist, trading, leaderboard,\nclasificacion, regresion, optimizador,\nportafolios, backtesting, recomendaciones)] as Paginas
+  [Soporte y Medición\n(perfil, configuracion, ayuda,\nacerca, medicion)] as Soporte
+}
+
+package "Núcleo Transversal (js/)" {
+  [i18n.js\n(6 locales + RTL)] as I18n
+  [format.js\n(Intl.*)] as Format
+  [ui.js\n(estados, modal, menú, toast)] as UI
+  [router.js\n(History API, migas, título)] as Router
+  [common.js\n(shell, tema, atajos, undo)] as Common
+  [quotes.js\n(cotizaciones gratuitas)] as Quotes
+}
+
+package "Lógica de Módulos (js/modules/)" {
+  [clasificacion / regresion /\noptimizador / portafolios /\nbacktesting / recomendaciones] as Modulos
+}
+
+package "PWA y Caché" {
+  [manifest.webmanifest + icons/] as Manifest
+  [sw.js (Service Worker)] as SW
+}
+
+database "Datos y Locales" {
+  [data/*.json (13 JSON sintéticos)] as DataJSON
+  [locales/*.json (5 locales + pseudo)] as LocalesJSON
+  [localStorage (estado cliente)] as Storage
+}
+
+Paginas --> Common
+Soporte --> Common
+Common --> I18n
+Common --> Format
+Common --> UI
+Common --> Router
+Paginas --> Modulos
+Modulos --> Common
+Modulos --> Router
+Modulos --> UI
+Paginas --> Quotes
+I18n --> LocalesJSON
+Common --> DataJSON
+Common --> Storage
+Paginas --> Manifest
+Common --> SW
+@enduml

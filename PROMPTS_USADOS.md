@@ -227,3 +227,19 @@ Es un sistema con datos sintéticos y predicciones simuladas.
 - Los prompts P01 y P02 no se ejecutaron aún: `figma-src/` está vacía a la espera del `src` exportado de Figma.
 - P08 se ejecutará al final, antes de la entrega.
 - Cualquier prompt adicional realmente usado durante la implementación debe añadirse aquí de forma literal.
+
+
+---
+
+## Bitácora de Semana 14 (`W14.T14.v2P`) y Declaración de uso de IA
+
+| Prompt ESLBHP (W14) | Uso en el proyecto | Estado |
+|---|---|---|
+| P01 · Extraer el modelo conceptual | Modelo conceptual de clases, objetos, atributos y relaciones (`docs/diagramas_w14/clases_modelo_conceptual.puml`) | Usado y verificado |
+| P03 · Adaptar interacción de escritorio a web | Aceleradores inclusivos (`Ctrl+Z` + Deshacer, `?`/`S`/`Esc`, menú contextual + `⋯`) | Usado y verificado |
+| P04 · URL representa el estado | `js/router.js` (`pushState`/`replaceState`, `title` único, migas, recuperación de rutas inválidas) | Usado y verificado |
+| P05 · Diagnosticar CLS y LCP | `tests/measure_vitals.py`, `i18n-pending` en `js/i18n.js`/`js/common.js` y reservas `min-block-size` en `css/styles.css` (CLS ≤ 0,099 en todas las páginas) | Usado y verificado |
+| P06 · Arquitectura de información y navegación | Módulo `recomendaciones.html`, `js/modules/recomendaciones.js`, glosario unificado (`30 sesiones`) | Usado y verificado |
+| P07 · Ajuste final antes de entrega | `tests/check_w14.py` (84/84), 5 diagramas UML, notebook `analisis_w14.ipynb`, actualización de informe y checklist | Usado y verificado |
+
+**Declaración de uso de IA:** Parte del código, pruebas automatizadas, diagramas PlantUML y redacción técnica fueron asistidos por herramientas de IA generativa (OpenCode y Antigravity); todo el código y las mediciones de laboratorio fueron ejecutados y verificados en el repositorio local sobre Microsoft Edge headless.
