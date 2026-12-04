@@ -7,7 +7,7 @@
 
 | N.º | Entregable de la spec | Archivo o evidencia en el repositorio | Estado |
 |---|---|---|---|
-| 1 | Repositorio propio y sitio publicado, con commit de partida declarado | Repo: <https://github.com/XJosxx/Proyecto-IHC> · Commit de partida W14: `26d3d60` · Sitio: publicado (pegar URL final si aplica en `README.md`) | Listo |
+| 1 | Repositorio propio y sitio publicado, con commit de partida declarado | Repo: <https://github.com/XJosxx/Proyecto-IHC> · Commit de partida W14: `26d3d60` · Sitio: <https://proyecto-final-de-ihc.vercel.app/> | Listo |
 | 2 | Documento final del proyecto con modelo conceptual, glosario y capturas antes/después (`.docx` y `.pdf`) | `docs/informe_final.docx`, `docs/informe_final.pdf`, `docs/informe_final.html` (fuente `docs/informe_final.md`, Cap. 11) | Listo |
 | 3 | Tabla de mediciones antes/después (CLS, LCP, desborde, rutas probadas) (`.csv`) | `docs/mediciones_w14/comparativo_antes_despues.csv`, `antes_web_vitals.csv`, `despues_web_vitals.csv` | Listo |
 | 4 | Pruebas con personas (si se hicieron) anonimizadas, o declaración de que no se hicieron (`.csv` o `.md`) | `docs/mediciones_w14/pruebas_personas_w14.md` (declara `sin evidencia` para el modelo mental de Norman) | Listo |

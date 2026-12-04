@@ -14,7 +14,7 @@ Sitio bursátil **educativo** construido con HTML5, CSS3 y JavaScript puro (sin 
 
 - Archivo de Figma (solo lectura): _pendiente_
 - Repositorio: <https://github.com/XJosxx/Proyecto-IHC>
-- Sitio publicado (Vercel): _pendiente de completar tras el despliegue_
+- Sitio publicado (Vercel): <https://proyecto-final-de-ihc.vercel.app/>
 - Informe final: [`docs/informe_final.pdf`](docs/informe_final.pdf) · [`docs/informe_final.docx`](docs/informe_final.docx)
 - Índice de la entrega de la Semana 13: [`docs/entregable_13.md`](docs/entregable_13.md)
 - Índice de la entrega de la Semana 14: [`docs/entregable_14.md`](docs/entregable_14.md)

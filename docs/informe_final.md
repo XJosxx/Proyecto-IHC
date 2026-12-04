@@ -1,8 +1,8 @@
-# Prototipo IHC de Interfaz del Sistema Web Investing AI, internacionalizado y completo
+# Prototipo IHC de Interfaz del Sistema Web Investing AI: modelo conceptual, comportamiento web, rendimiento y PWA
 
-## Informe del proyecto — Semana 13
+## Informe del proyecto — Semana 14
 
-Curso: Interacción Hombre-Computador (202W0606) · Semestre 2026-2 · Sesión 13
+Curso: Interacción Hombre-Computador (202W0606) · Semestre 2026-2 · Sesión 14
 
 Docente: Prof. Mg. Ing. Ernesto D. Cancho-Rodríguez, MBA
 
@@ -12,7 +12,7 @@ Fecha: 3 de diciembre de 2026
 
 Repositorio: https://github.com/XJosxx/Proyecto-IHC
 
-Sitio publicado: ______________________________________
+Sitio publicado: https://proyecto-final-de-ihc.vercel.app/
 
 \pagebreak
 
