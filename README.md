@@ -6,7 +6,7 @@ Sitio bursátil **educativo** construido con HTML5, CSS3 y JavaScript puro (sin 
 
 > Los nombres y alias de GitHub se indican para identificar a los integrantes del equipo.
 
-- XJosxx — Equipo D
+- Pepe Lucho — Equipo D
 - Jorge Luis Junior Galvez Garro — Equipo D
 - Moises Pedro Sinche Vega — Equipo D
 - Fernando Jose Jaico Fernandez — Equipo D
