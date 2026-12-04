@@ -243,3 +243,8 @@ Es un sistema con datos sintéticos y predicciones simuladas.
 | P07 · Ajuste final antes de entrega | `tests/check_w14.py` (84/84), 5 diagramas UML, notebook `analisis_w14.ipynb`, actualización de informe y checklist | Usado y verificado |
 
 **Declaración de uso de IA:** Parte del código, pruebas automatizadas, diagramas PlantUML y redacción técnica fueron asistidos por herramientas de IA generativa (OpenCode y Antigravity); todo el código y las mediciones de laboratorio fueron ejecutados y verificados en el repositorio local sobre Microsoft Edge headless.
+
+
+## Optimización de recomendaciones
+
+Se usó asistencia de IA para reducir las lecturas repetidas del almacenamiento local al actualizar las tarjetas de recomendaciones. Se comprobó el comportamiento con Edge y la verificación estática; no se ha medido una mejora en CLS ni LCP.

@@ -199,3 +199,6 @@ Proyecto-IHC/
 | 2026-12-03 | (sin commit) | Preparación de la publicación en Vercel: `.vercelignore`, pasos en el README y `.gitignore` para `.vercel/`, `.opencode/`, `.idea/` y `.vscode/`. | Sitio estático sin build ni variables de entorno; falta ejecutar el despliegue y pegar la URL. |
 | 2026-12-03 | (sin commit) | Cierre W14: redeploy Vercel, declaración de almacenamiento en Acerca de, índice/checklist actualizados y guion `docs/guion_video_w14.md`. | Rutas W14 en producción 200; falta grabar video y completar el 3.er integrante. |
 | 2026-12-04 | (sin commit) | Estudio W14 ampliado: instrumento de medición reescrito y ejecutado en ambas fases, tablas comparativa y por página, 22 rutas verificadas, causas del CLS, 4 parejas de capturas antes/después y notebook de 44 celdas con 20 figuras; informe y checklist actualizados. | 84/90 repeticiones válidas sin errores; CLS mediano 0,5527 → 0,0144 y máximo 0,0995; LCP máximo 284 ms; 0 px de desborde; 22/22 rutas PASA; PDF de 26 páginas regenerado. |
+
+
+| 2026-12-04 | (este commit) | Reutilización de decisiones guardadas durante el render de recomendaciones. | Edge: 26 tarjetas, aceptar, deshacer y filtro de conflictos; comprobación estática. |
