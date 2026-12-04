@@ -9,6 +9,7 @@ Sitio bursátil **educativo** construido con HTML5, CSS3 y JavaScript puro (sin 
 - XJosxx — Equipo D
 - Jorge Luis Junior Galvez Garro — Equipo D
 - Moises Pedro Sinche Vega — Equipo D
+- Fernando Jose Jaico Fernandez — Equipo D
 ## Enlaces
 
 - Archivo de Figma (solo lectura): _pendiente_
