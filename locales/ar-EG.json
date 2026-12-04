@@ -395,7 +395,15 @@
     "ai": "جُزء من الشيفرة أُعدّ بمساعدة ذكاء اصطناعي توليدي؛ راجع الفريق المحتوى وتحقق منه. تُوثّق المطالبات في PROMPTS_USADOS.md.",
     "license": "الرخصة",
     "version": "الإصدار",
-    "data": "البيانات"
+    "data": "البيانات",
+    "storage": "أين تُحفظ البيانات",
+    "storageIntro": "تُحفظ قائمة المتابعة والتنبيهات والمحفظة المختارة والأوامر المحاكاة والتفضيلات في هذا المتصفح فقط (localStorage). مفتاح أسعار السوق يبقى في sessionStorage للعلامة ولا يُرفع إلى الخادم.",
+    "storageWatchlist": "قائمة المتابعة: localStorage (المفتاح eia_watch).",
+    "storageAlerts": "التنبيهات وسجل المراقبة: localStorage مع وحدة المراقبة.",
+    "storagePortfolio": "المحفظة المختارة: localStorage (المفتاح eia_portfolio).",
+    "storageOrders": "المراكز والأوامر التجريبية: localStorage (المفاتيح eia_port / eia_orders).",
+    "storagePrefs": "اللغة والمظهر والمنطقة الزمنية والملف: localStorage (مثل eia_theme و eia_profile).",
+    "storageSession": "مفتاح Twelve Data وآخر الأسعار: sessionStorage فقط."
   },
   "meas": {
     "title": "قياس التدويل",

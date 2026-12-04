@@ -395,7 +395,15 @@
     "ai": "Part of the code was developed with generative AI assistance; the team reviewed and verified the content. Prompts are documented in PROMPTS_USADOS.md.",
     "license": "License",
     "version": "Version",
-    "data": "Data"
+    "data": "Data",
+    "storage": "Where data is stored",
+    "storageIntro": "The watchlist, alerts, chosen portfolio, simulated orders and preferences are stored only in this browser (localStorage). The quotes API key lives in this tab sessionStorage and is never uploaded to the server.",
+    "storageWatchlist": "Watchlist: localStorage (key eia_watch).",
+    "storageAlerts": "Alerts and watch history: localStorage with the watchlist module.",
+    "storagePortfolio": "Chosen portfolio: localStorage (key eia_portfolio).",
+    "storageOrders": "Demo positions and orders: localStorage (keys eia_port / eia_orders).",
+    "storagePrefs": "Language, theme, time zone and profile: localStorage (e.g. eia_theme, eia_profile).",
+    "storageSession": "Twelve Data key and latest quotes: sessionStorage only."
   },
   "meas": {
     "title": "Internationalization measurement",

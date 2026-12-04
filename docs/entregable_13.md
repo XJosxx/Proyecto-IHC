@@ -7,7 +7,7 @@
 
 | N.º | Entregable de la spec | Archivo o evidencia | Estado |
 |---|---|---|---|
-| 1 | Repositorio propio y sitio publicado (URL) | Repo: <https://github.com/XJosxx/Proyecto-IHC> · Sitio: pendiente de pegar la URL de Vercel | Repo listo; falta publicar |
+| 1 | Repositorio propio y sitio publicado (URL) | Repo: <https://github.com/XJosxx/Proyecto-IHC> · Sitio: <https://proyecto-final-de-ihc.vercel.app/> | Listo |
 | 2 | Documento del proyecto (10 capítulos) con capturas antes/después (.docx y .pdf) | `docs/informe_final.docx` (21 páginas), `docs/informe_final.pdf`, fuente `docs/informe_final.md` | Listo |
 | 3 | CSV de mediciones i18n y del experimento de formatos | `docs/capturas/mediciones/*.csv` (26) y `Tarea_DOcs/*.csv` (7) | Listo |
 | 4 | Notebook de análisis ejecutado (.ipynb) | `Tarea_DOcs/analisis_internacionalizacion_EquipoD.ipynb` (5 de 5 celdas de código con salidas) | Listo |

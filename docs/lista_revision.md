@@ -10,7 +10,7 @@
 | N.º | Ítem | S/P/N | Evidencia | Bloqueo |
 |---|---|---|---|---|
 | 1 | Repositorio propio del equipo (no un fork del base) con commits de varios integrantes | P | Remote `https://github.com/XJosxx/Proyecto-IHC` y commits 1–11 en `main` | Falta confirmar la autoría de cada integrante en GitHub. |
-| 2 | Sitio publicado (GitHub Pages u otro) que abre sin errores | P | Despliegue preparado: `.vercelignore`, README con pasos y sitio 100 % estático | Falta ejecutar la publicación en Vercel y pegar la URL. |
+| 2 | Sitio publicado (GitHub Pages u otro) que abre sin errores | S | <https://proyecto-final-de-ihc.vercel.app/> · Redeploy verificado (`recomendaciones.html`, `router.js`, PWA) | — |
 | 3 | README con instalación, módulos, datos y licencia | S | `README.md` (incluye publicación) y `LICENSE` | — |
 | 4 | Los datos `data/*.json` cargan desde un servidor, no con doble clic | S | `tests/http-check.cjs`: 13 JSON por HTTP; 14 páginas verificadas en Chrome | — |
 
@@ -72,7 +72,7 @@
 |---|---|---|---|---|
 | 28 | Modelo conceptual (diagrama de clases con cuerpos blancos + tabla + glosario + matriz de Norman) | S | `docs/diagramas_w14/clases_modelo_conceptual.puml` / `.png` y Cap. 11 de `docs/informe_final.md` (modelo mental declarado `sin evidencia`) | — |
 | 29 | Comportamiento web: URL por estado, `title` único, Atrás/Adelante, rutas inválidas, migas | S | `js/router.js`; `tests/check_w14.py` (84/84 OK) | — |
-| 30 | Rendimiento percibido: CLS y LCP antes/después; meta CLS ≤ 0,10 en las 3 peores páginas | S | `docs/mediciones_w14/comparativo_antes_despues.csv` y `analisis_w14.ipynb` (máximo final `0.099` en `optimizador.html` 390 px; 0 px de desborde) | — |
+| 30 | Rendimiento percibido: CLS y LCP antes/después; meta CLS ≤ 0,10 en las 3 peores páginas | S | `docs/mediciones_w14/comparativo_antes_despues.csv`, `resumen_por_pagina.csv`, `causas_cls.csv` y `analisis_w14.ipynb` (mediana `0,5527 → 0,0144`; 30/30 filas ≤ 0,10; máximo final `0,0995` en `optimizador.html` 390 px; LCP máximo `284 ms`; 0 px de desborde) | — |
 | 31 | Al menos dos aceleradores inclusivos sin excluir teclado ni un solo puntero | S | `Ctrl+Z` + botón visible `Deshacer`; atajos `?`/`S`/`Esc`; menú contextual + botón `⋯` (`js/ui.js`, `js/common.js`, `ayuda.html`) | — |
 | 32 | Bonificación PWA: manifiesto, íconos, service worker y aviso offline con fecha de corte | S | `manifest.webmanifest`, `icons/`, `sw.js`, `tests/check_w14.py` | — |
-| 33 | Entregables documentales: 5 diagramas UML (`.puml` y `.png`), notebook ejecutado, declaración de pruebas | S | `docs/diagramas_w14/`, `docs/mediciones_w14/analisis_w14.ipynb`, `docs/mediciones_w14/pruebas_personas_w14.md` | Faltan URL pública final (Vercel) y enlace del video de 3 minutos (grabación manual). |
+| 33 | Entregables documentales: 5 diagramas UML (`.puml` y `.png`), notebook ejecutado, declaración de pruebas | P | `docs/diagramas_w14/`, `docs/mediciones_w14/analisis_w14.ipynb` (44 celdas, 20 figuras), `docs/mediciones_w14/rutas.csv` (22/22 PASA), `docs/mediciones_w14/pruebas_personas_w14.md`, sitio en Vercel | Falta el enlace del video de 3 minutos (guion en `docs/guion_video_w14.md`). |

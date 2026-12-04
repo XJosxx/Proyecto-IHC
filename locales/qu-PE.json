@@ -395,7 +395,15 @@
     "ai": "Wakin código IA generativa yanapaywan ruwasqa; equipo qhawarqan, takyacharqan. Prompts PROMPTS_USADOS.mdpi qillqasqa.",
     "license": "Licencia",
     "version": "Versión",
-    "data": "Willakuykuna"
+    "data": "Willakuykuna",
+    "storage": "Maypim datos waqaychasqa",
+    "storageIntro": "Qatiy lista, alertakuna, akllasqa portafolio, simulado ordenkuna chaymanta preferenciakuna kay navegadormi waqaychan (localStorage). Cotizacion claveqa sessionStoragemi; mana servidorchawchu.",
+    "storageWatchlist": "Qatiy lista: localStorage (eia_watch).",
+    "storageAlerts": "Alertakuna: localStorage (Watchlist módulo).",
+    "storagePortfolio": "Akllasqa portafolio: localStorage (eia_portfolio).",
+    "storageOrders": "Posiciones / ordenkuna: localStorage (eia_port / eia_orders).",
+    "storagePrefs": "Simi, tema, zona horaria, perfil: localStorage (eia_theme, eia_profile).",
+    "storageSession": "Twelve Data clave: sessionStorage alone."
   },
   "meas": {
     "title": "Internacionalización tupuy",

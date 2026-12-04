@@ -4,11 +4,11 @@ Sitio bursátil **educativo** construido con HTML5, CSS3 y JavaScript puro (sin 
 
 ## Integrantes
 
-> Completar con los alias del equipo.
+> Completar el tercer integrante y unificar alias del aula si difieren de GitHub.
 
-- Integrante 1 — `Equipo ___`
-- Integrante 2 — `Equipo ___`
-- Integrante 3 — `Equipo ___`
+- XJosxx — Equipo D
+- Jorge Luis Junior Galvez Garro — Equipo D
+- Integrante 3 — `Equipo D ___`
 
 ## Enlaces
 
@@ -18,8 +18,9 @@ Sitio bursátil **educativo** construido con HTML5, CSS3 y JavaScript puro (sin 
 - Informe final: [`docs/informe_final.pdf`](docs/informe_final.pdf) · [`docs/informe_final.docx`](docs/informe_final.docx)
 - Índice de la entrega de la Semana 13: [`docs/entregable_13.md`](docs/entregable_13.md)
 - Índice de la entrega de la Semana 14: [`docs/entregable_14.md`](docs/entregable_14.md)
+- Guion del video Semana 14: [`docs/guion_video_w14.md`](docs/guion_video_w14.md)
 
-## Módulos (9)
+## Módulos
 
 | Página | Descripción |
 |---|---|
@@ -29,11 +30,12 @@ Sitio bursátil **educativo** construido con HTML5, CSS3 y JavaScript puro (sin 
 | `leaderboard.html` | Ranking con la posición del usuario. |
 | `clasificacion.html` | Clasificación binaria SUBE/BAJA con 18 modelos. |
 | `regresion.html` | Proyección de 30 sesiones con banda p10–p90. |
+| `recomendaciones.html` | Recomendaciones con regla declarada, conflictos, aceptar/descartar y deshacer. |
 | `optimizador.html` | Markowitz, NSGA-II y NSGA-III. |
 | `portafolios.html` | Carteras Conservadora, Moderada y Agresiva. |
 | `backtesting.html` | Curvas, drawdown, métricas y rebalanceos. |
 
-Pantallas de soporte: `perfil.html`, `configuracion.html`, `ayuda.html`, `acerca.html`.
+Pantallas de soporte: `perfil.html`, `configuracion.html`, `ayuda.html`, `acerca.html` (incluye dónde se guardan lista, alertas y cartera).
 Medición i18n: `medicion.html`.
 
 ## Cómo ejecutarlo

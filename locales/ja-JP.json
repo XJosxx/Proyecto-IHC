@@ -395,7 +395,15 @@
     "ai": "コードの一部は生成AIの支援で作成され、チームが内容を確認・検証しました。プロンプトは PROMPTS_USADOS.md に記録されています。",
     "license": "ライセンス",
     "version": "バージョン",
-    "data": "データ"
+    "data": "データ",
+    "storage": "データの保存場所",
+    "storageIntro": "ウォッチリスト、アラート、選択したポートフォリオ、模擬注文、設定はこのブラウザのみに保存されます（localStorage）。相場APIキーはこのタブのsessionStorageにあり、サーバーへは送信しません。",
+    "storageWatchlist": "ウォッチリスト: localStorage（キー eia_watch）。",
+    "storageAlerts": "アラートと監視履歴: WatchlistモジュールのlocalStorage。",
+    "storagePortfolio": "選択ポートフォリオ: localStorage（キー eia_portfolio）。",
+    "storageOrders": "デモの建玉と注文: localStorage（キー eia_port / eia_orders）。",
+    "storagePrefs": "言語・テーマ・タイムゾーン・プロフィール: localStorage（例: eia_theme, eia_profile）。",
+    "storageSession": "Twelve Dataのキーと直近の相場: sessionStorageのみ。"
   },
   "meas": {
     "title": "国際化の測定",

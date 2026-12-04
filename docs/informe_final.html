@@ -29,7 +29,7 @@
 <p class="cover-sub">Informe del proyecto — Semana 14</p>
 <p class="cover-meta">Curso: Interacción Hombre-Computador (202W0606) · Semestre 2026-2 · Sesión 14</p>
 <p class="cover-meta">Docente: Prof. Mg. Ing. Ernesto D. Cancho-Rodríguez, MBA</p>
-<p class="cover-meta">Equipo D · Integrantes: ______________________________________</p>
+<p class="cover-meta">Equipo D · Integrantes: XJosxx; Jorge Luis Junior Galvez Garro; ________________</p>
 <p class="cover-meta">Fecha: 3 de diciembre de 2026</p>
 <p class="cover-meta">Repositorio: https://github.com/XJosxx/Proyecto-IHC</p>
 <p class="cover-meta">Sitio publicado: https://proyecto-final-de-ihc.vercel.app/</p>
@@ -177,7 +177,7 @@
 <tr><td><span class="code">lang</span> correcto</td><td>No en en-US, ja-JP, qu-PE y ar-EG</td><td>Sí en los cinco locales</td></tr>
 <tr><td><span class="code">dir</span> correcto</td><td>No en ar-EG</td><td>Sí en los cinco locales</td></tr>
 </table></div>
-<p>La tabla conserva los dos casos que no llegan a cero: las versiones en inglés y japonés mantienen siete marcas de dinero fijo, que se documentan como pendientes en lugar de declararse resueltas. Las capturas incluidas corresponden al estado final; la comparación «antes» se sustenta en los registros A/B, no en capturas antiguas que no se conservaron.</p>
+<p>La tabla conserva los dos casos que no llegan a cero: las versiones en inglés y japonés mantienen siete marcas de dinero fijo, que se documentan como pendientes en lugar de declararse resueltas. La comparación «antes» se sustenta en los registros A/B y, desde la Semana 14, también en capturas del commit de partida (<span class="code">26d3d60</span>) para el dashboard en español y en árabe RTL, clasificación y optimizador; las parejas se guardan en <span class="code">docs/capturas/antes/</span> y <span class="code">docs/capturas/</span> y se reproducen con <span class="code">tests/capturas_antes.py</span> y <span class="code">tests/capturas_despues.py</span>.</p>
 <div class="figure"><img src="capturas/medicion-es-PE-1280.png" alt="Figura 9. Página de medición: selección de página y ancho, resultados y exportación CSV."/><p class="caption">Figura 9. Página de medición: selección de página y ancho, resultados y exportación CSV.</p></div>
 <h3>8.4 Experimento de formatos con personas</h3>
 <p>Se aplicó un experimento intra-sujeto con cinco participantes y ocho ítems (cuatro numéricos y cuatro financieros), contrabalanceado en dos órdenes. Se obtuvieron 80 respuestas:</p>
@@ -313,12 +313,12 @@
 <div class="tablewrap"><table>
 <thead><tr><th>Página (peores casos iniciales)</th><th>Ancho (px)</th><th>CLS antes</th><th>CLS después</th><th>Desborde 360 / 768 / 1366 px</th></tr></thead><tbody>
 <tr><td><span class="code">clasificacion.html</span></td><td>390</td><td>1.5430</td><td><b>0.0410</b></td><td>0 / 0 / 0</td></tr>
+<tr><td><span class="code">portafolios.html</span></td><td>390</td><td>1.4660</td><td><b>0.0000</b></td><td>0 / 0 / 0</td></tr>
+<tr><td><span class="code">regresion.html</span></td><td>390</td><td>1.2259</td><td><b>0.0025</b></td><td>0 / 0 / 0</td></tr>
+<tr><td><span class="code">index.html</span></td><td>390</td><td>1.0592</td><td><b>0.0014</b></td><td>0 / 0 / 0</td></tr>
+<tr><td><span class="code">clasificacion.html</span></td><td>1366</td><td>0.8853</td><td><b>0.0634</b></td><td>0 / 0 / 0</td></tr>
+<tr><td><span class="code">optimizador.html</span> (máximo final)</td><td>390</td><td>0.8588</td><td><b>0.0995</b></td><td>0 / 0 / 0</td></tr>
 <tr><td><span class="code">ayuda.html</span></td><td>390</td><td>0.8445</td><td><b>0.0000</b></td><td>0 / 0 / 0</td></tr>
-<tr><td><span class="code">clasificacion.html</span></td><td>1366</td><td>0.8853</td><td><b>0.0630</b></td><td>0 / 0 / 0</td></tr>
-<tr><td><span class="code">index.html</span></td><td>390</td><td>0.6540</td><td><b>0.0010</b></td><td>0 / 0 / 0</td></tr>
-<tr><td><span class="code">portafolios.html</span></td><td>390</td><td>0.6550</td><td><b>0.0000</b></td><td>0 / 0 / 0</td></tr>
-<tr><td><span class="code">regresion.html</span></td><td>390</td><td>0.4800</td><td><b>0.0030</b></td><td>0 / 0 / 0</td></tr>
-<tr><td><span class="code">optimizador.html</span> (máximo final)</td><td>390</td><td>0.3960</td><td><b>0.0990</b></td><td>0 / 0 / 0</td></tr>
 </table></div>
-<p>Todas las <b>15 páginas</b> en ambos anchos cumplen la meta <b>CLS ≤ 0,10</b> (máximo registrado <span class="code">0.0990</span> en <span class="code">optimizador.html</span> a <span class="code">390 px</span>; <span class="code">0.0000</span> en 7 páginas) y registran <b>0 px</b> de desborde horizontal en <span class="code">360</span>, <span class="code">768</span> y <span class="code">1366 px</span> (incluyendo RTL a <span class="code">375 px</span>). El análisis reproducible y los datos completos residen en <span class="code">docs/mediciones_w14/comparativo_antes_despues.csv</span> y <span class="code">docs/mediciones_w14/analisis_w14.ipynb</span>.</p>
+<p>Las <b>30 filas</b> página × ancho (15 páginas en dos anchos) cumplen la meta <b>CLS ≤ 0,10</b>: la mediana global baja de <span class="code">0,5527</span> a <span class="code">0,0144</span>, el máximo final es <span class="code">0,0995</span> en <span class="code">optimizador.html</span> a <span class="code">390 px</span> y siete páginas quedan en <span class="code">0,0000</span>. El LCP mediano pasa de <span class="code">204</span> a <span class="code">126 ms</span> (máximo de <span class="code">284 ms</span> en <span class="code">acerca.html</span>), sin regresión atribuible a la carga diferida de ECharts, y el desborde horizontal es <b>0 px</b> en <span class="code">360</span>, <span class="code">768</span> y <span class="code">1366 px</span>, incluido RTL a <span class="code">375 px</span>. Las 22 rutas y comportamientos de historial verificados pasan en su totalidad. El análisis reproducible y los datos completos residen en <span class="code">docs/mediciones_w14/comparativo_antes_despues.csv</span>, <span class="code">resumen_por_pagina.csv</span>, <span class="code">rutas.csv</span>, <span class="code">causas_cls.csv</span> y <span class="code">analisis_w14.ipynb</span>.</p>
 <p><b>Verificación funcional W14 (<span class="code">PRUEBA_TECNICA_BOT</span>):</b> <span class="code">tests/check_w14.py</span> ejecutado sobre las 15 páginas tras los últimos cambios con <b>84 comprobaciones y 0 fallos</b>.</p></body></html>

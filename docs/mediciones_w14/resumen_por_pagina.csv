@@ -1,0 +1,16 @@
+﻿pagina,cls_390_antes,cls_390_despues,cls_1366_antes,cls_1366_despues,cls_max_antes,cls_max_despues,lcp_max_antes_ms,lcp_max_despues_ms,desborde_max_antes_px,desborde_max_despues_px,cumple_cls_0_10,cumple_lcp_2500,nueva
+acerca.html,0.5521,0.0430,0.1814,0.0162,0.5521,0.0430,132,284,0,0,SI,SI,NO
+ayuda.html,0.8445,0.0000,0.3275,0.0000,0.8445,0.0000,200,220,0,0,SI,SI,NO
+backtesting.html,0.5617,0.0000,0.3313,0.0000,0.5617,0.0000,788,132,0,0,SI,SI,NO
+clasificacion.html,1.5430,0.0410,0.8853,0.0634,1.5430,0.0634,112,144,0,0,SI,SI,NO
+configuracion.html,0.5532,0.0237,0.2527,0.0392,0.5532,0.0392,204,136,0,0,SI,SI,NO
+index.html,1.0592,0.0014,0.6139,0.0140,1.0592,0.0140,788,140,0,0,SI,SI,NO
+leaderboard.html,0.6444,0.0630,0.3278,0.0241,0.6444,0.0630,172,124,0,0,SI,SI,NO
+medicion.html,0.4101,0.0000,0.1400,0.0000,0.4101,0.0000,176,124,0,0,SI,SI,NO
+optimizador.html,0.8588,0.0995,0.5613,0.0038,0.8588,0.0995,840,124,0,0,SI,SI,NO
+perfil.html,0.3510,0.0000,0.1970,0.0000,0.3510,0.0000,204,116,0,0,SI,SI,NO
+portafolios.html,1.4660,0.0000,0.4316,0.0186,1.4660,0.0186,828,116,0,0,SI,SI,NO
+recomendaciones.html,,0.0149,,0.0450,,0.0450,,140,,0,SI,SI,SI
+regresion.html,1.2259,0.0025,0.5094,0.0157,1.2259,0.0157,736,204,0,0,SI,SI,NO
+trading.html,1.1082,0.0448,0.5434,0.0380,1.1082,0.0448,296,136,0,0,SI,SI,NO
+watchlist.html,0.9323,0.0038,0.4939,0.0000,0.9323,0.0038,224,136,0,0,SI,SI,NO

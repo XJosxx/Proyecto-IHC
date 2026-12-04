@@ -6,7 +6,7 @@ Curso: Interacción Hombre-Computador (202W0606) · Semestre 2026-2 · Sesión 1
 
 Docente: Prof. Mg. Ing. Ernesto D. Cancho-Rodríguez, MBA
 
-Equipo D · Integrantes: ______________________________________
+Equipo D · Integrantes: XJosxx; Jorge Luis Junior Galvez Garro; ________________
 
 Fecha: 3 de diciembre de 2026
 
@@ -225,7 +225,7 @@ La auditoría del kit comparó una versión A (antes de las correcciones) con un
 | `lang` correcto | No en en-US, ja-JP, qu-PE y ar-EG | Sí en los cinco locales |
 | `dir` correcto | No en ar-EG | Sí en los cinco locales |
 
-La tabla conserva los dos casos que no llegan a cero: las versiones en inglés y japonés mantienen siete marcas de dinero fijo, que se documentan como pendientes en lugar de declararse resueltas. Las capturas incluidas corresponden al estado final; la comparación «antes» se sustenta en los registros A/B, no en capturas antiguas que no se conservaron.
+La tabla conserva los dos casos que no llegan a cero: las versiones en inglés y japonés mantienen siete marcas de dinero fijo, que se documentan como pendientes en lugar de declararse resueltas. La comparación «antes» se sustenta en los registros A/B y, desde la Semana 14, también en capturas del commit de partida (`26d3d60`) para el dashboard en español y en árabe RTL, clasificación y optimizador; las parejas se guardan en `docs/capturas/antes/` y `docs/capturas/` y se reproducen con `tests/capturas_antes.py` y `tests/capturas_despues.py`.
 
 ![Figura 9. Página de medición: selección de página y ancho, resultados y exportación CSV.](capturas/medicion-es-PE-1280.png)
 
@@ -407,13 +407,13 @@ Se midió el sistema en Microsoft Edge headless (3 repeticiones por página en `
 | Página (peores casos iniciales) | Ancho (px) | CLS antes | CLS después | Desborde 360 / 768 / 1366 px |
 |---|---|---|---|---|
 | `clasificacion.html` | 390 | 1.5430 | **0.0410** | 0 / 0 / 0 |
+| `portafolios.html` | 390 | 1.4660 | **0.0000** | 0 / 0 / 0 |
+| `regresion.html` | 390 | 1.2259 | **0.0025** | 0 / 0 / 0 |
+| `index.html` | 390 | 1.0592 | **0.0014** | 0 / 0 / 0 |
+| `clasificacion.html` | 1366 | 0.8853 | **0.0634** | 0 / 0 / 0 |
+| `optimizador.html` (máximo final) | 390 | 0.8588 | **0.0995** | 0 / 0 / 0 |
 | `ayuda.html` | 390 | 0.8445 | **0.0000** | 0 / 0 / 0 |
-| `clasificacion.html` | 1366 | 0.8853 | **0.0630** | 0 / 0 / 0 |
-| `index.html` | 390 | 0.6540 | **0.0010** | 0 / 0 / 0 |
-| `portafolios.html` | 390 | 0.6550 | **0.0000** | 0 / 0 / 0 |
-| `regresion.html` | 390 | 0.4800 | **0.0030** | 0 / 0 / 0 |
-| `optimizador.html` (máximo final) | 390 | 0.3960 | **0.0990** | 0 / 0 / 0 |
 
-Todas las **15 páginas** en ambos anchos cumplen la meta **CLS ≤ 0,10** (máximo registrado `0.0990` en `optimizador.html` a `390 px`; `0.0000` en 7 páginas) y registran **0 px** de desborde horizontal en `360`, `768` y `1366 px` (incluyendo RTL a `375 px`). El análisis reproducible y los datos completos residen en `docs/mediciones_w14/comparativo_antes_despues.csv` y `docs/mediciones_w14/analisis_w14.ipynb`.
+Las **30 filas** página × ancho (15 páginas en dos anchos) cumplen la meta **CLS ≤ 0,10**: la mediana global baja de `0,5527` a `0,0144`, el máximo final es `0,0995` en `optimizador.html` a `390 px` y siete páginas quedan en `0,0000`. El LCP mediano pasa de `204` a `126 ms` (máximo de `284 ms` en `acerca.html`), sin regresión atribuible a la carga diferida de ECharts, y el desborde horizontal es **0 px** en `360`, `768` y `1366 px`, incluido RTL a `375 px`. Las 22 rutas y comportamientos de historial verificados pasan en su totalidad. El análisis reproducible y los datos completos residen en `docs/mediciones_w14/comparativo_antes_despues.csv`, `resumen_por_pagina.csv`, `rutas.csv`, `causas_cls.csv` y `analisis_w14.ipynb`.
 
 **Verificación funcional W14 (`PRUEBA_TECNICA_BOT`):** `tests/check_w14.py` ejecutado sobre las 15 páginas tras los últimos cambios con **84 comprobaciones y 0 fallos**.

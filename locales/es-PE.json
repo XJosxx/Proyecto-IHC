@@ -395,7 +395,15 @@
     "ai": "Parte del código se elaboró con asistencia de IA generativa; el equipo revisó y verificó el contenido. Los prompts se documentan en PROMPTS_USADOS.md.",
     "license": "Licencia",
     "version": "Versión",
-    "data": "Datos"
+    "data": "Datos",
+    "storage": "Dónde se guardan los datos",
+    "storageIntro": "La lista de seguimiento, las alertas, la cartera elegida, las órdenes simuladas y las preferencias se guardan solo en este navegador (localStorage). La clave de cotizaciones vive en sessionStorage de la pestaña y no se sube al servidor.",
+    "storageWatchlist": "Lista de seguimiento: localStorage (clave eia_watch).",
+    "storageAlerts": "Alertas e historial de vigilancia: localStorage junto a la lista (módulo Watchlist).",
+    "storagePortfolio": "Portafolio elegido: localStorage (clave eia_portfolio).",
+    "storageOrders": "Posiciones y órdenes de la demo: localStorage (claves eia_port / eia_orders).",
+    "storagePrefs": "Idioma, tema, zona horaria y perfil: localStorage (p. ej. eia_theme, eia_profile).",
+    "storageSession": "Clave de Twelve Data y últimas cotizaciones: solo sessionStorage."
   },
   "meas": {
     "title": "Medición de internacionalización",
