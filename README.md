@@ -10,6 +10,7 @@ Sitio bursátil **educativo** construido con HTML5, CSS3 y JavaScript puro (sin 
 - Jorge Luis Junior Galvez Garro — Equipo D
 - Moises Pedro Sinche Vega — Equipo D
 - Fernando Jose Jaico Fernandez — Equipo D
+- Enrique Espinoza Dioses - Equipo D
 - Junior Clisman Zelada Llaxa — Equipo D
 
 ## Enlaces
