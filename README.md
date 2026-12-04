@@ -4,12 +4,14 @@ Sitio bursátil **educativo** construido con HTML5, CSS3 y JavaScript puro (sin 
 
 ## Integrantes
 
-> Completar el tercer integrante y unificar alias del aula si difieren de GitHub.
+> Los nombres y alias de GitHub se indican para identificar a los integrantes del equipo.
 
 - XJosxx — Equipo D
 - Jorge Luis Junior Galvez Garro — Equipo D
 - Moises Pedro Sinche Vega — Equipo D
 - Fernando Jose Jaico Fernandez — Equipo D
+- Junior Clisman Zelada Llaxa ([Cliscrack](https://github.com/Cliscrack)) — Equipo D
+
 ## Enlaces
 
 - Archivo de Figma (solo lectura): _pendiente_

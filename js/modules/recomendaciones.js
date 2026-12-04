@@ -50,7 +50,8 @@
     return u ? u.nombre : ticker;
   }
 
-  function visibles(d) {
+  function visibles() {
+    var d = decisiones();
     var lista = Object.keys(C.predicciones).map(evaluar).filter(Boolean);
     return lista.filter(function (x) {
       if (state.group && grupoDe(x.ticker) !== state.group) return false;
@@ -64,8 +65,8 @@
     });
   }
 
-  function tarjeta(x, decisionesGuardadas) {
-    var d = decisionesGuardadas[x.ticker] || {};
+  function tarjeta(x) {
+    var d = decisiones()[x.ticker] || {};
     var sube = x.consenso === "SUBE";
     var clase = d.decision === "accepted" ? "accepted" : (d.decision === "discarded" ? "discarded" : (x.estado === "conflict" ? "conflict" : ""));
     var estadoTxt = x.estado === "aligned" ? t("reco.aligned") : t("reco.conflict");
@@ -93,25 +94,26 @@
   function render() {
     var host = $("#cards");
     if (!host) return;
-    var d = decisiones();
-    var lista = visibles(d);
+    var lista = visibles();
     if (!lista.length) { UI.empty(host, "reco.empty"); }
-    else host.innerHTML = lista.map(function (x) { return tarjeta(x, d); }).join("");
+    else host.innerHTML = lista.map(tarjeta).join("");
+    var d = decisiones();
     var total = Object.keys(C.predicciones).length;
     var alineadas = Object.keys(C.predicciones).map(evaluar).filter(function (x) { return x && x.estado === "aligned"; }).length;
     $("#reco-summary").textContent = t("reco.summary", {
       total: total, aligned: alineadas, conflict: total - alineadas,
       accepted: Object.keys(d).filter(function (k) { return d[k].decision === "accepted"; }).length
     });
-    renderDecisiones(d);
+    renderDecisiones();
     var sel = $("#rgrp");
     if (sel) sel.value = state.group;
     $("#rsig").value = state.signal;
   }
 
-  function renderDecisiones(d) {
+  function renderDecisiones() {
     var host = $("#decisions");
     if (!host) return;
+    var d = decisiones();
     var claves = Object.keys(d);
     if (!claves.length) { UI.empty(host, "reco.noDecisions"); return; }
     var filas = claves.map(function (ticker) {
