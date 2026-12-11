@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schema_snapshot.schema.json",
+  "title": "Snapshot externo de cotización de criptomoneda",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "fuente",
+    "endpoint",
+    "simbolo",
+    "precio_ultimo",
+    "moneda_cotizacion",
+    "cambio_24h_pct",
+    "volumen_base_24h",
+    "cierre_ventana_24h_utc",
+    "capturado_en_utc",
+    "naturaleza"
+  ],
+  "properties": {
+    "fuente": { "const": "Binance Spot REST API" },
+    "endpoint": { "type": "string", "format": "uri" },
+    "simbolo": { "type": "string", "pattern": "^[A-Z0-9]{2,16}USDT$" },
+    "precio_ultimo": { "type": "number", "exclusiveMinimum": 0 },
+    "moneda_cotizacion": { "type": "string", "minLength": 3 },
+    "cambio_24h_pct": { "type": "number" },
+    "volumen_base_24h": { "type": "number", "minimum": 0 },
+    "cierre_ventana_24h_utc": { "type": "string", "format": "date-time" },
+    "capturado_en_utc": { "type": "string", "format": "date-time" },
+    "naturaleza": { "type": "string", "minLength": 1 }
+  }
+}

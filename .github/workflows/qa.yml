@@ -1,0 +1,44 @@
+name: QA del sitio
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener el repositorio
+        uses: actions/checkout@v4
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Revisar estructura y scripts
+        run: node tests/static-check.cjs
+      - name: Revisar registro del sitio
+        run: node tests/site.test.cjs
+      - name: Revisar integridad de datos
+        run: node tests/data-integrity.cjs
+      - name: Revisar internacionalización
+        run: node tests/i18n.test.cjs
+      - name: Revisar formato de fechas
+        run: node tests/format.test.cjs
+      - name: Revisar contrato del pipeline real
+        run: node tests/data-real-pipeline.test.cjs
+      - name: Revisar cotizaciones
+        run: node tests/quotes.test.cjs
+      - name: Revisar interfaz de cotizaciones
+        run: node tests/quotes-ui.test.cjs
+      - name: Revisar Trading simulado
+        run: node tests/trading.test.cjs
+      - name: Revisar diálogos y teclado
+        run: node tests/ui.test.cjs
+      - name: Servir páginas y datos por HTTP
+        run: node tests/http-check.cjs

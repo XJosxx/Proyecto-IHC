@@ -32,7 +32,7 @@
     "executed": "Simulated order executed.",
     "resetConfirm": "Positions will be reset and this browser’s order history will be cleared.",
     "resetDone": "Demo reset.",
-    "quoteStatus": "{ticker}: {price} · provider date {date} ({zone}).",
+    "quoteStatus": "[!! {ticker}: {price} · qüöté tïmé {date} ({zone}) !!]",
     "quoteMissing": "Request a quote before trading. Set your free key in Dashboard.",
     "orderChanged": "The order changed while the quote was loading. Review and submit it again."
   },
@@ -131,7 +131,7 @@
     "providerError": "The provider did not return a valid quote. Check the key, symbol and plan limits.",
     "storageError": "The key could not be stored in this session.",
     "source": "Source: {source} · Exchange: {exchange}",
-    "asOf": "Provider date: {date} · Zone: {zone}",
+    "asOf": "[!! Qüöté tïmé: {date} · sélectionéd tïmé zöné: {zone} !!]",
     "received": "Retrieved in your time zone: {date}",
     "mixedNotice": "External quotes subject to availability · Models, demo history and trades are simulated · Not investment advice.",
     "clear": "Clear key",

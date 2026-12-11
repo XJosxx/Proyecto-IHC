@@ -1,0 +1,37 @@
+name: Actualizar datos reales
+
+on:
+  workflow_dispatch:
+    inputs:
+      simbolo:
+        description: Par spot de Binance con cotización USDT
+        required: true
+        default: BTCUSDT
+        type: string
+  schedule:
+    - cron: '17 21 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener el repositorio
+        uses: actions/checkout@v4
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Consultar y validar la cotización
+        env:
+          BINANCE_SYMBOL: ${{ inputs.simbolo || 'BTCUSDT' }}
+        run: node pipeline/actualizar_datos_reales.mjs
+      - name: Guardar snapshot como artefacto descargable
+        uses: actions/upload-artifact@v4
+        with:
+          name: datos-reales-${{ inputs.simbolo || 'BTCUSDT' }}-${{ github.run_id }}
+          path: data_real/*.json
+          if-no-files-found: error
+          retention-days: 30

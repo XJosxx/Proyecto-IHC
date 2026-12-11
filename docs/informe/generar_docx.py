@@ -1,6 +1,6 @@
-# Genera docs/informe_final.docx a partir de docs/informe_final.md.
-# Usa python-docx: portada, índice actualizable, títulos, tablas, figuras y pie de página.
-# El PDF se obtiene después con Word (docs/convertir_informe.ps1) o con Chrome.
+﻿# Genera docs/informe_final.docx a partir de docs/informe_final.md.
+# Usa python-docx: portada, ├¡ndice actualizable, t├¡tulos, tablas, figuras y pie de p├ígina.
+# El PDF se obtiene despu├⌐s con Word (docs/convertir_informe.ps1) o con Chrome.
 
 import os
 import re
@@ -28,7 +28,7 @@ def quitar_marca(texto):
 
 
 def agregar_runs(parrafo, texto, tam=None, negrita=False):
-    """Añade texto con **negrita** y `código` como runs separados."""
+    """A├▒ade texto con **negrita** y `c├│digo` como runs separados."""
     for trozo in re.split(r"(\*\*.+?\*\*|`.+?`)", texto):
         if not trozo:
             continue
@@ -79,7 +79,7 @@ def campo_toc(doc):
     sep = OxmlElement("w:fldChar")
     sep.set(qn("w:fldCharType"), "separate")
     texto = OxmlElement("w:t")
-    texto.text = "Índice: actualice el campo en Word si no aparece (Ctrl+E, F9)."
+    texto.text = "├ìndice: actualice el campo en Word si no aparece (Ctrl+E, F9)."
     end = OxmlElement("w:fldChar")
     end.set(qn("w:fldCharType"), "end")
     for el in (begin, instr, sep, texto, end):
@@ -121,7 +121,7 @@ def main():
 
     doc = Document()
 
-    # Página A4 y márgenes
+    # P├ígina A4 y m├írgenes
     section = doc.sections[0]
     section.page_width = Cm(21.0)
     section.page_height = Cm(29.7)
@@ -291,7 +291,7 @@ def main():
 
     doc.save(OUT)
     print("DOCX generado:", OUT)
-    print("Tamaño:", os.path.getsize(OUT), "bytes")
+    print("Tama├▒o:", os.path.getsize(OUT), "bytes")
 
 
 if __name__ == "__main__":

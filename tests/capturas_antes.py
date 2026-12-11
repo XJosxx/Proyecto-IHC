@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Captura la linea base (commit 26d3d60) para la comparacion visual antes/despues.
 
-Guarda las imagenes en docs/capturas/antes/ con el mismo viewport y nombres que
+Guarda las imagenes en docs/anteriores/capturas/antes/ con el mismo viewport y nombres que
 las capturas del estado final, de modo que puedan compararse lado a lado.
 
 Uso: python tests/capturas_antes.py

@@ -2,7 +2,7 @@
 # estado en la URL, Atrás/Adelante, recarga, enlace compartido, ruta inválida,
 # título único, migas y foco en el encabezado.
 #
-# Genera docs/mediciones_w14/rutas.csv (entregable G.7 n.º 3: «rutas probadas»).
+# Genera docs/anteriores/mediciones_w14/rutas.csv (entregable G.7 n.º 3: «rutas probadas»).
 # Uso: python tests/check_rutas.py
 # Etiqueta de integridad: PRUEBA_TECNICA_BOT (no son participantes humanos).
 
@@ -16,7 +16,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from playwright.sync_api import sync_playwright
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SALIDA = os.path.join(RAIZ, "docs", "mediciones_w14", "rutas.csv")
+SALIDA = os.path.join(RAIZ, "docs", "web", "rutas.csv")
 EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 
 filas = []

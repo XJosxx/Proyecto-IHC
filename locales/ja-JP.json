@@ -453,7 +453,7 @@
     "executed": "模擬注文を実行しました。",
     "resetConfirm": "保有銘柄を初期状態に戻し、このブラウザーの注文履歴を削除します。",
     "resetDone": "デモをリセットしました。",
-    "quoteStatus": "{ticker}: {price} · 提供元の日時 {date}（{zone}）",
+    "quoteStatus": "{ticker}: {price} · 選択したタイムゾーンでの価格時刻 {date}（{zone}）",
     "quoteMissing": "取引前に価格を取得してください。Dashboardで無料キーを設定します。",
     "orderChanged": "価格の取得中に注文が変更されました。内容を確認して再送信してください。"
   },
@@ -576,7 +576,7 @@
     "providerError": "有効な価格を取得できませんでした。キー、銘柄、プランの制限を確認してください。",
     "storageError": "このセッションにキーを保存できませんでした。",
     "source": "提供元: {source} · 取引所: {exchange}",
-    "asOf": "提供元の日時: {date} · 時間帯: {zone}",
+    "asOf": "価格時刻: {date} · 選択したタイムゾーン: {zone}",
     "received": "取得日時（設定した時間帯）: {date}",
     "mixedNotice": "外部の価格は提供状況に依存します · モデル、デモ履歴、取引はシミュレーションです · 投資助言ではありません。",
     "clear": "キーを削除",

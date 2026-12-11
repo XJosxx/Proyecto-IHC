@@ -1,9 +1,9 @@
-# Actualiza el índice del informe y exporta docs/informe_final.pdf con Microsoft Word.
-# Ejecutar después de python docs/generar_docx.py
+﻿# Actualiza el ├¡ndice del informe y exporta docs/informe_final.pdf con Microsoft Word.
+# Ejecutar despu├⌐s de python docs/generar_docx.py
 #
 # Word puede bloquearse si se guarda y se exporta en la misma instancia, por eso
 # cada fase se ejecuta en un proceso de PowerShell independiente: uno actualiza
-# el índice y otro exporta el PDF. Así se libera el documento (y el bloqueo del
+# el ├¡ndice y otro exporta el PDF. As├¡ se libera el documento (y el bloqueo del
 # archivo) antes de abrir la segunda instancia.
 
 $ErrorActionPreference = "Stop"
@@ -14,7 +14,7 @@ $pdf  = Join-Path $base "informe_final.pdf"
 if (-not (Test-Path $docx)) { throw "Falta $docx. Ejecute generar_docx.py" }
 if (Test-Path $pdf) { Remove-Item $pdf -Force }
 
-# Fase 1: actualizar el índice y guardar el DOCX.
+# Fase 1: actualizar el ├¡ndice y guardar el DOCX.
 $fase1 = Join-Path $env:TEMP "eia_word_toc.ps1"
 @"
 `$ErrorActionPreference = "Stop"
@@ -34,7 +34,7 @@ finally {
     [GC]::Collect()
     [GC]::WaitForPendingFinalizers()
 }
-Write-Output "Índice actualizado."
+Write-Output "├ìndice actualizado."
 "@ | Set-Content $fase1 -Encoding UTF8
 
 # Fase 2: exportar el PDF desde una instancia nueva, en modo solo lectura.
@@ -52,7 +52,7 @@ try {
     `$doc2.Close(0)
     `$doc2 = `$null
     Write-Output "PDF:  $pdf"
-    Write-Output "Páginas: `$paginas · Palabras: `$palabras"
+    Write-Output "P├íginas: `$paginas ┬╖ Palabras: `$palabras"
 }
 finally {
     `$word2.Quit()
@@ -63,6 +63,6 @@ finally {
 "@ | Set-Content $fase2 -Encoding UTF8
 
 & powershell -NoProfile -ExecutionPolicy Bypass -File $fase1
-if ($LASTEXITCODE -ne 0) { throw "Falló la actualización del índice." }
+if ($LASTEXITCODE -ne 0) { throw "Fall├│ la actualizaci├│n del ├¡ndice." }
 & powershell -NoProfile -ExecutionPolicy Bypass -File $fase2
-if ($LASTEXITCODE -ne 0) { throw "Falló la exportación del PDF." }
+if ($LASTEXITCODE -ne 0) { throw "Fall├│ la exportaci├│n del PDF." }

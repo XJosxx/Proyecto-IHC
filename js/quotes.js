@@ -48,7 +48,9 @@
     if (errorKey) { result.textContent = t("live." + errorKey); result.className = "state error"; return; }
     if (!quote) { result.textContent = t("live.empty"); result.className = "state"; return; }
     result.className = "live-quote";
-    result.innerHTML = '<strong>' + UI.escape(quote.symbol) + '</strong> <span class="live-price">' + UI.escape(fmt.num(quote.price)) + ' ' + UI.escape(quote.currency) + '</span><p>' + UI.escape(t("live.source", { source: quote.source, exchange: quote.exchange || "—" })) + '</p><p>' + UI.escape(t("live.asOf", { date: quote.datetime, zone: quote.timezone || "—" })) + '</p><p>' + UI.escape(t("live.received", { date: fmt.datetime(quote.received) })) + '</p>';
+    var quoteDate = quote.timezone ? fmt.datetime(quote.datetime, quote.timezone) : quote.datetime;
+    var quoteZone = quote.timezone ? fmt.getTz() : "—";
+    result.innerHTML = '<strong>' + UI.escape(quote.symbol) + '</strong> <span class="live-price">' + UI.escape(fmt.num(quote.price)) + ' ' + UI.escape(quote.currency) + '</span><p>' + UI.escape(t("live.source", { source: quote.source, exchange: quote.exchange || "—" })) + '</p><p>' + UI.escape(t("live.asOf", { date: quoteDate, zone: quoteZone })) + '</p><p>' + UI.escape(t("live.received", { date: fmt.datetime(quote.received) })) + '</p>';
   }
   function mount(assets) {
     var select = document.querySelector("#live-symbol"), field = document.querySelector("#live-key");

@@ -1,0 +1,68 @@
+name: Publicar en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener el repositorio
+        uses: actions/checkout@v4
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Ejecutar QA del sitio
+        run: |
+          node tests/static-check.cjs
+          node tests/site.test.cjs
+          node tests/data-integrity.cjs
+          node tests/i18n.test.cjs
+          node tests/format.test.cjs
+          node tests/data-real-pipeline.test.cjs
+          node tests/quotes.test.cjs
+          node tests/quotes-ui.test.cjs
+          node tests/trading.test.cjs
+          node tests/ui.test.cjs
+          node tests/http-check.cjs
+  preparar:
+    needs: qa
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener el repositorio
+        uses: actions/checkout@v4
+      - name: Preparar archivos estáticos
+        shell: bash
+        run: |
+          mkdir -p _site
+          cp ./*.html _site/
+          cp -r css data icons js locales _site/
+          cp manifest.webmanifest sw.js _site/
+          cp .nojekyll _site/
+      - name: Cargar artefacto de Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  publicar:
+    needs: preparar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar sitio
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -2,12 +2,12 @@
 """Construye las tablas antes/despues de la Semana 14 a partir de las mediciones crudas.
 
 Entradas (las genera tests/measure_vitals.py):
-  docs/mediciones_w14/antes_web_vitals.csv
-  docs/mediciones_w14/despues_web_vitals.csv
+  docs/anteriores/mediciones_w14/antes_web_vitals.csv
+  docs/anteriores/mediciones_w14/despues_web_vitals.csv
 
 Salidas:
-  docs/mediciones_w14/comparativo_antes_despues.csv  (una fila por pagina y ancho vital)
-  docs/mediciones_w14/resumen_por_pagina.csv          (una fila por pagina)
+  docs/anteriores/mediciones_w14/comparativo_antes_despues.csv  (una fila por pagina y ancho vital)
+  docs/anteriores/mediciones_w14/resumen_por_pagina.csv          (una fila por pagina)
 
 Reglas de integridad:
   - Solo se usan filas sin error y con CLS/LCP numericos.
@@ -25,7 +25,7 @@ import sys
 import pandas as pd
 
 BASE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                    "docs", "mediciones_w14")
+                    "docs", "rendimiento", "w14")
 FASES = ["antes", "despues"]
 ANCHOS_VITALES = [390, 1366]
 ANCHOS_DESBORDE = [360, 768, 1366]

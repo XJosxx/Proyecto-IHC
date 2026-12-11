@@ -4,9 +4,9 @@ Eres un desarrollador front-end senior y especialista en Interacción Hombre-Com
 
 ## 1. Documentación de Referencia en el Repositorio
 Antes de implementar o modificar cualquier módulo, consulta según corresponda:
-- `@docs/spec_base_s13.md`: Especificaciones técnicas de los 9 módulos base, diccionario de campos JSON (Anexo B) y prompts ESLBHP (Anexo A: P01–P08).
-- `@docs/spec_proyecto_final_i18n.md`: Requisitos obligatorios de internacionalización (`es-PE`, `en-US`, `ar-EG`, `ja-JP`, `qu-PE`, `pseudo`), soporte RTL, estados de interfaz y pantallas de soporte.
-- `@docs/lista_revision.md`: Criterios exactos de evaluación y verificación final.
+- `@docs/contexto/spec_base_s13.md`: Especificaciones técnicas de los 9 módulos base, diccionario de campos JSON (Anexo B) y prompts ESLBHP (Anexo A: P01–P08).
+- `@docs/contexto/spec_proyecto_final_i18n.md`: Requisitos obligatorios de internacionalización (`es-PE`, `en-US`, `ar-EG`, `ja-JP`, `qu-PE`, `pseudo`), soporte RTL, estados de interfaz y pantallas de soporte.
+- `@docs/entrega/lista_revision.md`: Criterios exactos de evaluación y verificación final.
 
 ## 2. Stack Tecnológico y Estructura
 - **Tecnologías:** Exclusivamente HTML5, CSS3 moderno (con propiedades lógicas) y JavaScript puro (ES6+), sin frameworks ni pasos de compilación.
@@ -59,14 +59,14 @@ Antes de implementar o modificar cualquier módulo, consulta según corresponda:
 - [x] Destino del sitio: raíz de `Proyecto-IHC/`.
 - [x] Copiar el sistema base `ernesto-investing-ai-base-s13` (HTML, `css/`, `js/`, `data/`, `LICENSE`) **sin** su carpeta `.git`. `data/*.json` quedan **intactos**.
 - [x] `figma-src/` debe existir **vacía** (usar `.gitkeep` porque git no versiona carpetas vacías). No se modifica su contenido.
-- [x] **13 páginas**: 9 módulos + 4 de soporte.
+- [x] **15 páginas**: 10 módulos (incluida `recomendaciones.html` como extensión propia) + 4 de soporte + `medicion.html`.
 - [x] `detalle de activo` y `comparador` se implementan como **vistas dentro de `index.html`** (no páginas nuevas), para respetar la lista cerrada de páginas de este documento.
 - [x] El **historial de órdenes** vive dentro de `trading.html`.
 - [x] Gráficos: **solo ECharts 5.5.1** vía CDN `https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js`.
-- [ ] i18n completa: `es-PE`, `en-US`, `ar-EG` (RTL), `ja-JP`, `qu-PE` (borrador) y `pseudo`. Existen los seis locales, pero quedan cadenas provisionales y falta verificación integral.
-- [x] Móvil: **375 px** sin desborde horizontal en las 14 páginas y seis locales, comprobado en Chrome para los estados iniciales.
+- [x] i18n completa: `es-PE`, `en-US`, `ar-EG` (RTL), `ja-JP`, `qu-PE` (borrador) y `pseudo`. Los seis locales existen; `site.test.cjs` verifica la paridad de claves de los cinco completos y `browser-check.cjs` revisó las 15 páginas en los seis idiomas. Las traducciones de `ar-EG`, `ja-JP` y `qu-PE` siguen marcadas como borrador.
+- [x] Móvil: **375 px** sin desborde horizontal en las 15 páginas y seis locales, comprobado con `browser-check.cjs` en los estados iniciales.
 - [x] **No** ocuparse todavía de GitHub Pages ni de issues.
-- [x] Informe: dejar `docs/informe.md` (estructura de 8–12 páginas y slots de capturas), ya que las capturas reales requieren navegador/Figma.
+- [x] Informe: dejar `docs/anteriores/informe.md` (estructura de 8–12 páginas y slots de capturas), ya que las capturas reales requieren navegador/Figma.
 - [x] Incluir `tests/smoke.spec.js` (Playwright) listo para ejecutar, sin instalar dependencias.
 
 ### 7.3 Estructura objetivo
@@ -81,17 +81,20 @@ Proyecto-IHC/
   optimizador.html
   portafolios.html
   backtesting.html
+  recomendaciones.html  extensión propia: consenso + retorno con regla declarada
   perfil.html  configuracion.html  ayuda.html  acerca.html
   medicion.html         mide truncados/desbordes + export CSV
   css/styles.css        propiedades lógicas + estados + RTL
   js/
     common.js           (se reutiliza y amplía: $, fmt, loadJSON, store)
-    i18n.js  format.js  ui.js  medicion.js
-    modules/            clasificacion.js regresion.js optimizador.js portafolios.js backtesting.js
+    i18n.js  format.js  ui.js  medicion.js  router.js  quotes.js
+    modules/            clasificacion.js regresion.js optimizador.js portafolios.js backtesting.js recomendaciones.js
   locales/              es-PE.json en-US.json ar-EG.json ja-JP.json qu-PE.json pseudo.json
   data/                 (13 JSON del base, SIN modificar)
   docs/
-    spec_base_s13.md  spec_proyecto_final_i18n.md  lista_revision.md  informe.md
+    capturas/  contexto/  curso/  entrega/  evaluacion/  guia-usuario/
+    i18n/  ia/  informe/  modelo-conceptual/  plan/  prototipos/
+    rendimiento/  uml/  video/  web/  CONTRATO_DATOS.md  pruebas-personas.md
   figma-src/            (.gitkeep, vacía)
   tests/smoke.spec.js
   README.md  PROMPTS_USADOS.md  .gitignore
@@ -140,7 +143,7 @@ Proyecto-IHC/
   - Verificación: CSV exportado; 375 px en LTR y RTL.
 
 - [x] **Commit 11 — `test(docs): smoke Playwright, informe y README final`**
-  - `tests/smoke.spec.js`, `docs/informe.md`, README completo.
+  - `tests/smoke.spec.js`, `docs/anteriores/informe.md`, README completo.
   - Verificación: `browser-check.cjs` recorrió las páginas a 1280 y 375 px, sin overflow en los estados iniciales. El smoke alternativo de `@playwright/test` no se ejecutó.
 
 ### 7.5 Requisitos por módulo (resumen operativo)
@@ -149,12 +152,13 @@ Proyecto-IHC/
 - [x] **Optimizador** (`07_...json`): Markowitz (universo y elegibles), NSGA-II (2 obj.), NSGA-III (3 obj.), composición al seleccionar, aviso de simulación, sin recalcular en navegador.
 - [x] **Portafolios** (`08_...json`): Conservador/Moderado/Agresivo comparables, pesos, razones.
 - [x] **Backtesting** (`09_...json`): curvas, drawdown, métricas, rebalanceos, interpretación dinámica.
-- [ ] **Integración transversal**: un solo sitio, navegación única, estado compartido (watchlist, portafolio de trading, portafolio elegido, activo seleccionado), tema claro/oscuro, móvil, aviso de simulación.
+- [x] **Recomendaciones** (extensión propia): combina consenso de `05_...json` y retorno de `06_...json` con regla declarada, filtros, aceptar/descartar/deshacer y estado compartido; no calcula modelos en el navegador.
+- [x] **Integración transversal**: un solo sitio, navegación única, estado compartido (watchlist, portafolio de trading, portafolio elegido, activo seleccionado), tema claro/oscuro, móvil, aviso de simulación. Verificada en las 15 páginas el 2026-12-11 con `tests/site.test.cjs`, `http-check.cjs` y `browser-check.cjs`; la comprobación visual completa sigue siendo manual.
 - [x] **Pautas IHC**: G1, G2, G10, G11, G17 documentadas en la interfaz de ayuda; falta verificar todos los comportamientos relacionados.
 - [ ] **Accesibilidad**: contraste ≥ 4,5:1, teclado, foco visible, `scope` en tablas, alternativa en tabla por gráfico, “Saltar al contenido”.
 
 ### 7.6 Verificación transversal (repetir en cada commit y al final)
-- [x] Servidor HTTP local y revisión automatizada de las 13 páginas y medición en Chrome.
+- [x] Servidor HTTP local y revisión automatizada de las 15 páginas y medición en Chrome.
 - [x] Consola sin errores en los recorridos probados; los 13 JSON cargan por `fetch` desde Chrome.
 - [x] Idiomas es-PE, en-US, ar-EG (`dir="rtl"`), ja-JP, qu-PE (aviso borrador) y pseudo. Verificado con `tests/browser-check.cjs` y capturas; las traducciones de ar/ja/qu siguen marcadas como borrador.
 - [x] Tema claro/oscuro (gráficos incluidos); 375 px sin `overflow-x`; teclado y foco visible. Verificado en estados iniciales; la auditoría completa de contraste sigue pendiente.
@@ -197,5 +201,7 @@ Proyecto-IHC/
 | 2026-11-27 | (este commit) | Commit 11: pruebas, informe, checklist, capturas y CSV técnicos. | Recorridos y 13 JSON probados en Chrome; pendientes revisión humana y clave personal. |
 | 2026-12-03 | (sin commit) | Entregable 13: informe final de 10 capítulos con índice, 12 figuras y tres anexos en DOCX/PDF; lista de revisión actualizada; guion de video y manifiesto de CSV. | PDF de 21 páginas verificado (texto, índice con números de página y figuras); experimento recalculado desde los CSV (80 respuestas). |
 | 2026-12-03 | (sin commit) | Preparación de la publicación en Vercel: `.vercelignore`, pasos en el README y `.gitignore` para `.vercel/`, `.opencode/`, `.idea/` y `.vscode/`. | Sitio estático sin build ni variables de entorno; falta ejecutar el despliegue y pegar la URL. |
-| 2026-12-03 | (sin commit) | Cierre W14: redeploy Vercel, declaración de almacenamiento en Acerca de, índice/checklist actualizados y guion `docs/guion_video_w14.md`. | Rutas W14 en producción 200; falta grabar video y completar el 3.er integrante. |
+| 2026-12-03 | (sin commit) | Cierre W14: redeploy Vercel, declaración de almacenamiento en Acerca de, índice/checklist actualizados y guion `docs/anteriores/guion_video_w14.md`. | Rutas W14 en producción 200; falta grabar video y completar el 3.er integrante. |
 | 2026-12-04 | (sin commit) | Estudio W14 ampliado: instrumento de medición reescrito y ejecutado en ambas fases, tablas comparativa y por página, 22 rutas verificadas, causas del CLS, 4 parejas de capturas antes/después y notebook de 44 celdas con 20 figuras; informe y checklist actualizados. | 84/90 repeticiones válidas sin errores; CLS mediano 0,5527 → 0,0144 y máximo 0,0995; LCP máximo 284 ms; 0 px de desborde; 22/22 rutas PASA; PDF de 26 páginas regenerado. |
+| 2026-12-10 | (sin commit) | Preparación W15: workflows QA/Pages/snapshot, pipeline Binance aislado en `data_real/`, contrato de datos, fechas de cotizaciones con zona horaria configurada, pruebas unitarias, hallazgo preliminar, PPT/PDF y guion de video. | 9 pruebas Node y 27 recursos HTTP pasan; la consulta externa falla por red restringida; falta verificar Actions/Pages remoto, captura pública, Figma y video. |
+| 2026-12-11 | (sin commit) | Cierre S15: `recomendaciones.html` incorporada al QA; nueva prueba `site.test.cjs`; comparación A/B de fecha de cotización con 5 defectos antes y 0 después; medición fresca de CLS/LCP; capturas técnicas; PPT de 11 diapositivas e informe de 34 páginas con capítulo 12; README, `.vercelignore` y service worker actualizados. | 10 pruebas Node pasan; `http-check` sirve 15 páginas y 13 JSON (28 recursos); `browser-check` recorre 15 páginas en 4 combinaciones y supera los recorridos; CLS 0,04482 a 390 px sin regresión; desborde 0 px; Vercel responde 200. Pendientes: video, Figma, clave real y ejecución remota de Pages/Actions. |

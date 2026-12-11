@@ -3,7 +3,9 @@
 
 # Material interno de trabajo y entregables en Word
 Tarea_DOcs/
+Semana_15/
 *.docx
+.env*
 
 # Configuración de editores y agentes
 .idea/
@@ -11,6 +13,9 @@ Tarea_DOcs/
 .opencode/
 .vercel/
 AGENTS.md
+.github/
+pipeline/
+data_real/
 
 # Documentación, capturas y pruebas (no son parte del sitio web)
 docs/

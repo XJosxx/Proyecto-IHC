@@ -1,8 +1,8 @@
 /* Comprueba interpolación, plural y dirección sin dependencias externas. */
 const assert = require('node:assert/strict'), fs = require('node:fs'), vm = require('node:vm');
 const attributes = {};
-const doc = { documentElement: { setAttribute: (name, value) => { attributes[name] = value; } }, querySelectorAll: () => [], dispatchEvent: () => {} };
-const context = { window: {}, document: doc, localStorage: { getItem: () => null, setItem: () => {} }, Intl, CustomEvent: function () {}, fetch: async url => ({ ok: true, json: async () => JSON.parse(fs.readFileSync(url, 'utf8')) }) };
+const doc = { documentElement: { setAttribute: (name, value) => { attributes[name] = value; }, classList: { add: () => {}, remove: () => {} } }, querySelectorAll: () => [], dispatchEvent: () => {} };
+const context = { window: {}, document: doc, localStorage: { getItem: () => null, setItem: () => {} }, Intl, setTimeout: () => 0, CustomEvent: function () {}, fetch: async url => ({ ok: true, json: async () => JSON.parse(fs.readFileSync(url, 'utf8')) }) };
 vm.createContext(context); vm.runInContext(fs.readFileSync('js/i18n.js', 'utf8'), context);
 (async () => {
   const i18n = context.window.I18n; await i18n.init();

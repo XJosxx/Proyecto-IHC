@@ -1,0 +1,4 @@
+etiqueta,fecha,pagina,caso,formato_crudo,zona_elegida_visible,fecha_localizada,defectos,texto
+antes,2026-12-11T09:02:54,trading.html,estado_cotizacion,1,0,0,3,AAPL: USD 100.50 · fecha del proveedor 2026-12-11 14:30:00 (America/New_York).
+antes,2026-12-11T09:02:54,trading.html,historial_orden,1,0,1,2,"11 dic. 2026, 09:02 a. m.	AAPL	Comprar	1	USD 100.50
+Twelve Data · 2026-12-11 14:30:00"

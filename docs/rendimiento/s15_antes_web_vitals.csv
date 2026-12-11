@@ -1,0 +1,10 @@
+﻿etiqueta,fecha,pagina,ancho_px,repeticion,intento,app_ready_ms,cls,lcp_ms,elemento_lcp,desborde_px,elementos_desbordados,error
+antes,2026-12-11T09:00:44,trading.html,1366,1,1,184,0.03799,160,P.mut,0,,
+antes,2026-12-11T09:00:46,trading.html,1366,2,1,120,0.03799,108,P.mut,0,,
+antes,2026-12-11T09:00:48,trading.html,1366,3,1,133,0.03799,112,P.mut,0,,
+antes,2026-12-11T09:00:49,trading.html,390,1,1,131,0.04482,136,P.mut,0,li. | a. | span. | li. | a.,
+antes,2026-12-11T09:00:51,trading.html,390,2,1,129,0.04482,112,P.mut,0,li. | a. | span. | li. | a.,
+antes,2026-12-11T09:00:53,trading.html,390,3,1,130,0.04482,108,P.mut,0,li. | a. | span. | li. | a.,
+antes-desborde,2026-12-11T09:00:55,trading.html,360,1,1,134,,,,0,li. | a. | span. | li. | a.,
+antes-desborde,2026-12-11T09:00:56,trading.html,768,1,1,135,,,,0,,
+antes-desborde,2026-12-11T09:00:58,trading.html,1366,1,1,138,,,,0,,

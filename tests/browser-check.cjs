@@ -1,8 +1,16 @@
 /* Verificación con Playwright ya instalado y un navegador Chromium existente. */
 const http = require('node:http'), fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
+// Al cerrar el navegador, Playwright puede rechazar una promesa interna con
+// TargetClosedError aunque todas las comprobaciones ya hayan pasado. Se ignora
+// solo ese caso de cierre; cualquier otro rechazo no controlado sí se informa.
+process.on('unhandledRejection',error=>{
+  if(error && error.name==='TargetClosedError') return;
+  console.error('Rechazo no controlado:',error);
+  process.exitCode=1;
+});
 const { chromium } = require(process.env.PLAYWRIGHT_CORE_PATH || 'playwright');
 const root = path.resolve(__dirname, '..');
-const allPages = ['index.html','watchlist.html','trading.html','leaderboard.html','clasificacion.html','regresion.html','optimizador.html','portafolios.html','backtesting.html','perfil.html','configuracion.html','ayuda.html','acerca.html','medicion.html'];
+const allPages = ['index.html','watchlist.html','trading.html','leaderboard.html','clasificacion.html','regresion.html','optimizador.html','portafolios.html','backtesting.html','recomendaciones.html','perfil.html','configuracion.html','ayuda.html','acerca.html','medicion.html'];
 const pages = process.env.TEST_PAGES ? process.env.TEST_PAGES.split(',') : allPages;
 const server = http.createServer((req,res)=>{
   const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname).slice(1), target=path.resolve(root,pathname||'index.html');
@@ -57,10 +65,11 @@ const server = http.createServer((req,res)=>{
       await context.close(); console.log(`Revisadas ${pages.length} páginas: ${locale}, ${width}px.`);
     }
     if (!process.env.SKIP_INTERACTIONS) {
-    const context=await browser.newContext({viewport:{width:1280,height:900},acceptDownloads:true});
+    const context=await browser.newContext({viewport:{width:1280,height:900},acceptDownloads:true,serviceWorkers:'block'});
     await context.route('https://api.twelvedata.com/**',async route=>{
       const symbol=new URL(route.request().url()).searchParams.get('symbol');
-      await route.fulfill({status:200,headers:{'access-control-allow-origin':'*','access-control-allow-headers':'authorization','access-control-allow-methods':'GET,OPTIONS'},json:{symbol,close:'100',currency:'USD',datetime:'2026-11-27 16:00:00',exchange:'NASDAQ',exchange_timezone:'America/New_York'}});
+      const data={symbol,close:'100',currency:'USD',datetime:'2026-11-27 16:00:00',exchange:'NASDAQ',exchange_timezone:'America/New_York'};
+      await route.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*','access-control-allow-headers':'authorization','access-control-allow-methods':'GET,OPTIONS'},body:JSON.stringify(data)});
     });
     const page=await context.newPage();
     try {
@@ -68,16 +77,21 @@ const server = http.createServer((req,res)=>{
       const jsonFiles=fs.readdirSync(path.join(root,'data')).filter(name=>name.endsWith('.json'));
       const jsonStatus=await page.evaluate(async files=>Promise.all(files.map(async file=>{const response=await fetch('data/'+file);if(!response.ok)throw new Error(file);await response.json();return file;})),jsonFiles);
       assert.equal(jsonStatus.length,13);
-      await page.fill('#live-key','test-key');await page.click('#live-save');await page.click('#live-refresh');await page.waitForFunction(()=>document.querySelector('#live-result').textContent.includes('100'));
+      console.log('Recorrido: cotización controlada');
+      await page.fill('#live-key','test-key');await page.click('#live-save');await page.click('#live-refresh');await page.waitForFunction(()=>document.querySelector('#live-result').textContent.includes('100')).catch(async error=>{console.error('Texto de #live-result:',await page.locator('#live-result').innerText());throw error;});
       await page.selectOption('#sel','AAPL');await page.goto(base+'trading.html',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.appReady);
+      console.log('Recorrido: orden simulada');
       assert.equal(await page.inputValue('#t'),'AAPL');await page.fill('#q','1.5');await page.click('#f button[type=submit]');assert.equal(await page.getAttribute('#q','aria-invalid'),'true');
       await page.fill('#q','1');await page.click('#f button[type=submit]');await page.waitForSelector('.modal');assert.equal(await page.evaluate(()=>document.activeElement.className),'cancel');
       await page.click('.modal .ok');await page.waitForFunction(()=>JSON.parse(localStorage.getItem('eia_orders')||'[]').length===1);
       await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.appReady);assert.equal(await page.locator('#orders tr').count(),1);
+      console.log('Recorrido: watchlist');
       await page.goto(base+'watchlist.html',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.appReady);await page.selectOption('#add','AAPL');await page.click('#bt');assert.ok(await page.locator('#tb th').filter({hasText:'AAPL'}).count());
+      console.log('Recorrido: medición y exportación');
       await page.goto(base+'medicion.html',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.appReady);await page.click('#measure');await page.waitForFunction(()=>!document.querySelector('#export').disabled,{timeout:35000});
       const downloadPromise=page.waitForEvent('download');await page.click('#export');const download=await downloadPromise;assert.match(download.suggestedFilename(),/PRUEBA_TECNICA_BOT/);
       if(process.env.BROWSER_CAPTURE_DIR)await download.saveAs(path.join(root,process.env.BROWSER_CAPTURE_DIR,'PRUEBA_TECNICA_BOT-es-375.csv'));
+      console.log('Recorrido: RTL');
       await page.selectOption('#lang','ar-EG');await page.waitForFunction(()=>document.documentElement.dir==='rtl');await page.click('#measure');await page.waitForFunction(()=>!document.querySelector('#measure').disabled,{timeout:35000});assert.equal(await page.locator('#measurement-state').textContent(),'');
       const rtlDownloadPromise=page.waitForEvent('download');await page.click('#export');const rtlDownload=await rtlDownloadPromise;
       if(process.env.BROWSER_CAPTURE_DIR)await rtlDownload.saveAs(path.join(root,process.env.BROWSER_CAPTURE_DIR,'PRUEBA_TECNICA_BOT-ar-375.csv'));
@@ -94,9 +108,9 @@ const server = http.createServer((req,res)=>{
       }
       await page.goto(base+'configuracion.html',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.appReady);await page.locator('input[name=theme][value=dark]').check();assert.equal(await page.getAttribute('html','data-theme'),'dark');await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.appReady);assert.equal(await page.getAttribute('html','data-theme'),'dark');
       console.log('Recorridos: cotización controlada, orden simulada, watchlist, CSV y tema superados.');
-    } catch(e){failures++;console.error('Recorridos:',e.message);} finally {await context.close();}
+    } catch(e){failures++;console.error('Recorridos:',e.message);} finally {try{await page.close();}catch(_){} await context.close();}
     }
     console.log(failures ? `${failures} comprobaciones fallaron.` : 'Navegación, errores y desbordes: comprobaciones superadas.');
     if(failures) process.exitCode=1;
-  } finally {await browser.close();server.close();}
+  } finally {try{await browser.close();}catch(error){if(error.name!=='TargetClosedError')throw error;}server.close();}
 })().catch(error=>{console.error(error);server.close();process.exitCode=1;});

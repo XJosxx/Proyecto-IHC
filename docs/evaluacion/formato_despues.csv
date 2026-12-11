@@ -1,0 +1,4 @@
+etiqueta,fecha,pagina,caso,formato_crudo,zona_elegida_visible,fecha_localizada,defectos,texto
+despues,2026-12-11T09:03:01,trading.html,estado_cotizacion,0,1,1,0,"AAPL: USD 100.50 · hora de cotización 11 dic. 2026, 02:30 p. m. (America/Lima)."
+despues,2026-12-11T09:03:01,trading.html,historial_orden,0,1,1,0,"11 dic. 2026, 09:03 a. m.	AAPL	Comprar	1	USD 100.50
+Twelve Data · 11 dic. 2026, 02:30 p. m. · America/Lima"

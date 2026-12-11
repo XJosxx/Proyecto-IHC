@@ -235,7 +235,7 @@ Es un sistema con datos sintéticos y predicciones simuladas.
 
 | Prompt ESLBHP (W14) | Uso en el proyecto | Estado |
 |---|---|---|
-| P01 · Extraer el modelo conceptual | Modelo conceptual de clases, objetos, atributos y relaciones (`docs/diagramas_w14/clases_modelo_conceptual.puml`) | Usado y verificado |
+| P01 · Extraer el modelo conceptual | Modelo conceptual de clases, objetos, atributos y relaciones (`docs/uml/clases_modelo_conceptual.puml`) | Usado y verificado |
 | P03 · Adaptar interacción de escritorio a web | Aceleradores inclusivos (`Ctrl+Z` + Deshacer, `?`/`S`/`Esc`, menú contextual + `⋯`) | Usado y verificado |
 | P04 · URL representa el estado | `js/router.js` (`pushState`/`replaceState`, `title` único, migas, recuperación de rutas inválidas) | Usado y verificado |
 | P05 · Diagnosticar CLS y LCP | `tests/measure_vitals.py`, `i18n-pending` en `js/i18n.js`/`js/common.js` y reservas `min-block-size` en `css/styles.css` (CLS ≤ 0,099 en todas las páginas) | Usado y verificado |
@@ -243,3 +243,11 @@ Es un sistema con datos sintéticos y predicciones simuladas.
 | P07 · Ajuste final antes de entrega | `tests/check_w14.py` (84/84), 5 diagramas UML, notebook `analisis_w14.ipynb`, actualización de informe y checklist | Usado y verificado |
 
 **Declaración de uso de IA:** Parte del código, pruebas automatizadas, diagramas PlantUML y redacción técnica fueron asistidos por herramientas de IA generativa (OpenCode y Antigravity); todo el código y las mediciones de laboratorio fueron ejecutados y verificados en el repositorio local sobre Microsoft Edge headless.
+
+## Semana 15 — uso adicional de OpenAI Codex
+
+**Solicitud recibida:** «ejecuta todo lo faltante para completar los entregables a su vez debo vincularlo con git hub? la cuenta para que puedas commitear?»
+
+**Trabajo asistido:** revisión de los materiales S15; creación de workflows de QA, publicación Pages y snapshot externo; pipeline Binance separado de `data/`, contrato y esquema; corrección del formateo de horas de cotización para respetar la zona configurada; pruebas unitarias de fechas, DST y snapshot; medición fresca de CLS/LCP y comparación A/B funcional de Trading en Edge headless; redacción del estado, hallazgo, guion de video y presentación.
+
+**Verificación:** las pruebas Node descritas en `docs/entrega/entregable_15.md` se ejecutaron localmente, incluido `browser-check.cjs` con las 15 páginas y los recorridos principales. No se publicaron cambios ni se verificaron las ejecuciones remotas de GitHub Actions; no se realizó evaluación con participantes ni se grabó un video. El hallazgo S15-01 se comprobó en navegador con la API de Twelve Data interceptada: 5 defectos antes y 0 después; falta repetirlo con una clave real en producción.

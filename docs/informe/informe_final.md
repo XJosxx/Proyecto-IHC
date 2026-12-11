@@ -1,14 +1,14 @@
 # Prototipo IHC de Interfaz del Sistema Web Investing AI: modelo conceptual, comportamiento web, rendimiento y PWA
 
-## Informe del proyecto — Semana 14
+## Informe del proyecto — Semana 15
 
-Curso: Interacción Hombre-Computador (202W0606) · Semestre 2026-2 · Sesión 14
+Curso: Interacción Hombre-Computador (202W0606) · Semestre 2026-2 · Sesión 15
 
 Docente: Prof. Mg. Ing. Ernesto D. Cancho-Rodríguez, MBA
 
 Equipo D · Integrantes: XJosxx; Jorge Luis Junior Galvez Garro; ________________
 
-Fecha: 3 de diciembre de 2026
+Fecha: 11 de diciembre de 2026
 
 Repositorio: https://github.com/XJosxx/Proyecto-IHC
 
@@ -24,7 +24,7 @@ Sitio publicado: https://proyecto-final-de-ihc.vercel.app/
 
 ## 1. Resumen ejecutivo
 
-**Ernesto Investing AI** es un prototipo de interfaz web para explorar información de mercado, señales de modelos y carteras hipotéticas. El sistema se construyó con HTML5, CSS3 y JavaScript puro, sin frameworks ni pasos de compilación, y reúne nueve módulos y cinco pantallas de apoyo en una navegación común, un tema claro/oscuro y seis configuraciones de idioma.
+**Ernesto Investing AI** es un prototipo de interfaz web para explorar información de mercado, señales de modelos y carteras hipotéticas. El sistema se construyó con HTML5, CSS3 y JavaScript puro, sin frameworks ni pasos de compilación, y reúne diez módulos y cinco pantallas de apoyo y medición en una navegación común, un tema claro/oscuro y seis configuraciones de idioma.
 
 El trabajo de la Semana 13 completó los cinco módulos pendientes (clasificación, regresión, optimizador, portafolios y backtesting), añadió las pantallas de perfil, configuración, ayuda y acerca de, y extendió el sistema base con una capa de internacionalización (i18n) que incluye español de Perú, inglés de Estados Unidos, árabe de Egipto con dirección RTL, japonés, quechua y pseudolocalización. Toda cadena visible se lee desde `locales/*.json` y los formatos se resuelven con la API `Intl`.
 
@@ -103,7 +103,7 @@ La publicación se resolvió como sitio estático: al no existir `package.json` 
 | `acerca.html` | Alcance, licencia y uso de IA | Anexo |
 | `medicion.html` | Medición de truncados/desbordes y exportación CSV | Captura 9 |
 
-![Figura 1. Dashboard en español de Perú a 1280 px, con velas, volumen y el panel de cotización externa.](capturas/index-es-PE-1280.png)
+![Figura 1. Dashboard en español de Perú a 1280 px, con velas, volumen y el panel de cotización externa.](../capturas/index-es-PE-1280.png)
 
 ### 4.2 Estados y retroalimentación
 
@@ -113,7 +113,7 @@ Cada módulo implementa tres estados: carga con esqueletos (`UI.loading`), vací
 
 El tema claro/oscuro se guarda en `localStorage` y se aplica antes del primer pintado para evitar destellos. La navegación completa es posible con teclado: enlace «Saltar al contenido», `:focus-visible` en todos los controles, tablas ordenables con `Enter` y `Espacio`, y selección de puntos del optimizador con las flechas. A 375 px ninguna página genera desplazamiento horizontal, comprobado en los seis locales.
 
-![Figura 2. Dashboard en árabe de Egipto a 375 px: dirección RTL, navegación y tarjetas sin desborde.](capturas/index-ar-EG-375.png)
+![Figura 2. Dashboard en árabe de Egipto a 375 px: dirección RTL, navegación y tarjetas sin desborde.](../capturas/index-ar-EG-375.png)
 
 ## 5. Backend, servicios y datos
 
@@ -137,25 +137,25 @@ La prueba `tests/data-integrity.cjs` verifica dimensiones, clases permitidas, l�
 
 Dieciocho modelos (11 de aprendizaje automático y 7 de aprendizaje profundo) emiten una señal binaria por activo. La interfaz muestra el mapa de calor de 26 activos por 18 modelos, el consenso y métricas de exactitud, precisión, recall, F1, AUC y matriz de confusión. La exactitud se mantiene en el rango honesto del 52–58 %, coherente con un problema financiero real y sin inflar resultados.
 
-![Figura 3. Clasificación binaria: 468 celdas con color, símbolo y signo; el consenso y las métricas acompañan la lectura.](capturas/clasificacion-es-PE-1280.png)
+![Figura 3. Clasificación binaria: 468 celdas con color, símbolo y signo; el consenso y las métricas acompañan la lectura.](../capturas/clasificacion-es-PE-1280.png)
 
 ### 6.2 Regresión
 
 Dieciocho regresores proyectan 30 sesiones por activo. La vista combina la historia reciente con la mediana del ensamble y una banda p10–p90, de modo que ninguna predicción aparece como una cifra única. El selector de activo y de familia (ML/DL) actualiza el gráfico y una tabla alternativa con los mismos valores.
 
-![Figura 4. Regresión a 30 sesiones con banda p10–p90 y tabla alternativa.](capturas/regresion-es-PE-1280.png)
+![Figura 4. Regresión a 30 sesiones con banda p10–p90 y tabla alternativa.](../capturas/regresion-es-PE-1280.png)
 
 ### 6.3 Optimizador
 
 El módulo presenta 170 puntos distribuidos en los frentes de Markowitz (universo completo y elegibles), NSGA-II (dos objetivos) y NSGA-III (tres objetivos, con color por CVaR). Al seleccionar un punto se muestran pesos y métricas; los pesos suman 1 con tolerancia ±0,02 y ningún activo supera el 25 %. El navegador no recalcula la frontera.
 
-![Figura 5. Optimizador con los tres frentes y panel de pesos y métricas.](capturas/optimizador-es-PE-1280.png)
+![Figura 5. Optimizador con los tres frentes y panel de pesos y métricas.](../capturas/optimizador-es-PE-1280.png)
 
 ### 6.4 Portafolios
 
 Tres niveles —Conservador, Moderado y Agresivo— se comparan con dona de composición, pesos y una razón por activo. El botón «Llevar a Trading» comparte el estado con el módulo de operación. Los valores reproducen el archivo `08_portafolios_3_niveles_riesgo.json` sin alteraciones.
 
-![Figura 6. Portafolios en tres niveles con composición y razones por activo.](capturas/portafolios-es-PE-1280.png)
+![Figura 6. Portafolios en tres niveles con composición y razones por activo.](../capturas/portafolios-es-PE-1280.png)
 
 ### 6.5 Backtesting
 
@@ -173,7 +173,7 @@ El backtesting usa un método walk-forward mensual con ventana de 126 sesiones, 
 
 Las tres carteras simuladas pierden dinero y quedan por debajo de todos los referentes. La interpretación de la interfaz se genera a partir de estas métricas y no oculta el resultado: un backtesting que solo muestra casos favorables no sería creíble.
 
-![Figura 7. Backtesting: curvas base 100, drawdown y referencias SPY, QQQ, EPU y 1/N.](capturas/backtesting-es-PE-1280.png)
+![Figura 7. Backtesting: curvas base 100, drawdown y referencias SPY, QQQ, EPU y 1/N.](../capturas/backtesting-es-PE-1280.png)
 
 ## 7. Internacionalización, RTL y formatos
 
@@ -194,7 +194,7 @@ Al activar `ar-EG`, el documento actualiza `lang="ar-EG"` y `dir="rtl"`. Los est
 
 La regla de divisa es explícita: al cambiar de idioma se modifica el formato, nunca la cantidad ni la moneda. Un valor en USD sigue siendo el mismo monto en USD en los seis locales.
 
-![Figura 8. Trading simulado: validación, confirmación e historial; los importes conservan la divisa.](capturas/trading-es-PE-1280.png)
+![Figura 8. Trading simulado: validación, confirmación e historial; los importes conservan la divisa.](../capturas/trading-es-PE-1280.png)
 
 ### 7.4 Pseudolocalización
 
@@ -225,9 +225,9 @@ La auditoría del kit comparó una versión A (antes de las correcciones) con un
 | `lang` correcto | No en en-US, ja-JP, qu-PE y ar-EG | Sí en los cinco locales |
 | `dir` correcto | No en ar-EG | Sí en los cinco locales |
 
-La tabla conserva los dos casos que no llegan a cero: las versiones en inglés y japonés mantienen siete marcas de dinero fijo, que se documentan como pendientes en lugar de declararse resueltas. La comparación «antes» se sustenta en los registros A/B y, desde la Semana 14, también en capturas del commit de partida (`26d3d60`) para el dashboard en español y en árabe RTL, clasificación y optimizador; las parejas se guardan en `docs/capturas/antes/` y `docs/capturas/` y se reproducen con `tests/capturas_antes.py` y `tests/capturas_despues.py`.
+La tabla conserva los dos casos que no llegan a cero: las versiones en inglés y japonés mantienen siete marcas de dinero fijo, que se documentan como pendientes en lugar de declararse resueltas. La comparación «antes» se sustenta en los registros A/B y, desde la Semana 14, también en capturas del commit de partida (`26d3d60`) para el dashboard en español y en árabe RTL, clasificación y optimizador; las parejas se guardan en `docs/../capturas/antes/` y `docs/../capturas/` y se reproducen con `tests/capturas_antes.py` y `tests/capturas_despues.py`.
 
-![Figura 9. Página de medición: selección de página y ancho, resultados y exportación CSV.](capturas/medicion-es-PE-1280.png)
+![Figura 9. Página de medición: selección de página y ancho, resultados y exportación CSV.](../capturas/medicion-es-PE-1280.png)
 
 ### 8.4 Experimento de formatos con personas
 
@@ -244,17 +244,17 @@ El formato A fue más exacto y más rápido en la mediana, pero la diferencia no
 
 ### 9.1 Pruebas sin dependencias
 
-Ocho scripts de Node verifican referencias y sintaxis, disponibilidad de 14 páginas y 13 JSON por HTTP local, invariantes de los datos, plurales y dirección, adaptadores de cotización con respuestas controladas, validación y cancelación de órdenes, y componentes de interfaz. Todos se ejecutan con `node tests/<archivo>.cjs`.
+Diez scripts de Node verifican referencias y sintaxis, disponibilidad de 15 páginas y 13 JSON por HTTP local, registro de páginas, navegación, service worker, manifiesto y paridad de locales, invariantes de los datos, plurales y dirección, adaptadores de cotización con respuestas controladas, validación y cancelación de órdenes, y componentes de interfaz. Todos se ejecutan con `node tests/<archivo>.cjs`.
 
 ### 9.2 Pruebas de navegador
 
-`tests/browser-check.cjs` recorrió las 14 páginas a 1280 y 375 px en español y árabe, las 14 páginas a 375 px en inglés, japonés, quechua y pseudolocalización, y el tema oscuro en español y árabe. También se comprobaron el primer foco, las etiquetas de controles, los encabezados de tabla, los nombres de gráficos, el foco del diálogo y la persistencia del tema. `tests/smoke.spec.js` quedó preparado pero no se ejecutó porque requiere `@playwright/test`.
+`tests/browser-check.cjs` recorrió las 15 páginas a 1280 y 375 px en español y árabe, las 15 páginas a 375 px en inglés, japonés, quechua y pseudolocalización, y el tema oscuro en español y árabe. También se comprobaron el primer foco, las etiquetas de controles, los encabezados de tabla, los nombres de gráficos, el foco del diálogo y la persistencia del tema. `tests/smoke.spec.js` quedó preparado pero no se ejecutó porque requiere `@playwright/test`.
 
 ### 9.3 Accesibilidad
 
 La interfaz incluye enlace «Saltar al contenido», foco visible, etiquetas asociadas, `scope` en encabezados de tabla, texto alternativo y tabla de datos para cada gráfico, y contraste medido en las referencias por encima de 6,7:1. La revisión completa de contraste y de todos los estados interactivos sigue pendiente y se declara como limitación; no se afirma conformidad WCAG 2.2 AA total.
 
-![Figura 10. Tema oscuro del Dashboard: el contraste se conserva y las series mantienen su codificación.](capturas/index-es-PE-1280-dark.png)
+![Figura 10. Tema oscuro del Dashboard: el contraste se conserva y las series mantienen su codificación.](../capturas/index-es-PE-1280-dark.png)
 
 ### 9.4 Publicación
 
@@ -301,12 +301,12 @@ World Wide Web Consortium. (2023). *Web Content Accessibility Guidelines (WCAG) 
 
 | Elemento | Cantidad / detalle |
 |---|---|
-| Páginas HTML | 14 (9 módulos, 4 de soporte y la página de medición) |
+| Páginas HTML | 15 (10 módulos, 4 de soporte y la página de medición) |
 | Archivos de datos | 13 JSON en `data/`, sin modificar |
 | Locales | 6 (`es-PE`, `en-US`, `ar-EG`, `ja-JP`, `qu-PE`, `pseudo`) |
-| Capturas | 28 imágenes en `docs/capturas/` (14 en español a 1280 px, 14 en árabe a 375 px, más variantes oscuras) |
-| Mediciones | 26 CSV en `docs/capturas/mediciones/` |
-| Pruebas | 8 scripts Node, 1 recorrido de navegador y 1 especificación Playwright preparada |
+| Capturas | 28 imágenes en `docs/../capturas/` (14 en español a 1280 px, 14 en árabe a 375 px, más variantes oscuras) |
+| Mediciones | 26 CSV en `docs/../i18n/mediciones/` |
+| Pruebas | 10 scripts Node, 1 recorrido de navegador y 1 especificación Playwright preparada |
 
 ## Anexo B. Índice de capturas
 
@@ -325,11 +325,11 @@ World Wide Web Consortium. (2023). *Web Content Accessibility Guidelines (WCAG) 
 | 11 | `clasificacion-ar-EG-375.png` | Clasificación en árabe a 375 px |
 | 12 | `ayuda-es-PE-1280.png` | Pautas IHC documentadas en la ayuda |
 
-Las capturas restantes (watchlist, leaderboard, perfil, configuración, acerca y sus variantes en árabe) están disponibles en `docs/capturas/`.
+Las capturas restantes (watchlist, leaderboard, perfil, configuración, acerca y sus variantes en árabe) están disponibles en `docs/../capturas/`.
 
-![Figura 11. Clasificación en árabe de Egipto a 375 px: mapa de calor y consenso en dirección RTL.](capturas/clasificacion-ar-EG-375.png)
+![Figura 11. Clasificación en árabe de Egipto a 375 px: mapa de calor y consenso en dirección RTL.](../capturas/clasificacion-ar-EG-375.png)
 
-![Figura 12. Pantalla de ayuda con las pautas IHC documentadas para el usuario.](capturas/ayuda-es-PE-1280.png)
+![Figura 12. Pantalla de ayuda con las pautas IHC documentadas para el usuario.](../capturas/ayuda-es-PE-1280.png)
 
 ## Anexo C. Declaración de uso de IA y de datos reales y sintéticos
 
@@ -350,9 +350,9 @@ Esta sección documenta la continuación y extensión del sistema **Ernesto Inve
 
 ## 11.1 Modelo conceptual y tabla de objetos
 
-El diagrama de clases del modelo conceptual se elaboró en PlantUML con cuerpos blancos ([clases_modelo_conceptual.puml](diagramas_w14/clases_modelo_conceptual.puml)) junto con los diagramas de componentes, secuencia, actividades y casos de uso en `docs/diagramas_w14/`.
+El diagrama de clases del modelo conceptual se elaboró en PlantUML con cuerpos blancos ([clases_modelo_conceptual.puml](../uml/clases_modelo_conceptual.puml)) junto con los diagramas de componentes, secuencia, actividades y casos de uso en `docs/../uml/`.
 
-![Figura 13. Diagrama de clases del modelo conceptual de Ernesto Investing AI (cuerpos blancos)](diagramas_w14/clases_modelo_conceptual.png)
+![Figura 13. Diagrama de clases del modelo conceptual de Ernesto Investing AI (cuerpos blancos)](../uml/clases_modelo_conceptual.png)
 
 | Objeto | Atributos principales | Operaciones clave | Relaciones |
 |---|---|---|---|
@@ -380,7 +380,7 @@ Para eliminar ambigüedades entre módulos, menús, botones, ayuda y archivos de
 
 ## 11.3 Matriz de los tres modelos de Norman
 
-En cumplimiento de la regla de integridad `G.10` y conforme a [pruebas_personas_w14.md](mediciones_w14/pruebas_personas_w14.md), no se realizaron pruebas con participantes humanos en Semana 14, por lo que la columna del **modelo mental** se declara explícitamente como **`sin evidencia`**:
+En cumplimiento de la regla de integridad `G.10` y conforme a [pruebas_personas_w14.md](../pruebas-personas.md), no se realizaron pruebas con participantes humanos en Semana 14, por lo que la columna del **modelo mental** se declara explícitamente como **`sin evidencia`**:
 
 | Concepto | Modelo de diseño (sistema) | Imagen del sistema (interfaz) | Modelo mental (usuario) |
 |---|---|---|---|
@@ -402,7 +402,7 @@ En cumplimiento de la regla de integridad `G.10` y conforme a [pruebas_personas_
 
 Se midió el sistema en Microsoft Edge headless (3 repeticiones por página en `390 px` y `1366 px`, mediana; más verificación de desborde en `360`, `768` y `1366 px`) antes y después de las correcciones de estabilidad visual (`i18n-pending` en `js/i18n.js`/`js/common.js` para evitar el primer pintado con textos vacíos y reservas `min-block-size` en `css/styles.css` para contenedores cargados desde JSON).
 
-![Figura 14. Comparativo de CLS antes vs después por página en Ernesto Investing AI](mediciones_w14/cls_antes_despues.png)
+![Figura 14. Comparativo de CLS antes vs después por página en Ernesto Investing AI](../rendimiento/w14/cls_antes_despues.png)
 
 | Página (peores casos iniciales) | Ancho (px) | CLS antes | CLS después | Desborde 360 / 768 / 1366 px |
 |---|---|---|---|---|
@@ -414,6 +414,92 @@ Se midió el sistema en Microsoft Edge headless (3 repeticiones por página en `
 | `optimizador.html` (máximo final) | 390 | 0.8588 | **0.0995** | 0 / 0 / 0 |
 | `ayuda.html` | 390 | 0.8445 | **0.0000** | 0 / 0 / 0 |
 
-Las **30 filas** página × ancho (15 páginas en dos anchos) cumplen la meta **CLS ≤ 0,10**: la mediana global baja de `0,5527` a `0,0144`, el máximo final es `0,0995` en `optimizador.html` a `390 px` y siete páginas quedan en `0,0000`. El LCP mediano pasa de `204` a `126 ms` (máximo de `284 ms` en `acerca.html`), sin regresión atribuible a la carga diferida de ECharts, y el desborde horizontal es **0 px** en `360`, `768` y `1366 px`, incluido RTL a `375 px`. Las 22 rutas y comportamientos de historial verificados pasan en su totalidad. El análisis reproducible y los datos completos residen en `docs/mediciones_w14/comparativo_antes_despues.csv`, `resumen_por_pagina.csv`, `rutas.csv`, `causas_cls.csv` y `analisis_w14.ipynb`.
+Las **30 filas** página × ancho (15 páginas en dos anchos) cumplen la meta **CLS ≤ 0,10**: la mediana global baja de `0,5527` a `0,0144`, el máximo final es `0,0995` en `optimizador.html` a `390 px` y siete páginas quedan en `0,0000`. El LCP mediano pasa de `204` a `126 ms` (máximo de `284 ms` en `acerca.html`), sin regresión atribuible a la carga diferida de ECharts, y el desborde horizontal es **0 px** en `360`, `768` y `1366 px`, incluido RTL a `375 px`. Las 22 rutas y comportamientos de historial verificados pasan en su totalidad. El análisis reproducible y los datos completos residen en `docs/../rendimiento/w14/comparativo_antes_despues.csv`, `resumen_por_pagina.csv`, `rutas.csv`, `causas_cls.csv` y `analisis_w14.ipynb`.
 
 **Verificación funcional W14 (`PRUEBA_TECNICA_BOT`):** `tests/check_w14.py` ejecutado sobre las 15 páginas tras los últimos cambios con **84 comprobaciones y 0 fallos**.
+
+\pagebreak
+
+# 12. Cierre de Semana 15: despliegue, evaluación de Trading y sustentación
+
+Esta sección documenta el cierre del proyecto para la Semana 15 (`W15.T15.v3`): puesta en producción, evaluación de un módulo con mejora medible, extensión propia, QA automatizado y preparación de la sustentación. Se distingue lo verificado de lo pendiente y no se atribuyen resultados de Actions, video o participantes que no existan en el repositorio.
+
+## 12.1 Entregables y despliegue
+
+- **Sitio en producción (Vercel):** <https://proyecto-final-de-ihc.vercel.app/> respondió HTTP 200 el 11 de diciembre de 2026 para `index.html`, `trading.html`, `recomendaciones.html` y `data/05_clasificadores_binarios.json`.
+- **GitHub Pages:** `.github/workflows/pages.yml` define QA, empaquetado del sitio estático y publicación con `actions/deploy-pages`. La URL esperada es <https://xjosxx.github.io/Proyecto-IHC/>; la ejecución remota no se pudo comprobar desde este entorno y por eso **no se declara publicada**.
+- **GitHub Actions:** `qa.yml` ejecuta las pruebas en cada `push` y `pull_request` a `main`; `actualizar-datos-reales.yml` consulta una cotización de Binance y deja un artefacto sin modificar `data/*.json`.
+- **Integridad del paquete:** `Semana_15/`, `Tarea_DOcs/`, `docs/`, `tests/`, `.github/`, `pipeline/` y `data_real/` quedan fuera del sitio publicado mediante `.vercelignore`; los datos y `figma-src/` no se modificaron.
+- **Documentación:** el README incluye integrantes, enlaces, módulos, ejecución local, pruebas, publicación, secretos y licencia. El PPT y este informe se generan desde fuentes Markdown reproducibles.
+
+## 12.2 Evaluación y mejora del módulo Trading
+
+Se aplicó una inspección heurística de Nielsen sobre el código y los formatos del módulo, con énfasis en **consistencia y estándares** y **adaptación al contexto**. El hallazgo S15-01 (severidad 2) fue que el estado de la cotización, la fecha de las posiciones y el historial mostraban el texto crudo del proveedor (`YYYY-MM-DD HH:mm:ss`) sin aplicar el idioma ni la zona horaria elegida en Configuración.
+
+| Elemento | Detalle |
+|---|---|
+| Hallazgo | S15-01, Trading, severidad 2 |
+| Evidencia inicial | `#quote-status`, `#tb`, `#orders` y `#live-result` con `2026-12-11 14:30:00` y `America/New_York` |
+| Corrección | `fmt.datetime(valor, zonaOrigen)` en `js/format.js`; zona de origen persistida en `js/modules/trading.js` y `js/quotes.js` |
+| Resultado esperado | Fecha localizada en el idioma activo y hora convertida a la zona elegida (`America/Lima`) |
+
+La comparación A/B se hizo en navegador con una respuesta controlada de Twelve Data, sin usar la red ni claves reales. Se contaron cuatro defectos por caso: fecha cruda, zona elegida ausente, fecha no localizada y repetición del texto crudo en el historial.
+
+| Caso | Antes | Después |
+|---|---:|---:|
+| Estado de la cotización | 3 defectos | 0 defectos |
+| Historial de la orden | 2 defectos | 0 defectos |
+| **Total** | **5** | **0** |
+
+![Figura 15. Trading antes del ajuste: la cotización y el historial muestran la fecha cruda del proveedor.](../capturas/s15/trading_antes.png)
+
+![Figura 16. Trading después del ajuste: fecha localizada y hora convertida a la zona elegida.](../capturas/s15/trading_despues.png)
+
+El rendimiento se midió con tres repeticiones por ancho, Microsoft Edge 158.0.4370.61 headless y servidor HTTP local. El cambio no introduce una regresión: el CLS se mantiene en `0,04482` a 390 px y `0,03799` a 1366 px; el LCP mediano pasa de 112 a 120 ms a 390 px y de 112 a 116 ms a 1366 px; el desborde horizontal es 0 px en 360, 768 y 1366 px. Estas diferencias de milisegundos son ruido de laboratorio y no se presentan como una optimización. La evidencia completa está en `docs/evaluacion/resultados_mediciones_s15.md`, `docs/rendimiento/mediciones_s15_trading.csv` y `docs/rendimiento/`.
+
+## 12.3 Extensión propia: módulo de Recomendaciones
+
+La extensión del equipo es `recomendaciones.html`, apoyada en `js/modules/recomendaciones.js`. Combina dos resultados precalculados: el consenso binario de los 18 clasificadores (`05_clasificadores_binarios.json`) y el retorno mediano a 30 sesiones de los 18 regresores (`06_regresores_precio_30d.json`). La regla se declara en la interfaz y produce tres estados observables: **alineada**, **en conflicto** y **pendiente**.
+
+El módulo permite filtrar por grupo y estado, aceptar o descartar una recomendación, deshacer la última decisión y conservar el estado en `localStorage`. No calcula modelos en el navegador ni introduce una tercera clase: la señal sigue siendo `SUBE` o `BAJA`, con color, símbolo (`▲`/`▼`), signo y texto. El estado se comparte con el resto del sitio mediante las utilidades de `js/common.js`.
+
+## 12.4 QA, reproducibilidad y accesibilidad
+
+El repositorio incorpora diez pruebas Node sin dependencias externas y un recorrido de navegador opcional. La tabla resume su cobertura.
+
+| Prueba | Qué verifica |
+|---|---|
+| `tests/static-check.cjs` | Referencias, scripts inline y JSON válidos en las 15 páginas |
+| `tests/site.test.cjs` | Registro de páginas, navegación única, service worker, manifiesto y paridad de locales |
+| `tests/http-check.cjs` | 15 páginas y 13 JSON servidos por HTTP local |
+| `tests/data-integrity.cjs` | 18 clasificadores binarios, 30 sesiones, pesos y curvas de backtesting |
+| `tests/i18n.test.cjs` | Interpolación, plurales, RTL y pseudolocalización |
+| `tests/format.test.cjs` | Zona de origen, cambio de horario de verano y formatos `Intl` |
+| `tests/quotes.test.cjs` y `quotes-ui.test.cjs` | Adaptador de cotizaciones, errores y respuestas tardías |
+| `tests/trading.test.cjs` | Validación, cancelación, orden simulada y cambio de activo |
+| `tests/ui.test.cjs` | Foco, descripción y cierre por teclado del diálogo |
+| `tests/data-real-pipeline.test.cjs` | Contrato del snapshot externo de Binance |
+
+La página `medicion.html` permite repetir la detección de truncados y desbordes con exportación CSV. La accesibilidad mantiene enlace «Saltar al contenido», foco visible, etiquetas, `scope` en tablas, alternativa tabular para cada gráfico y contraste medido en las referencias por encima de 6,7:1. No se afirma conformidad WCAG 2.2 AA global: la auditoría de todos los estados dinámicos y de contraste sigue pendiente.
+
+## 12.5 Aplicación de los temas del curso (F.4.5)
+
+| Tema | Aporte visible en el proyecto | Evidencia |
+|---|---|---|
+| T03–T04 | Tareas principales por módulo y prototipo funcional de Recomendaciones | `recomendaciones.html`, `js/modules/recomendaciones.js`, sección 12.3 |
+| T05–T06 | Metáfora de panel de mercado, señales y cartera; glosario de un rótulo por concepto | `docs/informe/informe_final.md` 11.2 y `ayuda.html` |
+| T07 | Jerarquía visual, tema claro/oscuro, diseño adaptable y CSS lógico | `css/styles.css`, capturas de las figuras 1, 2 y 10 |
+| T09 | Estados de carga, vacío y error; mensajes y ayuda contextual | `js/ui.js`, `ayuda.html`, `tests/trading.test.cjs` |
+| T10–T11 | Inspección heurística, severidad y corrección medida | `docs/evaluacion/hallazgos_s15.csv`, sección 12.2 |
+| T12 | Color + texto + símbolo, foco, teclado, tablas alternativas y contraste | `css/styles.css`, `tests/ui.test.cjs`, `tests/browser-check.cjs` |
+| T13 | `es-PE`, `en-US`, `ar-EG` con `lang`/`dir`, RTL y formatos `Intl` | `locales/*.json`, `js/i18n.js`, `js/format.js`, `tests/site.test.cjs` |
+| T14 | Glosario, rutas propias, modelo conceptual y rendimiento percibido | `js/router.js`, `docs/../uml/`, sección 11 |
+
+## 12.6 Limitaciones y pendientes declarados
+
+- **Video de sustentación:** no se incluye en el repositorio; queda pendiente de grabación y publicación por el equipo.
+- **GitHub Pages y Actions:** los workflows están definidos, pero no se adjunta una URL de ejecución remota en verde.
+- **Figma Make:** no hay enlace verificable; la extensión se demuestra con el prototipo funcional en HTML y JavaScript.
+- **Evaluación con personas:** la evidencia de Semana 15 es técnica; no se realizaron pruebas con participantes.
+- **Clave real de Twelve Data:** el adaptador se probó con respuestas controladas; falta una comprobación con clave personal en el sitio público.
+- **Modelos y backtesting:** siguen siendo simulados y así se declara en cada módulo.

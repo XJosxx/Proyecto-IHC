@@ -13,7 +13,7 @@ const context = { window: {}, document: {}, console, Number, JSON, Object, Date,
   loadJSON: async name => name.startsWith('10_') ? market : { portafolio_demo: demo },
   LiveQuotes: { cached: () => quote, fetchQuote: async ticker => { requests++; if (failQuote) throw new Error('networkError'); return quote = { symbol: ticker, price: 100, source: 'Test', datetime: '2026-11-27', timezone: 'UTC' }; } },
   UI: { escape: String, loading: () => {}, confirm: async () => canConfirm },
-  fmt: { num: String, usd: String, percent: String, cls: () => '', arrow: () => '+', datetime: String }
+  fmt: { num: String, usd: String, percent: String, cls: () => '', arrow: () => '+', datetime: String, getTz: () => 'America/Lima' }
 };
 vm.createContext(context); vm.runInContext(fs.readFileSync('js/modules/trading.js', 'utf8'), context);
 (async () => {

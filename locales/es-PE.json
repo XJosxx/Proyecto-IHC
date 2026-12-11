@@ -453,7 +453,7 @@
     "executed": "Orden simulada ejecutada.",
     "resetConfirm": "Se reiniciarán las posiciones y se borrará el historial de órdenes de este navegador.",
     "resetDone": "Demo reiniciada.",
-    "quoteStatus": "{ticker}: {price} · fecha del proveedor {date} ({zone}).",
+    "quoteStatus": "{ticker}: {price} · hora de cotización {date} ({zone}).",
     "quoteMissing": "Consulta la cotización antes de operar. Configura la clave gratuita en Dashboard.",
     "orderChanged": "La orden cambió durante la consulta. Revísala y vuelve a enviarla."
   },
@@ -577,7 +577,7 @@
     "providerError": "El proveedor no devolvió una cotización válida. Comprueba la clave, el símbolo y los límites del plan.",
     "storageError": "No se pudo guardar la clave en esta sesión.",
     "source": "Fuente: {source} · Bolsa: {exchange}",
-    "asOf": "Fecha indicada por el proveedor: {date} · Zona: {zone}",
+    "asOf": "Cotización al {date} · zona elegida: {zone}",
     "received": "Consultada en tu zona horaria: {date}",
     "mixedNotice": "Cotizaciones externas según disponibilidad · Modelos, historial de demostración y operaciones simulados · No es asesoría de inversión.",
     "clear": "Borrar clave",

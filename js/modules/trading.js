@@ -3,7 +3,9 @@
   "use strict";
   var market, initial, portfolio, orders, submitting = false;
   function price(ticker) { var q = LiveQuotes.cached(ticker); return q ? q.price : null; }
-  function showQuote(q) { $("#quote-status").textContent = q ? t("trade.quoteStatus", { ticker: q.symbol, price: fmt.usd(q.price), date: q.datetime, zone: q.timezone || "—" }) : t("trade.quoteMissing"); }
+  function quoteDate(value, sourceZone) { return sourceZone ? fmt.datetime(value, sourceZone) : String(value || "—"); }
+  function quoteDisplayZone(sourceZone) { return sourceZone ? fmt.getTz() : "—"; }
+  function showQuote(q) { $("#quote-status").textContent = q ? t("trade.quoteStatus", { ticker: q.symbol, price: fmt.usd(q.price), date: quoteDate(q.datetime, q.timezone), zone: quoteDisplayZone(q.timezone) }) : t("trade.quoteMissing"); }
   function message(key, error) { var el = $("#msg"); el.textContent = key ? t(key) : ""; el.className = error ? "err" : "mut"; $("#q").setAttribute("aria-invalid", error ? "true" : "false"); }
   function render() {
     var total = portfolio.efectivo, complete = true;
@@ -11,11 +13,12 @@
       var p = price(position.ticker), gain = p == null ? null : (p - position.costo) * position.cantidad;
       if (p == null) complete = false; else total += p * position.cantidad;
       var currentQuote = LiveQuotes.cached(position.ticker);
-      return '<tr><th scope="row">' + UI.escape(position.ticker) + '</th><td>' + fmt.num(position.cantidad, 0) + '</td><td>' + fmt.usd(position.costo) + '</td><td>' + (p == null ? '—' : fmt.usd(p) + '<small>' + UI.escape(currentQuote.datetime) + ' ' + UI.escape(currentQuote.timezone || '') + '</small>') + '</td><td class="' + (gain == null ? 'mut' : fmt.cls(gain)) + '">' + (gain == null ? '—' : fmt.arrow(gain) + ' ' + fmt.usd(gain)) + '</td></tr>';
+      return '<tr><th scope="row">' + UI.escape(position.ticker) + '</th><td>' + fmt.num(position.cantidad, 0) + '</td><td>' + fmt.usd(position.costo) + '</td><td>' + (p == null ? '—' : fmt.usd(p) + '<small>' + UI.escape(quoteDate(currentQuote.datetime, currentQuote.timezone)) + ' · ' + UI.escape(quoteDisplayZone(currentQuote.timezone)) + '</small>') + '</td><td class="' + (gain == null ? 'mut' : fmt.cls(gain)) + '">' + (gain == null ? '—' : fmt.arrow(gain) + ' ' + fmt.usd(gain)) + '</td></tr>';
     }).join("") || '<tr><td colspan="5">' + UI.escape(t("common.empty")) + '</td></tr>';
     $("#cash").textContent = fmt.usd(portfolio.efectivo); $("#nav").textContent = complete ? fmt.usd(total) : '—';
     $("#orders").innerHTML = orders.slice().reverse().map(function (o) {
-      return '<tr><th scope="row">' + UI.escape(fmt.datetime(o.date)) + '</th><td>' + UI.escape(o.ticker) + '</td><td>' + UI.escape(t(o.side === "C" ? "trade.buy" : "trade.sell")) + '</td><td>' + fmt.num(o.quantity, 0) + '</td><td>' + fmt.usd(o.price) + '<small>' + UI.escape(o.source ? o.source + ' · ' + o.quoteDate : t("watch.simulatedHistory")) + '</small></td></tr>';
+      var quoteDateText = o.quoteDate ? quoteDate(o.quoteDate, o.quoteTimezone) + ' · ' + quoteDisplayZone(o.quoteTimezone) : t("watch.simulatedHistory");
+      return '<tr><th scope="row">' + UI.escape(fmt.datetime(o.date)) + '</th><td>' + UI.escape(o.ticker) + '</td><td>' + UI.escape(t(o.side === "C" ? "trade.buy" : "trade.sell")) + '</td><td>' + fmt.num(o.quantity, 0) + '</td><td>' + fmt.usd(o.price) + '<small>' + UI.escape(o.source ? o.source + ' · ' + quoteDateText : t("watch.simulatedHistory")) + '</small></td></tr>';
     }).join("") || '<tr><td colspan="5">' + UI.escape(t("trade.noOrders")) + '</td></tr>';
     var selected = store("eia_portfolio");
     $("#selected-portfolio").innerHTML = selected ? '<section class="card"><h2>' + UI.escape(t("trade.selected", { level: t("port.level" + selected.nivel) })) + '</h2><ul>' + Object.entries(selected.pesos || {}).map(function (entry) { return '<li>' + UI.escape(entry[0]) + ': ' + fmt.percent(entry[1] * 100) + '</li>'; }).join("") + '</ul></section>' : "";
@@ -41,7 +44,7 @@
       if (position) { position.costo = (position.costo * position.cantidad + quantity * p) / (position.cantidad + quantity); position.cantidad += quantity; }
       else portfolio.posiciones.push({ ticker: ticker, cantidad: quantity, costo: p });
     } else { position.cantidad -= quantity; portfolio.efectivo += quantity * p; portfolio.posiciones = portfolio.posiciones.filter(function (x) { return x.cantidad > 0; }); }
-    orders.push({ date: new Date().toISOString(), ticker: ticker, side: side, quantity: quantity, price: p, source: quote.source, quoteDate: quote.datetime });
+    orders.push({ date: new Date().toISOString(), ticker: ticker, side: side, quantity: quantity, price: p, source: quote.source, quoteDate: quote.datetime, quoteTimezone: quote.timezone });
     store("eia_port", portfolio); store("eia_orders", orders); store("eia_asset", ticker); render(); message("trade.executed");
   }
   window.onLocale = function () { if (market) { render(); message(); showQuote(LiveQuotes.cached($("#t").value)); } };

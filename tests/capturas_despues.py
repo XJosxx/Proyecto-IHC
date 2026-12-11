@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """Actualiza las capturas del estado final usadas en el analisis de la W14.
 
-Se ejecuta sobre el arbol actual y guarda en docs/capturas/ con los mismos
-nombres que las capturas de la linea base (docs/capturas/antes/), de modo que
+Se ejecuta sobre el arbol actual y guarda en docs/anteriores/capturas/ con los mismos
+nombres que las capturas de la linea base (docs/anteriores/capturas/antes/), de modo que
 cada pareja antes/despues corresponda al mismo pagina, idioma y ancho.
 
 Uso: python tests/capturas_despues.py

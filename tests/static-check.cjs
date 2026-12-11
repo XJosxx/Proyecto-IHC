@@ -1,6 +1,6 @@
 /* Verifica archivos locales y referencias sin instalar dependencias. */
 const fs = require('fs'), path = require('path'), vm = require('vm');
-const pages = ['index', 'watchlist', 'trading', 'leaderboard', 'clasificacion', 'regresion', 'optimizador', 'portafolios', 'backtesting', 'perfil', 'configuracion', 'ayuda', 'acerca', 'medicion'];
+const pages = ['index', 'watchlist', 'trading', 'leaderboard', 'clasificacion', 'regresion', 'optimizador', 'portafolios', 'backtesting', 'recomendaciones', 'perfil', 'configuracion', 'ayuda', 'acerca', 'medicion'];
 let errors = 0;
 for (const name of pages) {
   const file = name + '.html', html = fs.readFileSync(file, 'utf8');

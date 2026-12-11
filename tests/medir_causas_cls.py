@@ -6,7 +6,7 @@ partida (fase "antes", por defecto en la carpeta temporal indicada en EIA_ANTES)
 Para cada pagina y ancho guarda cada evento con sus fuentes: elemento, posicion y
 altura previas y actuales. Es la evidencia que explica la causa del CLS (G.5.3).
 
-Salida: docs/mediciones_w14/causas_cls.csv
+Salida: docs/anteriores/mediciones_w14/causas_cls.csv
 Uso:    python tests/medir_causas_cls.py
 """
 
@@ -23,7 +23,7 @@ from playwright.sync_api import sync_playwright
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ANTES = os.environ.get("EIA_ANTES") or os.path.join(
     os.environ.get("TEMP", r"C:\Users\User\AppData\Local\Temp"), "opencode", "antes_w14")
-SALIDA = os.path.join(RAIZ, "docs", "mediciones_w14", "causas_cls.csv")
+SALIDA = os.path.join(RAIZ, "docs", "rendimiento", "w14", "causas_cls.csv")
 EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 
 # Tres paginas con mayor CLS en la fase "antes" (clasificacion, portafolios y

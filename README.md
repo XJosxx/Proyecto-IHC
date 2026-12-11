@@ -18,10 +18,21 @@ Sitio bursátil **educativo** construido con HTML5, CSS3 y JavaScript puro (sin 
 - Archivo de Figma (solo lectura): _pendiente_
 - Repositorio: <https://github.com/XJosxx/Proyecto-IHC>
 - Sitio publicado (Vercel): <https://proyecto-final-de-ihc.vercel.app/>
-- Informe final: [`docs/informe_final.pdf`](docs/informe_final.pdf) · [`docs/informe_final.docx`](docs/informe_final.docx)
-- Índice de la entrega de la Semana 13: [`docs/entregable_13.md`](docs/entregable_13.md)
-- Índice de la entrega de la Semana 14: [`docs/entregable_14.md`](docs/entregable_14.md)
-- Guion del video Semana 14: [`docs/guion_video_w14.md`](docs/guion_video_w14.md)
+- Informe final: [`docs/informe/informe_final.pdf`](docs/informe/informe_final.pdf) · [`docs/informe/informe_final.docx`](docs/informe/informe_final.docx)
+- Índice de la entrega de la Semana 13: [`docs/entrega/entregable_13.md`](docs/entrega/entregable_13.md)
+- Índice de la entrega de la Semana 14: [`docs/entrega/entregable_14.md`](docs/entrega/entregable_14.md)
+- Guion del video Semana 14: [`docs/video/guion_video_w14.md`](docs/video/guion_video_w14.md)
+- Revisión y pendientes de Semana 15: [`docs/entrega/entregable_15.md`](docs/entrega/entregable_15.md)
+- Lista de revisión final: [`docs/entrega/lista_revision.md`](docs/entrega/lista_revision.md)
+- Guion base para la exposición final: [`docs/video/guion_video_s15.md`](docs/video/guion_video_s15.md)
+- Estructura de la presentación final: [`docs/video/presentacion_s15.md`](docs/video/presentacion_s15.md)
+- Presentación S15 (PPTX/PDF): [`docs/video/presentacion_s15.pptx`](docs/video/presentacion_s15.pptx) · [`docs/video/presentacion_s15.pdf`](docs/video/presentacion_s15.pdf)
+- Hallazgo y evidencia de laboratorio: [`docs/evaluacion/hallazgos_s15.csv`](docs/evaluacion/hallazgos_s15.csv) · [`docs/evaluacion/resultados_mediciones_s15.md`](docs/evaluacion/resultados_mediciones_s15.md)
+- Contrato de datos externos: [`docs/CONTRATO_DATOS.md`](docs/CONTRATO_DATOS.md)
+- Mapa de temas del curso (T03–T14): [`docs/curso/mapa_temas_T03_T14.md`](docs/curso/mapa_temas_T03_T14.md)
+- Informes separados por semana y unificado: [`docs/informe/`](docs/informe/README.md)
+- Guías de trabajo y contexto (incluye `AGENTS.md`): [`docs/contexto/`](docs/contexto/README.md)
+- CSV por semana 13, 14 y 15: [`docs/evidencias/`](docs/evidencias/README.md)
 
 ## Módulos
 
@@ -69,16 +80,18 @@ El panel de criptomonedas consulta la API pública de Binance sin clave ni regis
 ## Estructura
 
 ```
-css/  js/  locales/  data/  docs/  figma-src/  tests/
+.github/workflows/  css/  js/  locales/  data/  data_real/  pipeline/  docs/  figma-src/  tests/
 ```
 
 `figma-src/` está reservada para recursos de Figma; el enlace y las capturas siguen pendientes.
 
-Las pruebas de `tests/smoke.spec.js` requieren que `@playwright/test` esté disponible y que el servidor local esté activo. No se incluyen dependencias instaladas en el repositorio. La página de medición permite elegir una de las 13 páginas y un ancho; sus resultados no sustituyen una revisión de estados interactivos ni de accesibilidad.
+Las pruebas de `tests/smoke.spec.js` requieren que `@playwright/test` esté disponible y que el servidor local esté activo. No se incluyen dependencias instaladas en el repositorio. La página de medición permite elegir una de las 15 páginas y un ancho; sus resultados no sustituyen una revisión de estados interactivos ni de accesibilidad.
 
-Las comprobaciones sin dependencias se ejecutan con `node tests/static-check.cjs`, `node tests/http-check.cjs`, `node tests/data-integrity.cjs`, `node tests/i18n.test.cjs`, `node tests/quotes.test.cjs`, `node tests/quotes-ui.test.cjs`, `node tests/trading.test.cjs` y `node tests/ui.test.cjs`; las pruebas de cotizaciones y Trading usan respuestas simuladas y no prueban la conexión con el proveedor. Para las pruebas de navegador, con Playwright disponible, iniciar el servidor y ejecutar `npx playwright test tests/smoke.spec.js`.
+Las comprobaciones sin dependencias se ejecutan con `node tests/static-check.cjs`, `node tests/site.test.cjs`, `node tests/http-check.cjs`, `node tests/data-integrity.cjs`, `node tests/i18n.test.cjs`, `node tests/format.test.cjs`, `node tests/data-real-pipeline.test.cjs`, `node tests/quotes.test.cjs`, `node tests/quotes-ui.test.cjs`, `node tests/trading.test.cjs` y `node tests/ui.test.cjs`; `site.test.cjs` verifica las 15 páginas, la navegación única, el service worker, el manifiesto y la paridad de los cinco locales. Las pruebas de cotizaciones y Trading usan respuestas simuladas y no prueban la conexión con el proveedor. Para las pruebas de navegador, con Playwright disponible, iniciar el servidor y ejecutar `npx playwright test tests/smoke.spec.js`.
 
-También se puede ejecutar `node tests/browser-check.cjs` con Playwright disponible y un navegador Chromium instalado. Este script inicia y detiene su propio servidor; las variables opcionales `PLAYWRIGHT_CORE_PATH` y `BROWSER_PATH` permiten indicar instalaciones existentes. Las capturas y los CSV técnicos generados están en `docs/capturas/`.
+También se puede ejecutar `node tests/browser-check.cjs` con Playwright disponible y un navegador Chromium instalado. Este script inicia y detiene su propio servidor; las variables opcionales `PLAYWRIGHT_CORE_PATH` y `BROWSER_PATH` permiten indicar instalaciones existentes. La ejecución del 11-12-2026 con Microsoft Edge revisó las 15 páginas en `es-PE`, `en-US`, `ar-EG`, `ja-JP`, `qu-PE` y `pseudo` y superó los recorridos de cotización, orden, watchlist, CSV y tema. Las capturas de la Semana 15 están en `docs/capturas/s15/`; las capturas anteriores quedaron en `docs/capturas/`.
+
+Las mediciones de la Semana 15 se reproducen con Playwright de Python: `python tests/measure_vitals.py antes|despues` (variable opcional `EIA_PAGINAS` para filtrar) y `python tests/medir_formato_s15.py antes|despues RUTA_RAIZ SALIDA_CSV`. La evidencia resultante está en `docs/evaluacion/` y `docs/rendimiento/`, y se resume en `docs/evaluacion/resultados_mediciones_s15.md`.
 
 ## Publicación en Vercel
 
@@ -94,6 +107,12 @@ vercel --prod
 `.vercelignore` excluye del sitio los documentos Word, `Tarea_DOcs/`, `docs/`, `tests/` y `AGENTS.md`; siguen disponibles en GitHub, pero no se publican en la URL.
 
 La clave de Twelve Data **no** se configura en Vercel: cada visitante la escribe en el Dashboard y se guarda solo en `sessionStorage`. Las cotizaciones de Binance no requieren clave. Los modelos, portafolios y el backtesting siguen siendo simulados.
+
+También se añadió `.github/workflows/pages.yml` para publicar los archivos estáticos mediante GitHub Pages y `.github/workflows/qa.yml` para ejecutar QA en `main`. Para habilitar Pages en GitHub, seleccionar **Settings → Pages → Build and deployment → GitHub Actions** y dar permiso de Pages a Actions. La publicación solo queda comprobada cuando el workflow finaliza en verde y GitHub muestra la URL asignada; la URL esperada es <https://xjosxx.github.io/Proyecto-IHC/>, pero no se declara publicada hasta verificarla.
+
+`Semana_15/` contiene el material de referencia del laboratorio y está excluida de Git y de Vercel mediante `.gitignore` y `.vercelignore`; no forma parte del sitio publicado.
+
+El workflow manual/programado `.github/workflows/actualizar-datos-reales.yml` consulta una cotización spot de Binance, valida la respuesta con `pipeline/actualizar_datos_reales.mjs` y deja un artefacto JSON descargable; no modifica `data/*.json`, no hace commits y no necesita claves. El contrato está en [`docs/CONTRATO_DATOS.md`](docs/CONTRATO_DATOS.md). Para acreditar su ejecución, hay que correr el workflow en GitHub y guardar el enlace de una ejecución exitosa.
 
 ## Licencia
 

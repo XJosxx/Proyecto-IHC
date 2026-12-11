@@ -18,7 +18,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from playwright.sync_api import sync_playwright
 
 RAIZ = os.path.abspath(os.environ.get("EIA_RAIZ") or os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SALIDA_DIR = os.path.abspath(os.environ.get("EIA_SALIDA") or os.path.join(RAIZ, "docs", "mediciones_w14"))
+SALIDA_DIR = os.path.abspath(os.environ.get("EIA_SALIDA") or os.path.join(RAIZ, "docs", "anteriores", "mediciones_w14"))
 # Se usa Edge porque el Chrome instalado en este equipo inyecta un artefacto
 # de Flutter en las páginas y evita que el JavaScript del sitio se ejecute.
 NAVEGADOR = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
@@ -90,7 +90,13 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 def paginas():
-    return sorted(f for f in os.listdir(RAIZ) if f.endswith(".html"))
+    # EIA_PAGINAS permite medir solo las páginas indicadas (separadas por comas)
+    # para una comparación antes/después centrada en el módulo intervenido.
+    filtro = [p.strip() for p in (os.environ.get("EIA_PAGINAS") or "").split(",") if p.strip()]
+    disponibles = sorted(f for f in os.listdir(RAIZ) if f.endswith(".html"))
+    if filtro:
+        return [p if p.endswith(".html") else p + ".html" for p in filtro if (p if p.endswith(".html") else p + ".html") in disponibles]
+    return disponibles
 
 
 def medir_pagina(navegador, url, ancho, esperar_app=True):

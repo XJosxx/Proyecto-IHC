@@ -4,7 +4,7 @@
    El aviso de datos desactualizados y la fecha de corte los muestra la propia página. */
 "use strict";
 
-var VERSION = "eia-w14-v1";
+var VERSION = "eia-w15-v1";
 var NUCLEO = [
   "./",
   "index.html",
