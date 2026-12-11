@@ -1,13 +1,26 @@
-# Modelo conceptual del sistema
+# Modelo conceptual — Semana 14
 
-El modelo conceptual de **Ernesto Investing AI** parte de una separación estricta entre cálculo previo y visualización en navegador:
+Esta carpeta reúne el modelo del dominio con la estructura de entrega del ejemplo: diagrama fuente y PNG, tabla de objetos, glosario y matriz de Norman. El diagrama está en PlantUML y se acompaña de una descripción para facilitar su lectura.
 
-1. **Sin servidor propio ni entrenamiento en vivo:** El navegador lee resultados precalculados desde `data/*.json` y, opcionalmente, cotizaciones puntuales desde proveedores externos (`js/quotes.js`) o snapshots validados en `data_real/` (`pipeline/actualizar_datos_reales.mjs`).
-2. **Estado compartido en cliente:** Las preferencias (idioma, tema, zona horaria), la lista de vigilancia, las alertas, las decisiones de recomendaciones y las órdenes simuladas se persisten localmente en el navegador (`localStorage` / `sessionStorage` según corresponda).
-3. **Glosario unificado:** Se mantiene un solo rótulo por concepto en toda la interfaz (por ejemplo, `30 sesiones`, `SUBE`/`BAJA`, `p10–p90`).
+## Contenido
 
-## Artefactos relacionados
+| Archivo | Para qué sirve |
+|---|---|
+| [`S14_UML_clases.puml`](S14_UML_clases.puml) / [`S14_UML_clases.png`](S14_UML_clases.png) | Modelo de clases y relaciones del sistema. `.puml` es la fuente editable; PNG, la vista renderizada. |
+| [`objetos.md`](objetos.md) | Entidades, responsabilidades, asociaciones y límites del dominio. |
+| [`S14_objetos.csv`](S14_objetos.csv) | Tabla resumida de objetos, atributos, operaciones y relaciones. |
+| [`glosario.md`](glosario.md) | Términos de interfaz y dominio con etiquetas unificadas. |
+| [`norman.md`](norman.md) | Modelos de diseño, imagen del sistema y modelo mental, con evidencia declarada. |
 
-- Diagrama de clases del modelo conceptual: [`docs/uml/clases_modelo_conceptual.png`](../uml/clases_modelo_conceptual.png) y [`.puml`](../uml/clases_modelo_conceptual.puml)
-- Matriz de Norman y declaración de pruebas con personas: [`docs/pruebas-personas.md`](../pruebas-personas.md)
-- Contrato de snapshots externos: [`docs/CONTRATO_DATOS.md`](../CONTRATO_DATOS.md)
+## Cómo leer el modelo
+
+El navegador presenta resultados precalculados y estado local. El modelo no implica backend ni entrenamiento en vivo. Las entidades de cotización externa están separadas de las series y modelos sintéticos; consulta el [contrato de datos](../CONTRATO_DATOS.md).
+
+## Relación con el resto de la documentación
+
+- [Diagramas complementarios](../uml/README.md): componentes, secuencias, actividades y casos de uso.
+- [Matriz de temas del curso](../curso/mapa_temas_T03_T14.md).
+- [Informe unificado, capítulo 11](../informe/informe_final.pdf) y [fuente](../informe/informe_final.md).
+- [Declaración sobre pruebas con personas](../pruebas-personas.md).
+
+El modelo describe el sistema documentado en el repositorio. Si cambian el código o el esquema de datos, actualiza la fuente `.puml` y luego las tablas y explicaciones relacionadas.

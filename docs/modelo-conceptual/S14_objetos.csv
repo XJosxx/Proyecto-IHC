@@ -1,0 +1,13 @@
+Objeto,Responsabilidad,Atributos principales,Operaciones clave,Relaciones
+Activo,Identifica un instrumento del universo,"ticker; nombre; grupo; precio; variaciones; volatilidad","ver detalle; comparar",SeriePrecio; ClasificadorTendencia; RegresorPrecio
+SeriePrecio,Representa observaciones OHLCV,"fecha; apertura; máximo; mínimo; cierre; volumen",filtrar rango,Activo
+ClasificadorTendencia,Describe una señal precalculada,"modelo; familia; probabilidad; señal; exactitud; AUC",obtener consenso; consultar ficha,Activo; Recomendacion
+RegresorPrecio,Describe proyecciones precalculadas,"horizonte; mediana; banda p10; banda p90; retorno",consultar proyección; consultar métricas,Activo; Recomendacion
+Recomendacion,Expone la regla y decisión local,"regla; estado; decisión",evaluar; aceptar; descartar; deshacer,Activo; ClasificadorTendencia; RegresorPrecio
+FronteraOptimizacion,Agrupa soluciones precalculadas,"método; riesgo; retorno; puntos",seleccionar punto,PortafolioModelo
+PortafolioModelo,Describe una composición demostrativa,"perfil; activos; pesos; Sharpe; CVaR",consultar composición; enviar propuesta,Activo; ResultadoBacktest
+ResultadoBacktest,Resume simulación histórica precalculada,"curvas; drawdown; retorno; rebalanceos",consultar métricas,PortafolioModelo; ReferenciaMercado
+Watchlist,Conserva activos elegidos localmente,"tickers; alertas",agregar; quitar,Activo; AlertaPrecio
+AlertaPrecio,Describe una regla de aviso,"id; tipo; umbral; estado; fecha local",crear; editar; eliminar,Activo; Watchlist
+OrdenSimulada,Registra una orden educativa,"id; lado; cantidad; precio de referencia; estado",confirmar; cancelar,Activo
+PreferenciasUsuario,Personaliza la experiencia,"idioma; zona horaria; tema",aplicar; persistir,Interfaz

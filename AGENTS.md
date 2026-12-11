@@ -65,9 +65,15 @@ Antes de implementar o modificar cualquier módulo, consulta según corresponda:
 - [x] Gráficos: **solo ECharts 5.5.1** vía CDN `https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js`.
 - [x] i18n completa: `es-PE`, `en-US`, `ar-EG` (RTL), `ja-JP`, `qu-PE` (borrador) y `pseudo`. Los seis locales existen; `site.test.cjs` verifica la paridad de claves de los cinco completos y `browser-check.cjs` revisó las 15 páginas en los seis idiomas. Las traducciones de `ar-EG`, `ja-JP` y `qu-PE` siguen marcadas como borrador.
 - [x] Móvil: **375 px** sin desborde horizontal en las 15 páginas y seis locales, comprobado con `browser-check.cjs` en los estados iniciales.
-- [x] **No** ocuparse todavía de GitHub Pages ni de issues.
+- [x] Revisión S15 de Pages/Actions: el proyecto exige workflows activos y QA en verde. `.github/workflows/pages.yml` publica con `actions/deploy-pages`, por lo que Pages debe tener como origen **GitHub Actions**. La corrida remota sigue pendiente de confirmar; no se modificaron ajustes remotos ni se abrieron issues.
+- [x] Informes semanales S13, S14 y S15 en DOCX con sus imágenes; el informe unificado DOCX/PDF se conserva.
+- [x] Guías del curso y `AGENTS.md` disponibles en `docs/contexto/`; las evidencias CSV se enlazan por tema desde `docs/evidencias/`.
+- [x] Presentación S15 reemplazada en PPTX/PDF, tomando como referencia `docs/entrega/Blue Modern Engineering Technology Group Project Presentation.pdf`.
 - [x] Informe: dejar `docs/anteriores/informe.md` (estructura de 8–12 páginas y slots de capturas), ya que las capturas reales requieren navegador/Figma.
 - [x] Incluir `tests/smoke.spec.js` (Playwright) listo para ejecutar, sin instalar dependencias.
+
+- [x] Guías README para las 15 páginas del sitio y un índice central para orientarse en `docs/`.
+- [x] Modelo conceptual con UML de clases, objetos CSV, glosario y matriz de Norman; prototipo funcional documentado y diagramas complementarios con fuente/PNG.
 
 ### 7.3 Estructura objetivo
 ```
@@ -205,3 +211,6 @@ Proyecto-IHC/
 | 2026-12-04 | (sin commit) | Estudio W14 ampliado: instrumento de medición reescrito y ejecutado en ambas fases, tablas comparativa y por página, 22 rutas verificadas, causas del CLS, 4 parejas de capturas antes/después y notebook de 44 celdas con 20 figuras; informe y checklist actualizados. | 84/90 repeticiones válidas sin errores; CLS mediano 0,5527 → 0,0144 y máximo 0,0995; LCP máximo 284 ms; 0 px de desborde; 22/22 rutas PASA; PDF de 26 páginas regenerado. |
 | 2026-12-10 | (sin commit) | Preparación W15: workflows QA/Pages/snapshot, pipeline Binance aislado en `data_real/`, contrato de datos, fechas de cotizaciones con zona horaria configurada, pruebas unitarias, hallazgo preliminar, PPT/PDF y guion de video. | 9 pruebas Node y 27 recursos HTTP pasan; la consulta externa falla por red restringida; falta verificar Actions/Pages remoto, captura pública, Figma y video. |
 | 2026-12-11 | (sin commit) | Cierre S15: `recomendaciones.html` incorporada al QA; nueva prueba `site.test.cjs`; comparación A/B de fecha de cotización con 5 defectos antes y 0 después; medición fresca de CLS/LCP; capturas técnicas; PPT de 11 diapositivas e informe de 34 páginas con capítulo 12; README, `.vercelignore` y service worker actualizados. | 10 pruebas Node pasan; `http-check` sirve 15 páginas y 13 JSON (28 recursos); `browser-check` recorre 15 páginas en 4 combinaciones y supera los recorridos; CLS 0,04482 a 390 px sin regresión; desborde 0 px; Vercel responde 200. Pendientes: video, Figma, clave real y ejecución remota de Pages/Actions. |
+| 2026-12-11 | (sin commit) | Informes por semana en DOCX con imágenes, presentación S15 reemplazada según el PDF de referencia, guías y `AGENTS.md` reunidos en contexto, CSV S13–S15 ordenados por tema e índice de rutas. | DOCX semanales: 12 imágenes en S13, 2 en S14 y 2 en S15; PPTX/PDF con 11 diapositivas. Guía S15 confirma Pages + Actions; no hay ejecución remota confirmada para el HEAD revisado. |
+
+| 2026-12-11 | (sin commit) | Documentación para nuevas personas: índice `docs/README.md`, guías por carpeta y por cada página; modelo conceptual (clases, objetos, glosario, Norman), prototipo de Recomendaciones y UML con archivos nombrados por semana. | Se añadieron tablas `.puml`/PNG, guías de entrada y relaciones cruzadas; pendientes S15 externos conservados como pendientes. |

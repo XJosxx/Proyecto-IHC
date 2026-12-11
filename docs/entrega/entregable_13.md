@@ -14,17 +14,9 @@
 | 5 | Video de 3 minutos mostrando es-PE, en-US y ar-EG | `docs/guion_video_3min.md` (guion y tomas) | Guion listo; grabación a cargo del equipo |
 | 6 | Lista de revisión de avances llenada | `docs/lista_revision.md` | Listo (ítems del equipo marcados en P/N) |
 
-## 2. Documento del proyecto: cómo se generó
+## 2. Documento del proyecto
 
-El informe se escribe una sola vez en Markdown y se convierte a DOCX y PDF con dos scripts incluidos en `docs/`:
-
-```bash
-python docs/generar_informe.py    # Markdown -> HTML (versión navegable)
-python docs/generar_docx.py       # Markdown -> DOCX con imágenes y tablas
-powershell -File docs/convertir_informe.ps1   # actualiza el índice y exporta el PDF
-```
-
-La conversión a PDF usa Microsoft Word: abre el DOCX, actualiza la tabla de contenido y exporta con `ExportAsFixedFormat`. Si Word no está disponible, el HTML puede imprimirse a PDF desde Chrome con el mismo resultado visual.
+Los informes finales se entregan en DOCX y PDF. La edición semanal conserva además sus documentos DOCX con las imágenes correspondientes; consulta el índice de [`docs/informe/`](../informe/README.md).
 
 El informe contiene los 10 capítulos que pide la lista de revisión (resumen, arquitectura, frontend, backend, datos, pruebas, capturas y lecciones), 12 figuras, 8 tablas y tres anexos. Las capturas del cuerpo corresponden al estado final; la comparación antes/después se sustenta en los registros A/B de la auditoría (truncados 5 → 0, fechas fijas 1 → 0) y en los 26 CSV de medición.
 
@@ -42,7 +34,7 @@ El informe contiene los 10 capítulos que pide la lista de revisión (resumen, a
 
 ## 4. Antes de subir al aula virtual
 
-1. **Publicar en Vercel** (5 minutos): importar el repositorio, preset «Other», sin comando de compilación y con la raíz como directorio de salida. Pegar la URL en la portada de `docs/informe_final.md` (sección «Sitio publicado»), en `README.md` y en esta tabla; volver a ejecutar los tres comandos de la sección 2.
+1. **Publicar en Vercel** (5 minutos): importar el repositorio, preset «Other», sin comando de compilación y con la raíz como directorio de salida. Pegar la URL en la portada del informe, en `README.md` y en esta tabla.
 2. **Completar los integrantes** en la portada del informe y en `README.md`.
 3. **Grabar el video** siguiendo `docs/guion_video_3min.md` (3:00, es-PE → en-US → ar-EG) y subirlo junto con la entrega o como enlace.
 4. **Revisar el PDF** una vez: que el índice tenga números de página (los tiene al generar con Word) y que las figuras se vean completas.

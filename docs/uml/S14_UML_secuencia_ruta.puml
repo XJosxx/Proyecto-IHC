@@ -1,0 +1,39 @@
+@startuml
+' Secuencia de navegación por URL e historial.
+skinparam backgroundColor white
+skinparam Shadowing false
+skinparam dpi 160
+skinparam defaultFontName Arial
+skinparam participant {
+  BackgroundColor #FFFFFF
+  BorderColor #111111
+  FontColor #111111
+}
+
+actor "Persona usuaria" as U
+participant "index.html" as View
+participant "router.js" as Router
+participant "History API" as History
+participant "common.js" as Common
+
+U -> View : Selecciona un activo
+View -> Router : set({ticker})
+Router -> History : pushState(URL con ticker)
+Router -> Common : emitir url:change
+Common --> View : sincronizar selección, tabla y gráfico
+View --> U : mostrar activo seleccionado
+
+alt Atrás / Adelante
+  U -> History : navegación del historial
+  History -> Router : popstate
+  Router -> Common : emitir url:change
+  Common --> View : restaurar filtros desde URL
+  View --> U : actualizar título y contenido
+else Parámetro inválido
+  U -> View : abre URL con ticker desconocido
+  View -> Router : recover("ticker")
+  Router -> History : replaceState(URL recuperada)
+  Router --> View : selección válida por defecto
+  View --> U : mostrar aviso de recuperación
+end
+@enduml

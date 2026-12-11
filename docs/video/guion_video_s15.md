@@ -12,7 +12,7 @@
 | 2. Demo del sistema | 12–15 min | URL pública, navegación, Dashboard, Watchlist, Trading, Clasificación, Regresión, Optimizador, Portafolios, Backtesting y Recomendaciones. Cambiar idioma a `ar-EG` (RTL) y tema oscuro; mostrar móvil a 390 px. |
 | 3. Arquitectura y código | 10–15 min | Árbol real del repositorio en el IDE: `js/common.js`, `js/ui.js`, `js/router.js`, `js/i18n.js`, `js/format.js`, `js/modules/*.js`, `data/*.json` y `sw.js`. Explicar el flujo de una cotización y el estado compartido. |
 | 4. Despliegue y QA | 8–10 min | Vercel en producción; `.github/workflows/qa.yml` y `pages.yml`; ejecutar en vivo `node tests/site.test.cjs`, `node tests/http-check.cjs` y una prueba de Trading. Explicar que Pages/Actions requiere una ejecución remota en verde. No mostrar claves. |
-| 5. Evaluación y mejora | 8–10 min | Inspección heurística de Nielsen en Trading, hallazgo S15-01, capturas antes/después y comparación 5 → 0 defectos. Mostrar `docs/resultados_mediciones_s15.md`. |
+| 5. Evaluación y mejora | 8–10 min | Inspección heurística de Nielsen en Trading, hallazgo S15-01, capturas antes/después y comparación 5 → 0 defectos. Mostrar `docs/evaluacion/resultados_mediciones_s15.md`. |
 | 6. Aplicación del curso y cierre | 8–10 min | Tabla F.4.5 (T03–T14), límites, datos simulados, declaración de IA y siguientes pasos. |
 
 ## Detalle de la evaluación que se explicará
@@ -20,7 +20,7 @@
 - **Método:** inspección heurística de Nielsen sobre código y formatos, con énfasis en consistencia/estándares y adaptación al contexto.
 - **Tarea:** consultar una cotización externa de AAPL y ejecutar una orden simulada; revisar la fecha en el estado de la cotización y en el historial.
 - **Hallazgo S15-01 (severidad 2):** antes se mostraba `2026-12-11 14:30:00` y `America/New_York`; después se muestra la fecha localizada y la zona elegida `America/Lima`.
-- **Evidencia:** `docs/mediciones_s15/formato_antes.csv`, `formato_despues.csv`, capturas en `docs/mediciones_s15/capturas_s15/` y `tests/format.test.cjs`.
+- **Evidencia:** `docs/evaluacion/formato_antes.csv`, `formato_despues.csv`, capturas en `docs/capturas/s15/` y `tests/format.test.cjs`.
 - **Medición:** CLS 0,04482 → 0,04482 y LCP mediano 112 → 120 ms a 390 px; CLS 0,03799 → 0,03799 y LCP 112 → 116 ms a 1366 px; desborde 0 px. El cambio es funcional, no una optimización de rendimiento.
 - **Honestidad:** no hubo participantes; la API se interceptó con una respuesta controlada. La prueba con clave real en producción queda pendiente.
 
@@ -51,4 +51,4 @@
 - [ ] Probar micrófono, compartir pantalla y preparar la demo sin credenciales.
 - [ ] Mostrar las etiquetas de datos sintéticos y explicar qué cotizaciones son externas.
 - [ ] Comprobar duración total, resolución y audio antes de publicar.
-- [ ] Añadir URL de YouTube y fecha de publicación a `docs/entregable_15.md` y al README.
+- [ ] Añadir URL de YouTube y fecha de publicación a `docs/entrega/entregable_15.md` y al README.

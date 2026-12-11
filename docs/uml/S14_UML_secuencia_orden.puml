@@ -1,0 +1,39 @@
+@startuml
+' Secuencia de orden simulada con confirmación explícita.
+skinparam backgroundColor white
+skinparam Shadowing false
+skinparam dpi 160
+skinparam defaultFontName Arial
+skinparam participant {
+  BackgroundColor #FFFFFF
+  BorderColor #111111
+  FontColor #111111
+}
+
+actor "Persona usuaria" as U
+participant "trading.html" as View
+participant "quotes.js" as Quotes
+participant "trading.js" as Trading
+database "localStorage" as Store
+
+U -> View : Ingresa activo, lado y cantidad
+View -> Trading : validar formulario
+Trading -> Quotes : consultar cotización
+Quotes --> Trading : precio externo o error visible
+Trading --> View : mostrar resumen para revisar
+View --> U : abrir confirmación de orden simulada
+
+alt Confirma
+  U -> View : confirma explícitamente
+  View -> Trading : registrar orden simulada
+  Trading -> Store : guardar historial local
+  Store --> Trading : estado actualizado
+  Trading --> View : actualizar historial y confirmación
+  View --> U : mostrar orden registrada como simulación
+else Cancela o falla validación/cotización
+  U -> View : cancelar, o consulta devuelve error
+  View -> Trading : cerrar confirmación / presentar error
+  Trading --> View : no crear orden
+  View --> U : conservar datos sin registrar ejecución
+end
+@enduml

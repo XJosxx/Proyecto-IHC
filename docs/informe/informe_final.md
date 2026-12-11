@@ -350,9 +350,9 @@ Esta sección documenta la continuación y extensión del sistema **Ernesto Inve
 
 ## 11.1 Modelo conceptual y tabla de objetos
 
-El diagrama de clases del modelo conceptual se elaboró en PlantUML con cuerpos blancos ([clases_modelo_conceptual.puml](../uml/clases_modelo_conceptual.puml)) junto con los diagramas de componentes, secuencia, actividades y casos de uso en `docs/../uml/`.
+El diagrama de clases del modelo conceptual se elaboró en PlantUML con cuerpos blancos ([S14_UML_clases.puml](../modelo-conceptual/S14_UML_clases.puml)) junto con los diagramas complementarios de componentes, navegación, orden, actividades y casos de uso en [`../uml/README.md`](../uml/README.md).
 
-![Figura 13. Diagrama de clases del modelo conceptual de Ernesto Investing AI (cuerpos blancos)](../uml/clases_modelo_conceptual.png)
+![Figura 13. Diagrama de clases del modelo conceptual de Ernesto Investing AI (cuerpos blancos)](../modelo-conceptual/S14_UML_clases.png)
 
 | Objeto | Atributos principales | Operaciones clave | Relaciones |
 |---|---|---|---|

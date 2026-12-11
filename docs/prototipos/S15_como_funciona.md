@@ -1,22 +1,23 @@
-# Extensión Semana 15 — Módulo de Recomendaciones (`recomendaciones.html`)
+# Extensión de Semana 15: Recomendaciones
 
 ## Propósito
 
-Combinar de forma transparente dos salidas precalculadas del sistema base —el consenso binario de los 18 clasificadores (`data/05_clasificadores_binarios.json`) y el retorno mediano proyectado a 30 sesiones de los 18 regresores (`data/06_regresores_precio_30d.json`)— sin ejecutar modelos en el navegador.
+Combinar de forma transparente resultados precalculados de clasificación y regresión para ayudar a revisar activos. La regla se declara en la interfaz; el sistema no entrena modelos ni ejecuta órdenes.
 
-## Regla declarada en la interfaz
+## Regla
 
 - **Alineada:** consenso `SUBE` con retorno mediano positivo, o consenso `BAJA` con retorno mediano negativo o cero.
-- **En conflicto:** cuando el consenso direccional y el signo del retorno mediano apuntan en sentidos opuestos.
-- **Pendiente / decisión del usuario:** cada fila permite **Aceptar**, **Descartar** y **Deshacer** (`Ctrl+Z` o botón visible) conservando el estado en `localStorage` compartido mediante `js/common.js`.
+- **En conflicto:** consenso y signo del retorno mediano apuntan en sentidos opuestos.
+- **Decisión de la persona:** cada fila permite aceptar, descartar y deshacer. El estado queda local en `localStorage`.
 
-## Archivos principales
+## Archivos
 
-- Vista: `recomendaciones.html`
-- Lógica: `js/modules/recomendaciones.js`
-- Navegación y registro PWA: `js/common.js`, `sw.js`, `tests/site.test.cjs`
-- Textos localizados: `locales/*.json` (claves `rec.*`)
+- Vista: [`recomendaciones.html`](../../recomendaciones.html).
+- Lógica: [`js/modules/recomendaciones.js`](../../js/modules/recomendaciones.js).
+- Datos: `data/05_clasificadores_binarios.json`, `data/06_regresores_precio_30d.json` y `data/01_universo_tickers.json`.
+- Textos: `locales/*.json`, claves `rec.*`.
+- Diseño funcional: [`recomendaciones.md`](recomendaciones.md).
 
-## Estado del prototipo en Figma Make
+## Estado del prototipo
 
-No se cuenta con un enlace verificable de Figma Make en `figma-src/` (carpeta reservada con `.gitkeep`). La extensión se demuestra directamente mediante el módulo funcional integrado y verificado por pruebas automatizadas.
+La extensión existe como módulo funcional dentro de la aplicación. No hay enlace verificable de Figma Make y `figma-src/` permanece reservada; el módulo funcional no se presenta como diseño publicado de Figma.

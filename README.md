@@ -33,6 +33,8 @@ Sitio bursátil **educativo** construido con HTML5, CSS3 y JavaScript puro (sin 
 - Informes separados por semana y unificado: [`docs/informe/`](docs/informe/README.md)
 - Guías de trabajo y contexto (incluye `AGENTS.md`): [`docs/contexto/`](docs/contexto/README.md)
 - CSV por semana 13, 14 y 15: [`docs/evidencias/`](docs/evidencias/README.md)
+- Índice de documentación: [`docs/README.md`](docs/README.md).
+- Guía de arquitectura y módulos para nuevas personas: [`docs/modulos/`](docs/modulos/README.md)
 
 ## Módulos
 

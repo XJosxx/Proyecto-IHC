@@ -1,11 +1,11 @@
 # Índice de evidencias por semana
 
-La evidencia se guarda por tema, siguiendo el árbol de `docs/`. Esta página reúne las rutas para abrir los CSV desde GitHub sin duplicarlos.
+Los archivos se conservan en su carpeta temática y se enlazan aquí para abrirlos fácilmente desde GitHub sin crear copias duplicadas.
 
-| Semana | Tema y ruta del repositorio | CSV disponibles |
+| Semana | Carpeta o rutas | Qué contiene |
 |---|---|---|
-| 13 | [`docs/i18n/mediciones/semana13/`](../i18n/mediciones/semana13/README.md) | Codificaciones, auditoría i18n y cinco archivos del experimento de formatos. |
-| 14 | [`docs/rendimiento/w14/`](../rendimiento/w14/) | Web Vitals antes/después, comparativo, resumen por página y causas de CLS. |
-| 15 | [`docs/evaluacion/`](../evaluacion/) · [`docs/rendimiento/`](../rendimiento/) · [`docs/web/rutas.csv`](../web/rutas.csv) | Hallazgos, A/B de fechas, Web Vitals de Trading y rutas. |
+| 13 | [`i18n/mediciones/semana13/`](../i18n/mediciones/semana13/README.md) | Codificaciones, auditoría de internacionalización y cinco archivos del experimento de formatos. |
+| 14 | [`rendimiento/w14/`](../rendimiento/README.md) | Web Vitals antes/después, comparativo, resumen por página, causas CLS y notebook ejecutado. |
+| 15 | [`evaluacion/`](../evaluacion/README.md), [`rendimiento/`](../rendimiento/README.md), [`web/rutas.csv`](../web/rutas.csv) | Hallazgos, comparación A/B de fechas, Web Vitals y rutas. |
 
-Los CSV etiquetados `PRUEBA_TECNICA_BOT` son mediciones automatizadas, no datos de participantes.
+Los CSV `PRUEBA_TECNICA_BOT` son mediciones automatizadas; no corresponden a datos de participantes. Los métodos, alcances y limitaciones están en el informe de la semana asociada.
